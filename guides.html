@@ -119,6 +119,12 @@
   .racer-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
   .racer-strip .shot{margin:0}
   .racer-strip .shot img{aspect-ratio:16/9;object-fit:cover}
+  @media (max-width:1180px){
+    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    .links.open{display:flex}
+    .links a{padding:16px 24px;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+  }
   @media (max-width:960px){.racer-strip{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.racer-strip{grid-template-columns:1fr}}
   .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
