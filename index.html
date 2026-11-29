@@ -80,6 +80,29 @@
   .proj h3{font-size:24px}
   .proj p{color:#b9c0d0;font-size:14px;margin-top:6px;max-width:44ch}
 
+
+  /* creations gallery */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+  .filters button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+  .filters button:hover{color:var(--text);border-color:#2d3548}
+  .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .gallery{columns:3 320px;column-gap:16px;margin-top:32px}
+  .shot{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--bg2);display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left}
+  .shot img{display:block;width:100%;height:auto;transition:transform .6s}
+  .shot:hover img{transform:scale(1.04)}
+  .shot figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(7,8,12,.9));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s}
+  .shot:hover figcaption,.shot:focus-visible figcaption{opacity:1;transform:none}
+  .shot figcaption small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .shot.hide{display:none}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(4,5,8,.94);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:14px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1400px,100%);max-height:80vh;border-radius:10px;object-fit:contain}
+  .lightbox p{color:var(--muted);font-size:14px;text-align:center}
+  .lightbox p b{color:var(--text);font-weight:500}
+  .lb-btn{position:absolute;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+  .lb-btn:hover{background:rgba(255,255,255,.12)}
+  .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
+  @media (max-width:640px){.lb-prev,.lb-next{top:auto;bottom:20px}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
   .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .stat{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -130,6 +153,7 @@
     <div class="links">
       <a href="#create">What I make</a>
       <a href="#work">Work</a>
+      <a href="#creations">Creations</a>
       <a href="#studio">Studio</a>
       <a href="#follow">Follow</a>
       <a href="#contact">Contact</a>
@@ -187,7 +211,7 @@
       <div class="kicker reveal">Selected work</div>
       <h2 class="reveal">Recent projects.</h2>
       <div class="projects">
-        <article class="proj w4 reveal" style="--art:radial-gradient(circle at 75% 30%,#ffcf7a55,transparent 50%),linear-gradient(135deg,#1a1230,#3a1d2c 60%,#0b0d14)">
+        <article class="proj w4 reveal" style="--art:url(images/letgo-rope-sm.webp) center/cover">
           <div class="tag">Music · Single</div>
           <h3>Let Go & Let God</h3>
           <p>A gospel single released as IamDJXLR8, inspired by words from my father. Music video in production.</p>
@@ -202,12 +226,12 @@
           <h3>One Wish</h3>
           <p>Maya meets an android with ten seconds to grant her wish.</p>
         </article>
-        <article class="proj w2 reveal" style="--art:linear-gradient(200deg,#3b1010,#120a0a 60%),repeating-linear-gradient(115deg,#ff5a3c18 0 2px,transparent 2px 26px)">
+        <article class="proj w2 reveal" style="--art:url(images/racer-diner-sm.webp) center/cover">
           <div class="tag">Game · Unreal</div>
           <h3>Detroit Racer</h3>
           <p>A realistic street racer set in downtown Detroit.</p>
         </article>
-        <article class="proj w2 reveal" style="--art:radial-gradient(circle at 60% 40%,#7cf0ff44,transparent 50%),linear-gradient(160deg,#0c1d1a,#07080c)">
+        <article class="proj w2 reveal" style="--art:url(images/boombox-34-sm.webp) center/cover">
           <div class="tag">3D Print</div>
           <h3>Boombox Phone Case</h3>
           <p>A retro boombox shell for the iPhone, modeled and printed in-house.</p>
@@ -217,12 +241,28 @@
           <h3>The Winter Garden</h3>
           <p>A glass-roofed atrium recreated as a real-time environment.</p>
         </article>
-        <article class="proj w3 reveal" style="--art:radial-gradient(circle at 20% 70%,#ffcf7a44,transparent 50%),linear-gradient(200deg,#1c1a12,#07080c)">
+        <article class="proj w3 reveal" style="--art:url(images/resort-lounge-sm.webp) center/cover">
           <div class="tag">Animation · YouTube</div>
           <h3>Luxury Resort Loop</h3>
           <p>A seamless looping escape scored with an original track.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="creations">
+    <div class="wrap">
+      <div class="kicker reveal">Creations</div>
+      <h2 class="reveal">Frames, worlds and objects.</h2>
+      <p class="lead reveal">Stills, storyboards and concept renders from current projects. Tap any image to view it full size.</p>
+      <div class="filters reveal" role="group" aria-label="Filter creations">
+        <button class="on" data-f="all">All</button>
+        <button data-f="music">Music video</button>
+        <button data-f="anime">Anime</button>
+        <button data-f="worlds">Worlds & sets</button>
+        <button data-f="design">Design</button>
+      </div>
+      <div class="gallery" id="gallery"></div>
     </div>
   </section>
 
@@ -267,7 +307,18 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <p></p>
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
 <script>
+  // ---- Creations gallery. Add an entry here (and its images in /images) to add a picture. ----
+  const CREATIONS = [{"slug": "letgo-note", "cat": "music", "project": "Let Go & Let God", "caption": "The note from Pops, taped to the dash", "w": 1376, "h": 768}, {"slug": "promise-court", "cat": "anime", "project": "PROMISE", "caption": "Justice Court, day one", "w": 2848, "h": 1600}, {"slug": "resort-lounge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Lakeside wine lounge", "w": 1376, "h": 768}, {"slug": "racer-diner", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: classic diner", "w": 2752, "h": 1536}, {"slug": "podium-monolith", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Monolith", "w": 1792, "h": 2400}, {"slug": "boombox-34", "cat": "design", "project": "Boombox Phone Case", "caption": "Concept render", "w": 2400, "h": 1792}, {"slug": "letgo-rope", "cat": "music", "project": "Let Go & Let God", "caption": "Letting go of the rope", "w": 1376, "h": 768}, {"slug": "promise-fall", "cat": "anime", "project": "PROMISE", "caption": "The trust fall", "w": 2848, "h": 1600}, {"slug": "resort-lodge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Snowfall at the lodge", "w": 1376, "h": 768}, {"slug": "racer-pizza", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: pizza shop", "w": 2752, "h": 1536}, {"slug": "podium-slab", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Floating Slab", "w": 1792, "h": 2400}, {"slug": "boombox-front", "cat": "design", "project": "Boombox Phone Case", "caption": "Front view", "w": 2400, "h": 1792}, {"slug": "letgo-hospital", "cat": "music", "project": "Let Go & Let God", "caption": "Walking out into the light", "w": 1376, "h": 768}, {"slug": "promise-ground", "cat": "anime", "project": "PROMISE", "caption": "She stepped aside", "w": 2848, "h": 1600}, {"slug": "resort-suite", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Winter morning suite", "w": 1376, "h": 768}, {"slug": "racer-union", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Union Fried Chicken", "w": 1024, "h": 1024}, {"slug": "podium-spine", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Steel Spine", "w": 1792, "h": 2400}, {"slug": "boombox-case", "cat": "design", "project": "Boombox Phone Case", "caption": "Hip-hop case concept", "w": 2400, "h": 1792}, {"slug": "letgo-church", "cat": "music", "project": "Let Go & Let God", "caption": "Sunday morning, together", "w": 1376, "h": 768}, {"slug": "promise-evidence", "cat": "anime", "project": "PROMISE", "caption": "Exhibit A", "w": 2848, "h": 1600}, {"slug": "racer-pho", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Lakeside Pho", "w": 1024, "h": 1024}, {"slug": "racer-barbers", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Gold Line Barbers", "w": 1024, "h": 1024}];
+
   // ---- Edit links here. Leave a url empty ("") to show "Coming soon". ----
   const SITE = {
     email: "",
@@ -296,6 +347,38 @@
   else { mail.href = "#follow"; mail.textContent = "Reach out on socials →"; }
   cc.appendChild(mail);
   document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // creations gallery + lightbox
+  const gal = document.getElementById("gallery");
+  CREATIONS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "shot"; b.dataset.cat = c.cat; b.dataset.i = i;
+    b.innerHTML = `<img loading="lazy" width="${c.w}" height="${c.h}" src="images/${c.slug}-sm.webp" alt=""><figcaption><small></small><span></span></figcaption>`;
+    b.querySelector("img").alt = c.project + ": " + c.caption;
+    b.querySelector("small").textContent = c.project;
+    b.querySelector("span").textContent = c.caption;
+    gal.appendChild(b);
+  });
+  document.querySelectorAll(".filters button").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === btn));
+    const f = btn.dataset.f;
+    gal.querySelectorAll(".shot").forEach(s => s.classList.toggle("hide", f !== "all" && s.dataset.cat !== f));
+  }));
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
+  let cur = 0, lastFocus = null;
+  const visible = () => [...gal.querySelectorAll(".shot:not(.hide)")].map(s => +s.dataset.i);
+  function show(i){ cur = i; const c = CREATIONS[i]; lbImg.src = "images/" + c.slug + ".webp"; lbImg.alt = c.project + ": " + c.caption; lbCap.innerHTML = "<b></b> · <span></span>"; lbCap.querySelector("b").textContent = c.project; lbCap.querySelector("span").textContent = c.caption; }
+  function step(d){ const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); }
+  function close(){ lb.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  gal.addEventListener("click", e => { const s = e.target.closest(".shot"); if (!s) return; lastFocus = s; show(+s.dataset.i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); });
+  lb.querySelector(".lb-close").onclick = close;
+  lb.querySelector(".lb-prev").onclick = () => step(-1);
+  lb.querySelector(".lb-next").onclick = () => step(1);
+  lb.addEventListener("click", e => { if (e.target === lb) close(); });
+  addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+  let tx = null;
+  lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); tx = null; });
 
   // nav
   const header = document.querySelector("header");
