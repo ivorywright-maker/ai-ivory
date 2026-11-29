@@ -108,6 +108,19 @@
   .shot .play{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(7,8,12,.7);display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
   .lightbox video{max-width:min(1400px,100%);max-height:80vh;border-radius:10px}
   @media (prefers-reduced-motion:reduce){.card-video{display:none}}
+  /* detroit racer showcase */
+  .racer-hero{position:relative;margin-top:48px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+  .racer-hero video{width:100%;height:100%;display:block;object-fit:cover}
+  .racer-hero .live{position:absolute;top:16px;left:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,8,12,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+  .racer-hero .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 10px #ff5a3c}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+  .chips b{color:var(--text);font-weight:500}
+  .racer-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .racer-strip .shot{margin:0}
+  .racer-strip .shot img{aspect-ratio:16/9;object-fit:cover}
+  @media (max-width:960px){.racer-strip{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.racer-strip{grid-template-columns:1fr}}
   .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .stat{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -158,6 +171,7 @@
     <div class="links">
       <a href="#create">What I make</a>
       <a href="#work">Work</a>
+      <a href="#detroit-racer">Detroit Racer</a>
       <a href="#creations">Creations</a>
       <a href="#studio">Studio</a>
       <a href="#follow">Follow</a>
@@ -232,11 +246,11 @@
           <h3>One Wish</h3>
           <p>Maya meets an android with ten seconds to grant her wish.</p>
         </article>
-        <article class="proj w2 reveal" style="--art:url(images/racer-diner-sm.webp) center/cover">
+        <a href="#detroit-racer" class="proj w2 reveal" style="--art:url(images/dr-downtown-sm.webp) center/cover">
           <div class="tag">Game · Unreal</div>
           <h3>Detroit Racer</h3>
-          <p>A realistic street racer set in downtown Detroit.</p>
-        </article>
+          <p>A playable street racer through downtown Detroit, built in Unreal Engine 5. See it in action →</p>
+        </a>
         <article class="proj w2 reveal" style="--art:url(images/boombox-34-sm.webp) center/cover">
           <div class="tag">3D Print</div>
           <h3>Boombox Phone Case</h3>
@@ -256,6 +270,26 @@
     </div>
   </section>
 
+  <section id="detroit-racer">
+    <div class="wrap">
+      <div class="kicker reveal">Playable · Unreal Engine 5</div>
+      <h2 class="reveal">Detroit Racer.</h2>
+      <p class="lead reveal">A downtown street racing game I'm building in Unreal Engine 5. Drive real Detroit streets like Woodward Ave, pick from a ten-car garage, and chain drifts for points past storefronts and signage made for the game.</p>
+      <div class="racer-hero reveal">
+        <video src="video/detroit-drift.mp4" poster="images/dr-drift.webp" autoplay muted loop playsinline controls aria-label="Detroit Racer gameplay: a drift run through downtown"></video>
+        <span class="live">Gameplay capture</span>
+      </div>
+      <div class="chips reveal">
+        <span><b>10</b> cars in the garage</span>
+        <span>Free drive & callout modes</span>
+        <span>Laps, traffic & weather settings</span>
+        <span>Drift scoring</span>
+        <span>Live minimap & speedometer HUD</span>
+      </div>
+      <div class="racer-strip" id="racer-strip"></div>
+    </div>
+  </section>
+
   <section id="creations">
     <div class="wrap">
       <div class="kicker reveal">Creations</div>
@@ -264,6 +298,7 @@
       <div class="filters reveal" role="group" aria-label="Filter creations">
         <button class="on" data-f="all">All</button>
         <button data-f="music">Music video</button>
+        <button data-f="unreal">Unreal Engine</button>
         <button data-f="anime">Anime</button>
         <button data-f="worlds">Worlds & sets</button>
         <button data-f="design">Design</button>
@@ -324,7 +359,7 @@
 
 <script>
   // ---- Creations gallery. Add an entry here (and its images in /images) to add a picture. ----
-  const CREATIONS = [{"slug": "letgo-note", "cat": "music", "project": "Let Go & Let God", "caption": "The note from Pops, taped to the dash", "w": 1376, "h": 768}, {"slug": "promise-court", "cat": "anime", "project": "PROMISE", "caption": "Justice Court, day one", "w": 2848, "h": 1600}, {"slug": "resort-lounge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Lakeside wine lounge", "w": 1376, "h": 768}, {"slug": "racer-diner", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: classic diner", "w": 2752, "h": 1536}, {"slug": "podium-monolith", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Monolith", "w": 1792, "h": 2400}, {"slug": "boombox-34", "cat": "design", "project": "Boombox Phone Case", "caption": "Concept render", "w": 2400, "h": 1792}, {"slug": "wish-daydream", "cat": "anime", "project": "One Wish", "caption": "The temptation daydream", "w": 1536, "h": 2752, "video": "video/wish-daydream.mp4"}, {"slug": "theatre-lobby", "cat": "worlds", "project": "State Theatre Set", "caption": "Art deco lobby plate", "w": 2752, "h": 1536}, {"slug": "stage-led", "cat": "worlds", "project": "Virtual Production", "caption": "LED volume concept", "w": 2752, "h": 1536}, {"slug": "garden-glass", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: cast art glass", "w": 2048, "h": 2048}, {"slug": "letgo-rope", "cat": "music", "project": "Let Go & Let God", "caption": "Letting go of the rope", "w": 1376, "h": 768}, {"slug": "promise-fall", "cat": "anime", "project": "PROMISE", "caption": "The trust fall", "w": 2848, "h": 1600}, {"slug": "resort-lodge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Snowfall at the lodge", "w": 1376, "h": 768}, {"slug": "racer-pizza", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: pizza shop", "w": 2752, "h": 1536}, {"slug": "podium-slab", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Floating Slab", "w": 1792, "h": 2400}, {"slug": "boombox-front", "cat": "design", "project": "Boombox Phone Case", "caption": "Front view", "w": 2400, "h": 1792}, {"slug": "wish-glitch", "cat": "anime", "project": "One Wish", "caption": "The android starts to glitch", "w": 1536, "h": 2752, "video": "video/wish-glitch.mp4"}, {"slug": "theatre-midnight", "cat": "design", "project": "State Theatre Set", "caption": "Poster: Midnight on State Street", "w": 848, "h": 1264}, {"slug": "garden-terracotta", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: raked terracotta", "w": 2048, "h": 2048}, {"slug": "letgo-hospital", "cat": "music", "project": "Let Go & Let God", "caption": "Walking out into the light", "w": 1376, "h": 768}, {"slug": "promise-ground", "cat": "anime", "project": "PROMISE", "caption": "She stepped aside", "w": 2848, "h": 1600}, {"slug": "resort-suite", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Winter morning suite", "w": 1376, "h": 768}, {"slug": "racer-union", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Union Fried Chicken", "w": 1024, "h": 1024}, {"slug": "podium-spine", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Steel Spine", "w": 1792, "h": 2400}, {"slug": "boombox-case", "cat": "design", "project": "Boombox Phone Case", "caption": "Hip-hop case concept", "w": 2400, "h": 1792}, {"slug": "wish-phone", "cat": "anime", "project": "One Wish", "caption": "The voicemail she ignores", "w": 1536, "h": 2752}, {"slug": "theatre-satellite", "cat": "design", "project": "State Theatre Set", "caption": "Poster: The Last Satellite", "w": 848, "h": 1264}, {"slug": "letgo-church", "cat": "music", "project": "Let Go & Let God", "caption": "Sunday morning, together", "w": 1376, "h": 768}, {"slug": "promise-evidence", "cat": "anime", "project": "PROMISE", "caption": "Exhibit A", "w": 2848, "h": 1600}, {"slug": "racer-pho", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Lakeside Pho", "w": 1024, "h": 1024}, {"slug": "racer-barbers", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Gold Line Barbers", "w": 1024, "h": 1024}];
+  const CREATIONS = [{"slug": "letgo-note", "cat": "music", "project": "Let Go & Let God", "caption": "The note from Pops, taped to the dash", "w": 1376, "h": 768}, {"slug": "promise-court", "cat": "anime", "project": "PROMISE", "caption": "Justice Court, day one", "w": 2848, "h": 1600}, {"slug": "resort-lounge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Lakeside wine lounge", "w": 1376, "h": 768}, {"slug": "racer-diner", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: classic diner", "w": 2752, "h": 1536}, {"slug": "podium-monolith", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Monolith", "w": 1792, "h": 2400}, {"slug": "boombox-34", "cat": "design", "project": "Boombox Phone Case", "caption": "Concept render", "w": 2400, "h": 1792}, {"slug": "wish-daydream", "cat": "anime", "project": "One Wish", "caption": "The temptation daydream", "w": 1536, "h": 2752, "video": "video/wish-daydream.mp4"}, {"slug": "theatre-lobby", "cat": "worlds", "project": "State Theatre Set", "caption": "Art deco lobby plate", "w": 2752, "h": 1536}, {"slug": "stage-led", "cat": "worlds", "project": "Virtual Production", "caption": "LED volume concept", "w": 2752, "h": 1536}, {"slug": "garden-glass", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: cast art glass", "w": 2048, "h": 2048}, {"slug": "letgo-rope", "cat": "music", "project": "Let Go & Let God", "caption": "Letting go of the rope", "w": 1376, "h": 768}, {"slug": "promise-fall", "cat": "anime", "project": "PROMISE", "caption": "The trust fall", "w": 2848, "h": 1600}, {"slug": "resort-lodge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Snowfall at the lodge", "w": 1376, "h": 768}, {"slug": "racer-pizza", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: pizza shop", "w": 2752, "h": 1536}, {"slug": "podium-slab", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Floating Slab", "w": 1792, "h": 2400}, {"slug": "boombox-front", "cat": "design", "project": "Boombox Phone Case", "caption": "Front view", "w": 2400, "h": 1792}, {"slug": "wish-glitch", "cat": "anime", "project": "One Wish", "caption": "The android starts to glitch", "w": 1536, "h": 2752, "video": "video/wish-glitch.mp4"}, {"slug": "theatre-midnight", "cat": "design", "project": "State Theatre Set", "caption": "Poster: Midnight on State Street", "w": 848, "h": 1264}, {"slug": "garden-terracotta", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: raked terracotta", "w": 2048, "h": 2048}, {"slug": "letgo-hospital", "cat": "music", "project": "Let Go & Let God", "caption": "Walking out into the light", "w": 1376, "h": 768}, {"slug": "promise-ground", "cat": "anime", "project": "PROMISE", "caption": "She stepped aside", "w": 2848, "h": 1600}, {"slug": "resort-suite", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Winter morning suite", "w": 1376, "h": 768}, {"slug": "racer-union", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Union Fried Chicken", "w": 1024, "h": 1024}, {"slug": "podium-spine", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Steel Spine", "w": 1792, "h": 2400}, {"slug": "boombox-case", "cat": "design", "project": "Boombox Phone Case", "caption": "Hip-hop case concept", "w": 2400, "h": 1792}, {"slug": "wish-phone", "cat": "anime", "project": "One Wish", "caption": "The voicemail she ignores", "w": 1536, "h": 2752}, {"slug": "theatre-satellite", "cat": "design", "project": "State Theatre Set", "caption": "Poster: The Last Satellite", "w": 848, "h": 1264}, {"slug": "letgo-church", "cat": "music", "project": "Let Go & Let God", "caption": "Sunday morning, together", "w": 1376, "h": 768}, {"slug": "promise-evidence", "cat": "anime", "project": "PROMISE", "caption": "Exhibit A", "w": 2848, "h": 1600}, {"slug": "racer-pho", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Lakeside Pho", "w": 1024, "h": 1024}, {"slug": "racer-barbers", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Gold Line Barbers", "w": 1024, "h": 1024}, {"slug": "dr-drift", "cat": "unreal", "project": "Detroit Racer", "caption": "Drift run into downtown (gameplay)", "w": 1280, "h": 720, "video": "video/detroit-drift.mp4"}, {"slug": "dr-downtown", "cat": "unreal", "project": "Detroit Racer", "caption": "Free drive on Woodward Ave", "w": 1280, "h": 720}, {"slug": "dr-garage", "cat": "unreal", "project": "Detroit Racer", "caption": "Garage and race setup menu", "w": 1280, "h": 720}, {"slug": "dr-redline", "cat": "unreal", "project": "Detroit Racer", "caption": "Motorworks Redline in the garage", "w": 1280, "h": 720}, {"slug": "dr-shop-night", "cat": "unreal", "project": "Detroit Racer", "caption": "Shopfront at night", "w": 1280, "h": 720}, {"slug": "dr-shop-day", "cat": "unreal", "project": "Detroit Racer", "caption": "Shopfront in afternoon light", "w": 1280, "h": 720}, {"slug": "dr-riverside", "cat": "unreal", "project": "Detroit Racer", "caption": "Riverside Loop checkpoint run", "w": 1280, "h": 720}];
 
   // ---- Edit links here. Leave a url empty ("") to show "Coming soon". ----
   const SITE = {
@@ -357,27 +392,30 @@
 
   // creations gallery + lightbox
   const gal = document.getElementById("gallery");
-  CREATIONS.forEach((c, i) => {
+  const strip = document.getElementById("racer-strip");
+  function makeShot(c, i){
     const b = document.createElement("button");
     b.className = "shot"; b.dataset.cat = c.cat; b.dataset.i = i;
     b.innerHTML = `<img loading="lazy" width="${c.w}" height="${c.h}" src="images/${c.slug}-sm.webp" alt=""><figcaption><small></small><span></span></figcaption>${c.video ? '<span class="play" aria-hidden="true">▶</span>' : ""}`;
     b.querySelector("img").alt = c.project + ": " + c.caption;
     b.querySelector("small").textContent = c.project;
     b.querySelector("span").textContent = c.caption;
-    gal.appendChild(b);
-  });
+    return b;
+  }
+  CREATIONS.forEach((c, i) => { if (c.cat === "unreal" && !c.video) strip.appendChild(makeShot(c, i)); });
+  CREATIONS.forEach((c, i) => gal.appendChild(makeShot(c, i)));
   document.querySelectorAll(".filters button").forEach(btn => btn.addEventListener("click", () => {
     document.querySelectorAll(".filters button").forEach(x => x.classList.toggle("on", x === btn));
     const f = btn.dataset.f;
     gal.querySelectorAll(".shot").forEach(s => s.classList.toggle("hide", f !== "all" && s.dataset.cat !== f));
   }));
   const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbVid = lb.querySelector("video"), lbCap = lb.querySelector("p");
-  let cur = 0, lastFocus = null;
-  const visible = () => [...gal.querySelectorAll(".shot:not(.hide)")].map(s => +s.dataset.i);
+  let cur = 0, lastFocus = null, box = gal;
+  const visible = () => [...box.querySelectorAll(".shot:not(.hide)")].map(s => +s.dataset.i);
   function show(i){ cur = i; const c = CREATIONS[i]; if (c.video) { lbImg.hidden = true; lbVid.hidden = false; lbVid.poster = "images/" + c.slug + ".webp"; lbVid.src = c.video; lbVid.play().catch(()=>{}); } else { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.hidden = true; lbImg.hidden = false; } lbImg.src = "images/" + c.slug + ".webp"; lbImg.alt = c.project + ": " + c.caption; lbCap.innerHTML = "<b></b> · <span></span>"; lbCap.querySelector("b").textContent = c.project; lbCap.querySelector("span").textContent = c.caption; }
   function step(d){ const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); }
   function close(){ lbVid.pause(); lb.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
-  gal.addEventListener("click", e => { const s = e.target.closest(".shot"); if (!s) return; lastFocus = s; show(+s.dataset.i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); });
+  document.addEventListener("click", e => { const s = e.target.closest(".shot"); if (!s) return; box = s.parentElement; lastFocus = s; show(+s.dataset.i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); });
   lb.querySelector(".lb-close").onclick = close;
   lb.querySelector(".lb-prev").onclick = () => step(-1);
   lb.querySelector(".lb-next").onclick = () => step(1);
