@@ -74,7 +74,8 @@
   .proj{position:relative;min-height:280px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
   .proj::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art);transition:transform .6s}
   .proj:hover::before{transform:scale(1.05)}
-  .proj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(7,8,12,.92))}
+  .proj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,12,.05) 15%,rgba(7,8,12,.7) 55%,rgba(7,8,12,.96))}
+  .proj h3,.proj p,.proj .tag{text-shadow:0 1px 12px rgba(0,0,0,.6)}
   .proj.w3{grid-column:span 3}.proj.w2{grid-column:span 2}.proj.w4{grid-column:span 4}
   .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
   .proj h3{font-size:24px}
@@ -103,6 +104,10 @@
   .lb-btn:hover{background:rgba(255,255,255,.12)}
   .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
   @media (max-width:640px){.lb-prev,.lb-next{top:auto;bottom:20px}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
+  .card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+  .shot .play{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(7,8,12,.7);display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
+  .lightbox video{max-width:min(1400px,100%);max-height:80vh;border-radius:10px}
+  @media (prefers-reduced-motion:reduce){.card-video{display:none}}
   .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .stat{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -216,12 +221,13 @@
           <h3>Let Go & Let God</h3>
           <p>A gospel single released as IamDJXLR8, inspired by words from my father. Music video in production.</p>
         </article>
-        <article class="proj w2 reveal" style="--art:linear-gradient(160deg,#0b2a3a,#07080c 70%),repeating-linear-gradient(90deg,#7cf0ff14 0 1px,transparent 1px 40px)">
+        <article class="proj w2 reveal" style="--art:url(images/theatre-lobby-sm.webp) center/cover">
           <div class="tag">Unreal · Virtual Set</div>
           <h3>State Theatre Corner</h3>
-          <p>An Ann Arbor street corner rebuilt as a live virtual set.</p>
+          <p>An Ann Arbor street corner rebuilt as a live virtual set, down to the lobby and posters.</p>
         </article>
-        <article class="proj w2 reveal" style="--art:radial-gradient(circle at 30% 20%,#b18cff66,transparent 55%),linear-gradient(180deg,#140d26,#07080c)">
+        <article class="proj w2 reveal" style="--art:url(images/wish-glitch-sm.webp) center/cover">
+          <video class="card-video" src="video/wish-glitch.mp4" poster="images/wish-glitch-sm.webp" autoplay muted loop playsinline aria-hidden="true"></video>
           <div class="tag">Anime · Short</div>
           <h3>One Wish</h3>
           <p>Maya meets an android with ten seconds to grant her wish.</p>
@@ -236,10 +242,10 @@
           <h3>Boombox Phone Case</h3>
           <p>A retro boombox shell for the iPhone, modeled and printed in-house.</p>
         </article>
-        <article class="proj w3 reveal" style="--art:linear-gradient(140deg,#16243a,#0b0f18 60%),radial-gradient(circle at 80% 80%,#7cf0ff33,transparent 45%)">
+        <article class="proj w3 reveal" style="--art:url(images/garden-glass-sm.webp) center/cover">
           <div class="tag">Blender → Unreal</div>
           <h3>The Winter Garden</h3>
-          <p>A glass-roofed atrium recreated as a real-time environment.</p>
+          <p>A glass-roofed atrium recreated as a real-time environment, with custom-generated materials.</p>
         </article>
         <article class="proj w3 reveal" style="--art:url(images/resort-lounge-sm.webp) center/cover">
           <div class="tag">Animation · YouTube</div>
@@ -311,13 +317,14 @@
   <button class="lb-btn lb-close" aria-label="Close">✕</button>
   <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
   <img alt="">
+  <video controls loop playsinline muted hidden></video>
   <p></p>
   <button class="lb-btn lb-next" aria-label="Next">›</button>
 </div>
 
 <script>
   // ---- Creations gallery. Add an entry here (and its images in /images) to add a picture. ----
-  const CREATIONS = [{"slug": "letgo-note", "cat": "music", "project": "Let Go & Let God", "caption": "The note from Pops, taped to the dash", "w": 1376, "h": 768}, {"slug": "promise-court", "cat": "anime", "project": "PROMISE", "caption": "Justice Court, day one", "w": 2848, "h": 1600}, {"slug": "resort-lounge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Lakeside wine lounge", "w": 1376, "h": 768}, {"slug": "racer-diner", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: classic diner", "w": 2752, "h": 1536}, {"slug": "podium-monolith", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Monolith", "w": 1792, "h": 2400}, {"slug": "boombox-34", "cat": "design", "project": "Boombox Phone Case", "caption": "Concept render", "w": 2400, "h": 1792}, {"slug": "letgo-rope", "cat": "music", "project": "Let Go & Let God", "caption": "Letting go of the rope", "w": 1376, "h": 768}, {"slug": "promise-fall", "cat": "anime", "project": "PROMISE", "caption": "The trust fall", "w": 2848, "h": 1600}, {"slug": "resort-lodge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Snowfall at the lodge", "w": 1376, "h": 768}, {"slug": "racer-pizza", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: pizza shop", "w": 2752, "h": 1536}, {"slug": "podium-slab", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Floating Slab", "w": 1792, "h": 2400}, {"slug": "boombox-front", "cat": "design", "project": "Boombox Phone Case", "caption": "Front view", "w": 2400, "h": 1792}, {"slug": "letgo-hospital", "cat": "music", "project": "Let Go & Let God", "caption": "Walking out into the light", "w": 1376, "h": 768}, {"slug": "promise-ground", "cat": "anime", "project": "PROMISE", "caption": "She stepped aside", "w": 2848, "h": 1600}, {"slug": "resort-suite", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Winter morning suite", "w": 1376, "h": 768}, {"slug": "racer-union", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Union Fried Chicken", "w": 1024, "h": 1024}, {"slug": "podium-spine", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Steel Spine", "w": 1792, "h": 2400}, {"slug": "boombox-case", "cat": "design", "project": "Boombox Phone Case", "caption": "Hip-hop case concept", "w": 2400, "h": 1792}, {"slug": "letgo-church", "cat": "music", "project": "Let Go & Let God", "caption": "Sunday morning, together", "w": 1376, "h": 768}, {"slug": "promise-evidence", "cat": "anime", "project": "PROMISE", "caption": "Exhibit A", "w": 2848, "h": 1600}, {"slug": "racer-pho", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Lakeside Pho", "w": 1024, "h": 1024}, {"slug": "racer-barbers", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Gold Line Barbers", "w": 1024, "h": 1024}];
+  const CREATIONS = [{"slug": "letgo-note", "cat": "music", "project": "Let Go & Let God", "caption": "The note from Pops, taped to the dash", "w": 1376, "h": 768}, {"slug": "promise-court", "cat": "anime", "project": "PROMISE", "caption": "Justice Court, day one", "w": 2848, "h": 1600}, {"slug": "resort-lounge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Lakeside wine lounge", "w": 1376, "h": 768}, {"slug": "racer-diner", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: classic diner", "w": 2752, "h": 1536}, {"slug": "podium-monolith", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Monolith", "w": 1792, "h": 2400}, {"slug": "boombox-34", "cat": "design", "project": "Boombox Phone Case", "caption": "Concept render", "w": 2400, "h": 1792}, {"slug": "wish-daydream", "cat": "anime", "project": "One Wish", "caption": "The temptation daydream", "w": 1536, "h": 2752, "video": "video/wish-daydream.mp4"}, {"slug": "theatre-lobby", "cat": "worlds", "project": "State Theatre Set", "caption": "Art deco lobby plate", "w": 2752, "h": 1536}, {"slug": "stage-led", "cat": "worlds", "project": "Virtual Production", "caption": "LED volume concept", "w": 2752, "h": 1536}, {"slug": "garden-glass", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: cast art glass", "w": 2048, "h": 2048}, {"slug": "letgo-rope", "cat": "music", "project": "Let Go & Let God", "caption": "Letting go of the rope", "w": 1376, "h": 768}, {"slug": "promise-fall", "cat": "anime", "project": "PROMISE", "caption": "The trust fall", "w": 2848, "h": 1600}, {"slug": "resort-lodge", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Snowfall at the lodge", "w": 1376, "h": 768}, {"slug": "racer-pizza", "cat": "worlds", "project": "Detroit Racer", "caption": "Storefront: pizza shop", "w": 2752, "h": 1536}, {"slug": "podium-slab", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Floating Slab", "w": 1792, "h": 2400}, {"slug": "boombox-front", "cat": "design", "project": "Boombox Phone Case", "caption": "Front view", "w": 2400, "h": 1792}, {"slug": "wish-glitch", "cat": "anime", "project": "One Wish", "caption": "The android starts to glitch", "w": 1536, "h": 2752, "video": "video/wish-glitch.mp4"}, {"slug": "theatre-midnight", "cat": "design", "project": "State Theatre Set", "caption": "Poster: Midnight on State Street", "w": 848, "h": 1264}, {"slug": "garden-terracotta", "cat": "worlds", "project": "The Winter Garden", "caption": "Material study: raked terracotta", "w": 2048, "h": 2048}, {"slug": "letgo-hospital", "cat": "music", "project": "Let Go & Let God", "caption": "Walking out into the light", "w": 1376, "h": 768}, {"slug": "promise-ground", "cat": "anime", "project": "PROMISE", "caption": "She stepped aside", "w": 2848, "h": 1600}, {"slug": "resort-suite", "cat": "worlds", "project": "Luxury Resort Loop", "caption": "Winter morning suite", "w": 1376, "h": 768}, {"slug": "racer-union", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Union Fried Chicken", "w": 1024, "h": 1024}, {"slug": "podium-spine", "cat": "design", "project": "Steel & Stone Podium", "caption": "Concept: Steel Spine", "w": 1792, "h": 2400}, {"slug": "boombox-case", "cat": "design", "project": "Boombox Phone Case", "caption": "Hip-hop case concept", "w": 2400, "h": 1792}, {"slug": "wish-phone", "cat": "anime", "project": "One Wish", "caption": "The voicemail she ignores", "w": 1536, "h": 2752}, {"slug": "theatre-satellite", "cat": "design", "project": "State Theatre Set", "caption": "Poster: The Last Satellite", "w": 848, "h": 1264}, {"slug": "letgo-church", "cat": "music", "project": "Let Go & Let God", "caption": "Sunday morning, together", "w": 1376, "h": 768}, {"slug": "promise-evidence", "cat": "anime", "project": "PROMISE", "caption": "Exhibit A", "w": 2848, "h": 1600}, {"slug": "racer-pho", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Lakeside Pho", "w": 1024, "h": 1024}, {"slug": "racer-barbers", "cat": "design", "project": "Detroit Racer", "caption": "Signage: Gold Line Barbers", "w": 1024, "h": 1024}];
 
   // ---- Edit links here. Leave a url empty ("") to show "Coming soon". ----
   const SITE = {
@@ -353,7 +360,7 @@
   CREATIONS.forEach((c, i) => {
     const b = document.createElement("button");
     b.className = "shot"; b.dataset.cat = c.cat; b.dataset.i = i;
-    b.innerHTML = `<img loading="lazy" width="${c.w}" height="${c.h}" src="images/${c.slug}-sm.webp" alt=""><figcaption><small></small><span></span></figcaption>`;
+    b.innerHTML = `<img loading="lazy" width="${c.w}" height="${c.h}" src="images/${c.slug}-sm.webp" alt=""><figcaption><small></small><span></span></figcaption>${c.video ? '<span class="play" aria-hidden="true">▶</span>' : ""}`;
     b.querySelector("img").alt = c.project + ": " + c.caption;
     b.querySelector("small").textContent = c.project;
     b.querySelector("span").textContent = c.caption;
@@ -364,12 +371,12 @@
     const f = btn.dataset.f;
     gal.querySelectorAll(".shot").forEach(s => s.classList.toggle("hide", f !== "all" && s.dataset.cat !== f));
   }));
-  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("p");
+  const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbVid = lb.querySelector("video"), lbCap = lb.querySelector("p");
   let cur = 0, lastFocus = null;
   const visible = () => [...gal.querySelectorAll(".shot:not(.hide)")].map(s => +s.dataset.i);
-  function show(i){ cur = i; const c = CREATIONS[i]; lbImg.src = "images/" + c.slug + ".webp"; lbImg.alt = c.project + ": " + c.caption; lbCap.innerHTML = "<b></b> · <span></span>"; lbCap.querySelector("b").textContent = c.project; lbCap.querySelector("span").textContent = c.caption; }
+  function show(i){ cur = i; const c = CREATIONS[i]; if (c.video) { lbImg.hidden = true; lbVid.hidden = false; lbVid.poster = "images/" + c.slug + ".webp"; lbVid.src = c.video; lbVid.play().catch(()=>{}); } else { lbVid.pause(); lbVid.removeAttribute("src"); lbVid.hidden = true; lbImg.hidden = false; } lbImg.src = "images/" + c.slug + ".webp"; lbImg.alt = c.project + ": " + c.caption; lbCap.innerHTML = "<b></b> · <span></span>"; lbCap.querySelector("b").textContent = c.project; lbCap.querySelector("span").textContent = c.caption; }
   function step(d){ const v = visible(); const k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); }
-  function close(){ lb.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  function close(){ lbVid.pause(); lb.classList.remove("open"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
   gal.addEventListener("click", e => { const s = e.target.closest(".shot"); if (!s) return; lastFocus = s; show(+s.dataset.i); lb.classList.add("open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); });
   lb.querySelector(".lb-close").onclick = close;
   lb.querySelector(".lb-prev").onclick = () => step(-1);
