@@ -7,64 +7,92 @@
 <meta name="description" content="A.I. Ivory: extended reality virtual production, AI-driven animation, music as IamDJXLR8, and 3D-printed design from Michigan.">
 <meta property="og:title" content="A.I. Ivory">
 <meta property="og:description" content="Virtual production, AI film, music and 3D design.">
-<meta name="theme-color" content="#07080c">
+<meta name="theme-color" content="#0b1426">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#07080c; --bg2:#0e1118; --line:#1d2230; --text:#e9ecf3; --muted:#8b93a7;
-    --accent:#7cf0ff; --accent2:#b18cff; --warm:#ffcf7a;
-    --radius:18px; --max:1160px;
+    --bg:#0b1426; --bg2:#12203d; --line:#24365c; --text:#f3f5f9; --muted:#97a3c0;
+    --accent:#ffb547; --accent2:#ffb547; --warm:#ffb547; --tally:#ff3b2f;
+    --radius:6px; --max:1240px;
+    --display:"Archivo",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--text);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;letter-spacing:-.02em}
+  h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+  h3{font-weight:700}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 
   /* nav */
-  header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid transparent;transition:border-color .3s}
-  header.scrolled{border-color:var(--line)}
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(rgba(11,20,38,.75),rgba(11,20,38,0));transition:background .3s}
+  header.scrolled{background:rgba(11,20,38,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-  .logo{font-family:"Space Grotesk";font-weight:700;font-size:20px;letter-spacing:.02em}
-  .logo span{color:var(--accent)}
-  .links{display:flex;gap:24px;white-space:nowrap;font-size:14px;color:var(--muted)}
-  .links a:hover{color:var(--text)}
-  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+  .logo{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:19px;display:flex;align-items:center;gap:10px}
+  .logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tally);box-shadow:0 0 10px var(--tally)}
+  .logo span{color:var(--text)}
+  .navr{display:flex;align-items:center;gap:30px}
+  .quick{display:flex;gap:26px;font-size:15px;font-weight:500}
+  .quick a{color:var(--text);opacity:.8}.quick a:hover{opacity:1;color:var(--accent)}
+  .menu-btn{display:flex;align-items:center;gap:10px;background:var(--text);border:0;color:var(--bg);border-radius:3px;padding:10px 16px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+  .menu-btn i{display:grid;gap:4px}.menu-btn i::before,.menu-btn i::after{content:"";display:block;width:16px;height:2px;background:currentColor}
+  @media (max-width:820px){.quick{display:none}}
+  /* rundown overlay menu */
+  .rundown{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+  .rundown.open{visibility:visible;opacity:1}
+  .rd-list{overflow:auto;padding:28px clamp(24px,5vw,72px) 48px}
+  .rd-top{display:flex;justify-content:space-between;align-items:center;height:56px;margin-bottom:20px}
+  .rd-close{background:none;border:1px solid var(--line);color:var(--text);border-radius:3px;padding:9px 16px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer}
+  .rd-close:hover{border-color:var(--text)}
+  .rd-group{margin-top:16px}
+  .rd-group h4{font:500 14px "Instrument Sans",sans-serif;color:var(--accent);margin-bottom:4px}
+  .rd-list a{display:grid;grid-template-columns:44px 1fr auto;align-items:baseline;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .rd-list a b{font:800 clamp(20px,2.2vw,28px)/1.15 var(--display);font-stretch:125%;transition:color .2s,transform .25s}
+  .rd-list a small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+  .rd-list a em{font-style:normal;color:var(--muted);font-size:14px;text-align:right}
+  .rd-list a:hover b,.rd-list a:focus-visible b{color:var(--accent);transform:translateX(6px)}
+  .rd-preview{position:relative;overflow:hidden;background:#000}
+  .rd-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s}
+  .rd-preview .lt{position:absolute;left:32px;right:32px;bottom:36px;display:flex;align-items:stretch;font-family:var(--display);font-stretch:125%}
+  .rd-preview .lt span{background:var(--tally);color:#fff;font-weight:800;font-size:14px;padding:10px 14px;display:flex;align-items:center}
+  .rd-preview .lt strong{background:rgba(11,20,38,.88);padding:10px 16px;font-size:20px;font-weight:800}
+  body.menu-open{overflow:hidden}
+  @media (max-width:900px){.rundown{grid-template-columns:1fr}.rd-preview{display:none}.rd-list a em{display:none}}
 
   /* hero */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
-  #grid{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-  .glow{position:absolute;width:720px;height:720px;border-radius:50%;filter:blur(120px);opacity:.28;pointer-events:none}
-  .glow.a{background:var(--accent);top:-240px;right:-200px}
-  .glow.b{background:var(--accent2);bottom:-320px;left:-260px}
-  .hero .wrap{position:relative}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
-  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px;overflow:hidden;background:#000}
+  .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,20,38,.35) 0%,rgba(11,20,38,.1) 35%,rgba(11,20,38,.82) 78%,var(--bg) 100%)}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .onair{display:inline-flex;align-items:stretch;margin-bottom:22px;font-family:var(--display);font-stretch:125%}
+  .onair span{background:var(--tally);color:#fff;font-weight:800;font-size:13px;padding:7px 12px;display:flex;align-items:center;gap:8px}
+  .onair span::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s infinite}
+  .onair strong{background:rgba(11,20,38,.85);font-weight:700;font-size:15px;padding:7px 14px}
+  .hero .vtoggle{position:absolute;right:24px;bottom:24px;z-index:2;background:rgba(11,20,38,.7);border:1px solid var(--line);color:var(--text);border-radius:3px;padding:8px 12px;font:500 13px "Instrument Sans",sans-serif;cursor:pointer}
   @keyframes pulse{50%{opacity:.3}}
-  .hero h1{font-size:clamp(44px,8vw,104px);font-weight:700;max-width:11ch}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{max-width:560px;margin-top:26px;font-size:clamp(17px,1.6vw,20px);color:var(--muted)}
+  .hero h1{font-size:clamp(64px,15vw,232px);font-weight:900;line-height:.86;letter-spacing:-.03em;text-transform:uppercase;margin-left:-.04em}
+  .hero p{max-width:600px;margin-top:22px;font-size:clamp(17px,1.6vw,21px);color:#d6dcea}
   .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.primary{background:var(--text);color:var(--bg)}
-  .btn.ghost{border:1px solid var(--line);color:var(--text)}
-  .btn.ghost:hover{border-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:3px;font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+  .btn.primary{background:var(--accent);color:#1a1205}
+  .btn.primary:hover{background:#ffc874}
+  .btn.ghost{border:1px solid rgba(243,245,249,.35);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--text)}
 
   /* sections */
-  section{padding:120px 0;border-top:1px solid var(--line)}
-  .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-  h2{font-size:clamp(34px,4.6vw,58px);max-width:18ch}
+  section{padding:128px 0;border-top:1px solid var(--line);scroll-margin-top:40px}
+  .kicker{font-size:15px;font-weight:500;color:var(--accent);margin-bottom:14px}
+  h2{font-size:clamp(38px,5.4vw,76px);max-width:16ch}
   .lead{color:var(--muted);max-width:620px;margin-top:18px;font-size:18px}
 
   .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
   .card{background:linear-gradient(180deg,var(--bg2),rgba(14,17,24,.4));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .3s,transform .3s}
   .card:hover{border-color:#2d3548;transform:translateY(-4px)}
-  .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;background:rgba(124,240,255,.08);color:var(--accent)}
-  .card:nth-child(2) .icon{background:rgba(177,140,255,.1);color:var(--accent2)}
+  .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px;background:rgba(255,181,71,.1);color:var(--accent)}
+  .card:nth-child(2) .icon{background:rgba(255,59,47,.12);color:var(--tally)}
   .card:nth-child(3) .icon{background:rgba(255,207,122,.1);color:var(--warm)}
   .card:nth-child(4) .icon{background:rgba(255,255,255,.06);color:var(--text)}
   .card h3{font-size:20px;margin-bottom:10px}
@@ -74,26 +102,26 @@
   .proj{position:relative;min-height:280px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
   .proj::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--art);transition:transform .6s}
   .proj:hover::before{transform:scale(1.05)}
-  .proj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,8,12,.05) 15%,rgba(7,8,12,.7) 55%,rgba(7,8,12,.96))}
+  .proj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,38,.05) 15%,rgba(11,20,38,.7) 55%,rgba(11,20,38,.96))}
   .proj h3,.proj p,.proj .tag{text-shadow:0 1px 12px rgba(0,0,0,.6)}
   .proj.w3{grid-column:span 3}.proj.w2{grid-column:span 2}.proj.w4{grid-column:span 4}
-  .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .tag{font-size:12px;color:var(--accent);margin-bottom:8px}
   .proj h3{font-size:24px}
   .proj p{color:#b9c0d0;font-size:14px;margin-top:6px;max-width:44ch}
 
 
   /* creations gallery */
   .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-  .filters button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+  .filters button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:3px;padding:9px 18px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
   .filters button:hover{color:var(--text);border-color:#2d3548}
   .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
   .gallery{columns:3 320px;column-gap:16px;margin-top:32px}
   .shot{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--bg2);display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left}
   .shot img{display:block;width:100%;height:auto;transition:transform .6s}
   .shot:hover img{transform:scale(1.04)}
-  .shot figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(7,8,12,.9));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s}
+  .shot figcaption{position:absolute;inset:auto 0 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(11,20,38,.9));font-size:14px;opacity:0;transform:translateY(6px);transition:all .3s}
   .shot:hover figcaption,.shot:focus-visible figcaption{opacity:1;transform:none}
-  .shot figcaption small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .shot figcaption small{display:block;font-size:11px;color:var(--accent);margin-bottom:2px}
   .shot.hide{display:none}
   .lightbox{position:fixed;inset:0;z-index:100;background:rgba(4,5,8,.94);display:none;align-items:center;justify-content:center;padding:24px;flex-direction:column;gap:14px}
   .lightbox.open{display:flex}
@@ -105,16 +133,16 @@
   .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
   @media (max-width:640px){.lb-prev,.lb-next{top:auto;bottom:20px}.lb-prev{left:calc(50% - 60px)}.lb-next{right:calc(50% - 60px)}}
   .card-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-  .shot .play{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(7,8,12,.7);display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
+  .shot .play{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(11,20,38,.7);display:grid;place-items:center;font-size:13px;border:1px solid var(--line)}
   .lightbox video{max-width:min(1400px,100%);max-height:80vh;border-radius:10px}
   @media (prefers-reduced-motion:reduce){.card-video{display:none}}
   /* detroit racer showcase */
   .racer-hero{position:relative;margin-top:48px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
   .racer-hero video{width:100%;height:100%;display:block;object-fit:cover}
-  .racer-hero .live{position:absolute;top:16px;left:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,8,12,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+  .racer-hero .live{position:absolute;top:16px;left:16px;font-size:12px;background:rgba(11,20,38,.7);border:1px solid var(--line);padding:6px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
   .racer-hero .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 10px #ff5a3c}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted)}
+  .chips span{border:1px solid var(--line);border-radius:3px;padding:8px 16px;font-size:14px;color:var(--muted)}
   .chips b{color:var(--text);font-weight:500}
   .racer-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
   .racer-strip .shot{margin:0}
@@ -123,18 +151,12 @@
   .mf-grid{grid-template-columns:repeat(2,1fr)}
   @media (max-width:640px){.mf-grid{grid-template-columns:1fr}}
   .racer-strip .shot img{aspect-ratio:16/9;object-fit:cover}
-  @media (max-width:1600px){
-    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
-    .links.open{display:flex}
-    .links a{padding:16px 24px;border-top:1px solid var(--line)}
-    .menu-btn{display:block}
-  }
   @media (max-width:960px){.racer-strip{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.racer-strip{grid-template-columns:1fr}}
   .lcb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
   .lcb-grid figure{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#000}
   .lcb-grid video{width:100%;height:100%;object-fit:cover;display:block}
-  .lcb-grid figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-size:14px;background:linear-gradient(transparent,rgba(7,8,12,.85))}
+  .lcb-grid figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-size:14px;background:linear-gradient(transparent,rgba(11,20,38,.85))}
   @media (max-width:960px){.lcb-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:640px){.lcb-grid{grid-template-columns:1fr}}
   /* smartstage */
@@ -144,10 +166,10 @@
   .ss-boards .shot{margin:0}.ss-boards .shot img{aspect-ratio:16/9;object-fit:cover}
   .ss-all{display:none;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
   .ss-all.open{display:grid}.ss-all .shot{margin:0}.ss-all .shot img{aspect-ratio:16/9;object-fit:cover}
-  .sub{font-family:"Space Grotesk";font-size:24px;margin-top:64px}
+  .sub{font-family:var(--display);font-stretch:125%;font-size:28px;margin:72px 0 10px}
   .pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
   .pipeline div{border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
-  .pipeline b{display:block;color:var(--accent);font-family:"Space Grotesk";font-size:13px;letter-spacing:.12em;margin-bottom:6px}
+  .pipeline b{display:block;color:var(--accent);font-family:var(--display);font-stretch:125%;font-size:15px;margin-bottom:6px}
   .pipeline span{font-size:15px}
   .pipeline small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
   @media (max-width:960px){.ss-grid,.ss-all{grid-template-columns:1fr 1fr}.pipeline{grid-template-columns:1fr 1fr}}
@@ -155,13 +177,13 @@
   .split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .stat{border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .stat b{display:block;font-family:"Space Grotesk";font-size:22px;margin-bottom:6px}
+  .stat b{display:block;font-family:var(--display);font-size:22px;margin-bottom:6px}
   .stat span{color:var(--muted);font-size:14px}
 
   .channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
   .chan{border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;justify-content:space-between;align-items:center;transition:border-color .3s,background .3s}
   .chan:hover{border-color:var(--accent);background:var(--bg2)}
-  .chan b{font-family:"Space Grotesk";font-size:18px}
+  .chan b{font-family:var(--display);font-size:18px}
   .chan small{display:block;color:var(--muted);font-size:13px}
   .chan.soon{opacity:.55;pointer-events:none}
 
@@ -175,7 +197,7 @@
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.eyebrow::before{animation:none}html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.onair span::before{animation:none}html{scroll-behavior:auto}}
 
   @media (max-width:960px){
     .pillars,.channels{grid-template-columns:1fr 1fr}
@@ -184,10 +206,6 @@
     .split{grid-template-columns:1fr;gap:40px}
   }
   @media (max-width:640px){
-    .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
-    .links.open{display:flex}
-    .links a{padding:16px 24px;border-top:1px solid var(--line)}
-    .menu-btn{display:block}
     .pillars,.channels,.projects,.stats{grid-template-columns:1fr}
     section{padding:88px 0}
   }
@@ -197,50 +215,72 @@
 
 <header id="top">
   <nav class="wrap">
-    <a class="logo" href="#">A.I.<span>&nbsp;Ivory</span></a>
-    <button class="menu-btn" aria-label="Open menu" aria-expanded="false">Menu</button>
-    <div class="links">
-      <a href="#reel">Reel</a>
-      <a href="#create">What I make</a>
-      <a href="#smartstage">SmartStage</a>
-      <a href="#work">Work</a>
-      <a href="#detroit-racer">Detroit Racer</a>
-      <a href="#spec-ads">Spec Ads</a>
-      <a href="#mini-films">Mini Films</a>
-      <a href="#lofi-cafe-bistro">Lofi Cafe Bistro</a>
-      <a href="#creations">Creations</a>
-      <a href="#studio">Studio</a>
-      <a href="#about">About</a>
-      <a href="guides.html">disguise Guides</a>
-      <a href="#follow">Follow</a>
-      <a href="#contact">Contact</a>
+    <a class="logo" href="#" aria-label="A.I. Ivory home">A.I. <span>Ivory</span></a>
+    <div class="navr">
+      <div class="quick">
+        <a href="#reel">Reels</a>
+        <a href="#smartstage">SmartStage</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      </div>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="rundown"><i aria-hidden="true"></i>Menu</button>
     </div>
   </nav>
 </header>
 
+<div class="rundown" id="rundown" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="rd-list">
+    <div class="rd-top"><span class="logo">A.I. <span>Ivory</span></span><button class="rd-close">Close</button></div>
+    <div class="rd-group"><h4>Watch</h4>
+      <a href="#reel" data-img="unreal-buzz-poster" data-t="Sizzle and Unreal buzz reels"><small>01</small><b>Reels</b><em>2 reels</em></a>
+    </div>
+    <div class="rd-group"><h4>Build</h4>
+      <a href="#create" data-img="stage-led" data-t="Four disciplines, one pipeline"><small>02</small><b>What I make</b><em>Overview</em></a>
+      <a href="#smartstage" data-img="ss-design-live" data-t="A.R. SmartStage"><small>03</small><b>SmartStage</b><em>xR sets</em></a>
+      <a href="#work" data-img="letgo-rope" data-t="Selected work"><small>04</small><b>Projects</b><em>Selected work</em></a>
+      <a href="#detroit-racer" data-img="dr-lap" data-t="Detroit Racer"><small>05</small><b>Detroit Racer</b><em>Unreal game</em></a>
+    </div>
+    <div class="rd-group"><h4>Film and channels</h4>
+      <a href="#spec-ads" data-img="spec-listening" data-t="Spec spots"><small>06</small><b>Spec Ads</b><em>Commercials</em></a>
+      <a href="#mini-films" data-img="mf-saturday-on-state" data-t="Small films. Real moments."><small>07</small><b>Mini Films</b><em>Short films</em></a>
+      <a href="#lofi-cafe-bistro" data-img="lcb01_golden" data-t="Lofi Cafe Bistro"><small>08</small><b>Lofi Cafe Bistro</b><em>YouTube</em></a>
+      <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>09</small><b>Creations</b><em>Full gallery</em></a>
+    </div>
+    <div class="rd-group"><h4>About</h4>
+      <a href="#studio" data-img="about-stage-xr" data-t="The studio"><small>10</small><b>Studio</b><em>The stage</em></a>
+      <a href="#about" data-img="about-group-zoom" data-t="Hi, I'm Ivory"><small>11</small><b>About me</b><em>Photos</em></a>
+      <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>12</small><b>disguise Guides</b><em>Training decks</em></a>
+      <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>13</small><b>Follow</b><em>Socials</em></a>
+      <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>14</small><b>Contact</b><em>Get in touch</em></a>
+    </div>
+  </div>
+  <div class="rd-preview" aria-hidden="true"><img id="rd-img" src="images/unreal-buzz-poster.webp" alt=""><div class="lt"><span>NEXT</span><strong id="rd-t">Sizzle and Unreal buzz reels</strong></div></div>
+</div>
+
 <main>
   <div class="hero">
-    <canvas id="grid" aria-hidden="true"></canvas>
-    <div class="glow a"></div><div class="glow b"></div>
+    <img class="poster" src="images/hero-poster.webp" alt="">
+    <video id="hero-v" src="video/hero-loop.mp4" poster="images/hero-poster.webp" muted playsinline loop preload="auto" aria-hidden="true"></video>
     <div class="wrap">
-      <div class="eyebrow">Live from Michigan</div>
-      <h1>Where <em>real stages</em> meet AI imagination.</h1>
-      <p>A.I. Ivory is the creative lab of Ivory Wright, a virtual production operator building xR sets, AI-driven anime, original music and 3D-printed design.</p>
+      <div class="onair"><span>ON AIR</span><strong>Live from Michigan</strong></div>
+      <h1>A.I.<br>Ivory</h1>
+      <p>Virtual production sets, Unreal worlds, AI film and music, made by Ivory Wright on a working broadcast stage.</p>
       <div class="cta">
-        <a class="btn primary" href="#reel">▶ Watch the reel</a>
+        <a class="btn primary" href="#reel">Watch the reels</a>
         <a class="btn ghost" href="#work">See the work</a>
-              </div>
+      </div>
     </div>
+    <button class="vtoggle" id="vtoggle" aria-label="Pause background video">Pause</button>
   </div>
 
   <section id="reel">
     <div class="wrap">
-      <div class="kicker reveal">Sizzle reel · 45 seconds</div>
+      <div class="kicker reveal">Sizzle reel, 45 seconds</div>
       <h2 class="reveal">The work, in motion.</h2>
       <div class="racer-hero reveal" style="margin-top:40px">
         <video src="video/sizzle-reel.mp4" poster="images/sizzle-poster.webp" controls playsinline preload="metadata" aria-label="A.I. Ivory sizzle reel"></video>
       </div>
-      <div class="kicker reveal" style="margin-top:56px">Unreal Engine buzz reel · 44 seconds</div>
+      <div class="kicker reveal" style="margin-top:56px">Unreal Engine buzz reel, 44 seconds</div>
       <h3 class="sub reveal" style="margin-top:6px">Built in Unreal Engine 5.</h3>
       <p class="reveal" style="color:var(--muted);margin:0 0 18px">Real-time captures straight from the Unreal projects: Detroit Racer, the East Gateway, Oak Courtyard and State Theatre sets, and the Network Resilience animation, cut to an original techno track.</p>
       <div class="racer-hero reveal">
@@ -281,21 +321,21 @@
 
   <section id="smartstage">
     <div class="wrap">
-      <div class="kicker reveal">Studio A · xR virtual production</div>
+      <div class="kicker reveal">Studio A, xR virtual production</div>
       <h2 class="reveal">A.R. SmartStage.</h2>
       <p class="lead reveal">Augmented-reality broadcast sets for the SmartStage xR studio. Every look starts as a concept board, then gets built in Unreal Engine 5 and run live through disguise with camera tracking, so presenters can walk, point and present inside the set.</p>
       <div class="chips reveal">
         <span><b>59</b> set looks</span>
         <span><b>10</b> concept boards</span>
         <span><b>3</b> sets built in Unreal</span>
-        <span>Unreal Engine 5 · disguise · RenderStream</span>
+        <span>Unreal Engine 5, disguise, RenderStream</span>
         <span>Presenter-ready: screens, data walls, art walls</span>
       </div>
       <div class="pipeline reveal">
-        <div><b>01 · CONCEPT</b><span>AI concept boards</span><small>Six looks per board, picked with the team</small></div>
-        <div><b>02 · BUILD</b><span>Blender → Unreal Engine 5</span><small>Nanite geometry, Lumen lighting</small></div>
-        <div><b>03 · STAGE</b><span>disguise + tracking</span><small>RenderStream, calibration, colour</small></div>
-        <div><b>04 · LIVE</b><span>On air</span><small>Presenter inside the set, in real time</small></div>
+        <div><b>1 Concept</b><span>AI concept boards</span><small>Six looks per board, picked with the team</small></div>
+        <div><b>2 Build</b><span>Blender → Unreal Engine 5</span><small>Nanite geometry, Lumen lighting</small></div>
+        <div><b>3 Stage</b><span>disguise + tracking</span><small>RenderStream, calibration, colour</small></div>
+        <div><b>4 Live</b><span>On air</span><small>Presenter inside the set, in real time</small></div>
       </div>
       <h3 class="sub reveal">Built in Unreal Engine 5</h3>
       <p class="reveal" style="color:var(--muted,#9aa);margin:-6px 0 0">My SmartStage design live on stage, plus real renders from the Unreal builds: State Theatre, East Gateway and the Oak Courtyard presenter set.</p>
@@ -315,23 +355,23 @@
       <h2 class="reveal">Recent projects.</h2>
       <div class="projects">
         <article class="proj w4 reveal" style="--art:url(images/letgo-rope-sm.webp) center/cover">
-          <div class="tag">Music · Single</div>
+          <div class="tag">Music, Single</div>
           <h3>Let Go & Let God</h3>
           <p>A gospel single released as IamDJXLR8, inspired by words from my father. Music video in production.</p>
         </article>
         <article class="proj w2 reveal" style="--art:url(images/theatre-lobby-sm.webp) center/cover">
-          <div class="tag">Unreal · Virtual Set</div>
+          <div class="tag">Unreal, Virtual Set</div>
           <h3>State Theatre Corner</h3>
           <p>An Ann Arbor street corner rebuilt as a live virtual set, down to the lobby and posters.</p>
         </article>
         <article class="proj w2 reveal" style="--art:url(images/wish-glitch-sm.webp) center/cover">
           <video class="card-video" src="video/wish-glitch.mp4" poster="images/wish-glitch-sm.webp" autoplay muted loop playsinline aria-hidden="true"></video>
-          <div class="tag">Anime · Short</div>
+          <div class="tag">Anime, Short</div>
           <h3>One Wish</h3>
           <p>Maya meets an android with ten seconds to grant her wish.</p>
         </article>
         <a href="#detroit-racer" class="proj w2 reveal" style="--art:url(images/dr-downtown-sm.webp) center/cover">
-          <div class="tag">Game · Unreal</div>
+          <div class="tag">Game, Unreal</div>
           <h3>Detroit Racer</h3>
           <p>A playable street racer through downtown Detroit, built in Unreal Engine 5. See it in action →</p>
         </a>
@@ -346,7 +386,7 @@
           <p>A glass-roofed atrium recreated as a real-time environment, with custom-generated materials.</p>
         </article>
         <article class="proj w3 reveal" style="--art:url(images/resort-lounge-sm.webp) center/cover">
-          <div class="tag">Animation · YouTube</div>
+          <div class="tag">Animation, YouTube</div>
           <h3>Luxury Resort Loop</h3>
           <p>A seamless looping escape scored with an original track.</p>
         </article>
@@ -356,7 +396,7 @@
 
   <section id="detroit-racer">
     <div class="wrap">
-      <div class="kicker reveal">Playable · Unreal Engine 5</div>
+      <div class="kicker reveal">Playable, Unreal Engine 5</div>
       <h2 class="reveal">Detroit Racer.</h2>
       <p class="lead reveal">A downtown street racing game I'm building in Unreal Engine 5. Drive real Detroit streets like Woodward Ave, pick from a ten-car garage, and chain drifts for points past storefronts and signage made for the game.</p>
       <div class="racer-hero reveal">
@@ -379,7 +419,7 @@
 
   <section id="spec-ads">
     <div class="wrap">
-      <div class="kicker reveal">Spec ads · AI film</div>
+      <div class="kicker reveal">Spec ads, AI film</div>
       <h2 class="reveal">Spec spots.</h2>
       <p class="lead reveal">Commercial concepts made on spec with AI image and video tools: product hero shots, lifestyle rooms and a heist-style reveal, cut together in a 26-second buzz reel.</p>
       <div class="racer-hero reveal" style="margin-top:32px">
@@ -401,7 +441,7 @@
 
   <section id="lofi-cafe-bistro">
     <div class="wrap">
-      <div class="kicker reveal">YouTube channel · Ambient worlds</div>
+      <div class="kicker reveal">YouTube channel, Ambient worlds</div>
       <h2 class="reveal">Lofi Cafe Bistro.</h2>
       <p class="lead reveal">Long-form lofi, jazz and cello sets played over cozy animated spaces: lakeside lounges, lodge libraries, snowy cabins and twilight porches. Every scene is designed, animated and looped in-house.</p>
       <div class="lcb-grid">
@@ -584,12 +624,25 @@
     lcbVids.forEach(v => vio.observe(v));
   }
 
-  // nav
+  // nav + rundown menu
   const header = document.querySelector("header");
-  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 10), { passive: true });
-  const btn = document.querySelector(".menu-btn"), links = document.querySelector(".links");
-  btn.addEventListener("click", () => { const o = links.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
-  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 40), { passive: true });
+  const btn = document.querySelector(".menu-btn"), rd = document.getElementById("rundown");
+  const rdImg = document.getElementById("rd-img"), rdT = document.getElementById("rd-t");
+  function setMenu(o){ rd.classList.toggle("open", o); document.body.classList.toggle("menu-open", o); btn.setAttribute("aria-expanded", o);
+    if (o) rd.querySelector(".rd-list a").focus(); else btn.focus(); }
+  btn.addEventListener("click", () => setMenu(true));
+  rd.querySelector(".rd-close").addEventListener("click", () => setMenu(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && rd.classList.contains("open")) setMenu(false); });
+  rd.querySelectorAll(".rd-list a").forEach(a => {
+    const show = () => { rdImg.src = "images/" + a.dataset.img + ".webp"; rdT.textContent = a.dataset.t; };
+    a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
+    a.addEventListener("click", () => { rd.classList.remove("open"); document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", false); });
+  });
+  rd.addEventListener("keydown", e => { if (e.key !== "Tab") return;
+    const f = [...rd.querySelectorAll("a,button")], first = f[0], last = f[f.length-1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } });
 
   // reveal on scroll
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
@@ -597,28 +650,13 @@
   }), { threshold: .12 }) : null;
   document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
-  // hero: perspective LED-floor grid
-  const cv = document.getElementById("grid"), ctx = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let w, h, t = 0;
-  function size(){ const d = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w*d; cv.height = h*d; ctx.setTransform(d,0,0,d,0,0); }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    const hz = h*.52, cx = w/2;
-    ctx.lineWidth = 1;
-    for (let i=-24;i<=24;i++){
-      ctx.strokeStyle = `rgba(124,240,255,${.16 - Math.abs(i)*.004})`;
-      ctx.beginPath(); ctx.moveTo(cx + i*8, hz); ctx.lineTo(cx + i*w*.12, h); ctx.stroke();
-    }
-    for (let j=0;j<18;j++){
-      const p = ((j + t) % 18) / 18, y = hz + (h-hz) * p*p;
-      ctx.strokeStyle = `rgba(177,140,255,${p*.35})`;
-      ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke();
-    }
-    if (!still){ t += .012; requestAnimationFrame(draw); }
-  }
-  addEventListener("resize", () => { size(); if (still) draw(); });
-  size(); draw();
+  // hero background video (paused for reduced motion)
+  const hv = document.getElementById("hero-v"), vt = document.getElementById("vtoggle");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function setV(play){ if (play) { hv.play().catch(()=>{}); vt.textContent = "Pause"; vt.setAttribute("aria-label","Pause background video"); }
+    else { hv.pause(); vt.textContent = "Play"; vt.setAttribute("aria-label","Play background video"); } }
+  setV(!calm);
+  vt.addEventListener("click", () => setV(hv.paused));
 </script>
 </body>
 </html>
