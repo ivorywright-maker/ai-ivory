@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A.I. Ivory — Virtual Production, AI Film & Music</title>
-<meta name="description" content="A.I. Ivory: extended reality virtual production, AI-driven animation, music as IamDJXLR8, and 3D-printed design from Michigan.">
+<meta name="description" content="Ivory Wright: creative technology and virtual production with 20+ years in digital media. Unreal Engine, disguise, AI film and music as IamDJXLR8. Where creativity meets technology.">
 <meta property="og:title" content="A.I. Ivory">
 <meta property="og:description" content="Virtual production, AI film, music and 3D design.">
 <meta name="theme-color" content="#0b1426">
@@ -209,6 +209,43 @@
     .pillars,.channels,.projects,.stats{grid-template-columns:1fr}
     section{padding:88px 0}
   }
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts div{padding:28px 24px 28px 0}
+  .facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+  .facts b{display:block;font:900 clamp(44px,6vw,80px)/1 var(--display);font-stretch:125%;color:var(--accent)}
+  .facts span{color:var(--muted);font-size:15px}
+  .tech-note{color:var(--muted);max-width:62ch;margin-bottom:20px}
+  .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .flow li{counter-increment:f;padding:22px 20px;position:relative;background:var(--bg2)}
+  .flow li+li{border-left:1px solid var(--line)}
+  .flow li::before{content:counter(f);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tally);color:#fff;font:800 13px var(--display);margin-bottom:12px}
+  .flow b{display:block;font:700 18px/1.2 var(--display);font-stretch:115%;margin-bottom:6px}
+  .flow span{color:var(--muted);font-size:14px}
+  .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .tools div{background:var(--bg);padding:22px}
+  .tools b{display:block;font:700 18px var(--display);font-stretch:115%;margin-bottom:6px}
+  .tools span{color:var(--muted);font-size:14px}
+  .tech-split{align-items:start;gap:48px}
+  .steps{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;gap:8px}
+  .steps li{counter-increment:s;border:1px solid var(--line);padding:10px 14px;border-radius:3px;font-size:15px}
+  .steps li::before{content:counter(s) "  ";color:var(--accent);font-weight:600}
+  .steps li:last-child{border-color:var(--accent)}
+  .checks{list-style:none}
+  .checks li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+  .checks li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--tally)}
+  .about-split{align-items:start;margin-top:56px}
+  .story p{color:#cfd6e6;margin-bottom:16px;max-width:64ch}
+  .does dt{font:700 19px var(--display);font-stretch:115%;margin-top:18px}
+  .does dd{color:var(--muted);margin-top:4px}
+  .approach{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .approach div{border-top:2px solid var(--accent);padding-top:14px}
+  .approach b{display:block;font:700 17px/1.25 var(--display);font-stretch:110%;margin-bottom:6px}
+  .approach span{color:var(--muted);font-size:14px}
+  .focus{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .focus li{border:1px solid var(--line);border-radius:3px;padding:8px 14px;font-size:14px;color:#cfd6e6}
+  @media (max-width:960px){.flow,.tools,.approach{grid-template-columns:1fr 1fr}.flow li+li{border-left:0}.flow li{border-top:1px solid var(--line)}}
+  @media (max-width:640px){.flow,.tools,.approach,.facts{grid-template-columns:1fr}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -247,8 +284,8 @@
       <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>09</small><b>Creations</b><em>Full gallery</em></a>
     </div>
     <div class="rd-group"><h4>About</h4>
-      <a href="#studio" data-img="about-stage-xr" data-t="The studio"><small>10</small><b>Studio</b><em>The stage</em></a>
-      <a href="#about" data-img="about-group-zoom" data-t="Hi, I'm Ivory"><small>11</small><b>About me</b><em>Photos</em></a>
+      <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>10</small><b>Studio</b><em>Tech and workflow</em></a>
+      <a href="#about" data-img="about-group-zoom" data-t="Where creativity meets technology"><small>11</small><b>About me</b><em>Photos</em></a>
       <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>12</small><b>disguise Guides</b><em>Training decks</em></a>
       <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>13</small><b>Follow</b><em>Socials</em></a>
       <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>14</small><b>Contact</b><em>Get in touch</em></a>
@@ -483,27 +520,104 @@
   </section>
 
   <section id="studio">
-    <div class="wrap split">
-      <div>
-        <div class="kicker reveal">The studio</div>
-        <h2 class="reveal">Built on a working broadcast stage.</h2>
-        <p class="lead reveal">Everything here is tested on a professional extended reality studio, with LED volumes, camera tracking and real-time engines running live, not just in a render queue.</p>
+    <div class="wrap">
+      <div class="kicker reveal">The studio</div>
+      <h2 class="reveal">Built on a working broadcast stage.</h2>
+      <p class="lead reveal">Everything on this site is tested in a real virtual production studio: LED and projection volumes, tracked cameras, media servers and real-time engines running live for 200+ sessions a year, not just in a render queue.</p>
+
+      <div class="facts reveal">
+        <div><b>20+</b><span>years in digital media, design and production</span></div>
+        <div><b>2019</b><span>joined Michigan Ross Office of Digital Education</span></div>
+        <div><b>200+</b><span>studio sessions supported each year</span></div>
       </div>
-      <div class="stats">
-        <div class="stat reveal"><b>Unreal Engine</b><span>Real-time sets and worlds</span></div>
-        <div class="stat reveal"><b>disguise</b><span>xR, AR and RenderStream</span></div>
-        <div class="stat reveal"><b>Blender</b><span>Modeling and cleanup</span></div>
-        <div class="stat reveal"><b>AI tools</b><span>Concepts, characters, sound</span></div>
+
+      <h3 class="sub reveal">How a live xR session flows</h3>
+      <p class="reveal tech-note">The signal path behind a SmartStage class, from the tracked camera to the student on Zoom.</p>
+      <ol class="flow reveal">
+        <li><b>Tracked camera</b><span>Cinema cameras with optical tracking send lens and position data every frame.</span></li>
+        <li><b>Media server</b><span>disguise takes the tracking, maps the stage and drives the LED and projection surfaces.</span></li>
+        <li><b>Real-time engine</b><span>Unreal Engine renders the set through RenderStream, matched to the camera's exact view.</span></li>
+        <li><b>The stage</b><span>The presenter stands inside the set, lit to match, with slides and a live Zoom wall in view.</span></li>
+        <li><b>Program out</b><span>The composited picture goes to the recording, the room and remote students in real time.</span></li>
+      </ol>
+
+      <h3 class="sub reveal">Toolkit</h3>
+      <div class="tools reveal">
+        <div><b>Unreal Engine 5</b><span>Real-time sets, Lumen lighting, Nanite geometry, Remote Control presets for live set changes.</span></div>
+        <div><b>disguise</b><span>xR and AR workflows, RenderStream, spatial and colour calibration, set extension.</span></div>
+        <div><b>Notch</b><span>Real-time motion graphics and generative looks for the stage.</span></div>
+        <div><b>Stage Precision</b><span>Tracking data, show control and device integration.</span></div>
+        <div><b>Camera and lighting</b><span>Tracked camera rigs, lens data, teleprompters, LED lighting matched to the set.</span></div>
+        <div><b>Signal and sync</b><span>SDI and IP video, genlock and timecode, network design for media servers.</span></div>
+        <div><b>Blender</b><span>Modeling, cleanup and texturing before a set goes into Unreal.</span></div>
+        <div><b>AI tools</b><span>Concept boards, textures, characters, music and fast previs.</span></div>
       </div>
+
+      <div class="split tech-split">
+        <div>
+          <h3 class="sub reveal">Calibration order</h3>
+          <p class="reveal tech-note">The order I run before every xR show. Colour is always last.</p>
+          <ol class="steps reveal">
+            <li>Virtual lineup</li><li>Video Receive Delay</li><li>Spatial primaries</li><li>Lens secondaries</li><li>Tracker delay</li><li>Colour</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="sub reveal">Show-day checks</h3>
+          <p class="reveal tech-note">What gets confirmed before the cameras roll.</p>
+          <ul class="checks reveal">
+            <li>Genlock and timecode locked on every device</li>
+            <li>Tracking live, zero point and lens files loaded</li>
+            <li>Frame rate holding with headroom on the render nodes</li>
+            <li>Colour and exposure matched between wall and camera</li>
+            <li>Slides, Zoom wall and talkback tested with the presenter</li>
+          </ul>
+        </div>
+      </div>
+      <p class="reveal" style="margin-top:36px"><a class="btn ghost" href="guides.html">Open my disguise study guides</a></p>
     </div>
   </section>
 
   <section id="about">
     <div class="wrap">
       <div class="kicker reveal">About me</div>
-      <h2 class="reveal">Hi, I'm Ivory.</h2>
-      <p class="lead reveal">I'm Ivory Wright, a senior technical operator on the SmartStage, an extended reality broadcast studio at the University of Michigan. I run the LED volumes, camera tracking and real-time engines behind live classes, and I love walking new cohorts through how it all works. Outside the studio I build worlds in Unreal, make music as IamDJXLR8 and create under the A.I. Ivory name.</p>
+      <h2 class="reveal">Where creativity meets technology.</h2>
+      <p class="lead reveal">I'm Ivory Wright, a creative technology and virtual production professional with 20+ years of experience bringing digital media, immersive environments and storytelling together. At the University of Michigan's Ross School of Business, I help lead studio operations and virtual production workflows, connecting people, creative ideas and complex technology to make ambitious productions work.</p>
       <div class="about-hero reveal" id="about-hero"></div>
+
+      <div class="split about-split">
+        <div class="story reveal">
+          <h3 class="sub" style="margin-top:0">The story</h3>
+          <p>My work is driven by a simple belief: technology is most powerful when it serves a story, solves a real problem or creates an experience people remember.</p>
+          <p>Since 2019 I've worked with the Ross School of Business Office of Digital Education, bringing together production planning, studio management, technical direction, workflow development and hands-on problem solving. That can mean preparing a studio for a high-stakes recording, coordinating people and technology across a production, refining a virtual environment, or finding a smarter way to make the whole process work.</p>
+          <p>A successful production is more than what appears on screen. It's the planning behind the session, the design of the environment, the coordination of the crew, the integration of the equipment and the troubleshooting that keeps everything moving. I enjoy working across that full picture.</p>
+          <p>My curiosity doesn't stop when the studio lights go down. I build independent projects in AI-assisted content, visual storytelling, 3D design and printing, food and BBQ media, and experimental production, under the A.I. Ivory name and as the music artist IamDJXLR8.</p>
+        </div>
+        <div class="reveal">
+          <h3 class="sub" style="margin-top:0">What I do</h3>
+          <dl class="does">
+            <dt>Virtual production and studio operations</dt><dd>LED-based virtual production, camera systems, lighting, media servers, signal paths and the workflows that tie them together, ready when the cameras roll.</dd>
+            <dt>Creative technology and immersive media</dt><dd>Real-time graphics, 3D environments and spatial design with Unreal Engine, disguise, Notch and Stage Precision.</dd>
+            <dt>Production leadership and collaboration</dt><dd>Coordinating studio work and guiding creative teams from preparation through delivery, with clear communication and calm troubleshooting.</dd>
+            <dt>AI and digital storytelling</dt><dd>Testing how AI and emerging tools can speed up ideas, design and production, and turning that into content people want to watch.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="sub reveal">How I approach the work</h3>
+      <div class="approach reveal">
+        <div><b>Start with the experience.</b><span>Understand what the audience, presenter or production actually needs.</span></div>
+        <div><b>Connect the creative and the technical.</b><span>Bring the right people, tools and processes together.</span></div>
+        <div><b>Make complexity usable.</b><span>Build workflows that are clear, repeatable and dependable.</span></div>
+        <div><b>Stay curious.</b><span>Test new technology, question old assumptions, keep learning.</span></div>
+        <div><b>Deliver with purpose.</b><span>Judge success by the experience, not by how complicated the setup looks.</span></div>
+      </div>
+
+      <h3 class="sub reveal">Areas of focus</h3>
+      <ul class="focus reveal">
+        <li>Virtual production</li><li>Studio management</li><li>Digital media</li><li>Real-time graphics</li><li>Unreal Engine</li><li>LED environments</li><li>disguise</li><li>Notch</li><li>Stage Precision</li><li>Camera and lighting systems</li><li>Production workflows</li><li>Creative direction</li><li>Team collaboration</li><li>AI-assisted content</li><li>Immersive storytelling</li><li>3D design</li>
+      </ul>
+
+      <h3 class="sub reveal">On the stage and on the road</h3>
       <div class="about-grid" id="about-grid"></div>
     </div>
   </section>
