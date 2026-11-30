@@ -246,6 +246,17 @@
   .focus li{border:1px solid var(--line);border-radius:3px;padding:8px 14px;font-size:14px;color:#cfd6e6}
   @media (max-width:960px){.flow,.tools,.approach{grid-template-columns:1fr 1fr}.flow li+li{border-left:0}.flow li{border-top:1px solid var(--line)}}
   @media (max-width:640px){.flow,.tools,.approach,.facts{grid-template-columns:1fr}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+  .strengths{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .strengths div{background:var(--bg2);padding:22px}
+  .strengths b{display:block;font:700 18px var(--display);font-stretch:115%;margin-bottom:8px;color:var(--accent)}
+  .strengths span{color:#cfd6e6;font-size:14px}
+  .builds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .builds a{border:1px solid var(--line);border-top:2px solid var(--tally);padding:18px;transition:border-color .2s}
+  .builds a:hover{border-color:var(--text)}
+  .builds b{display:block;font:700 17px/1.25 var(--display);font-stretch:110%;margin-bottom:6px}
+  .builds span{color:var(--muted);font-size:14px}
+  @media (max-width:960px){.strengths,.builds{grid-template-columns:1fr 1fr}}
+  @media (max-width:640px){.strengths,.builds{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,7 +296,7 @@
     </div>
     <div class="rd-group"><h4>About</h4>
       <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>10</small><b>Studio</b><em>Tech and workflow</em></a>
-      <a href="#about" data-img="about-group-zoom" data-t="Where creativity meets technology"><small>11</small><b>About me</b><em>Photos</em></a>
+      <a href="#about" data-img="about-group-zoom" data-t="Virtual Production Producer"><small>11</small><b>About me</b><em>Photos</em></a>
       <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>12</small><b>disguise Guides</b><em>Training decks</em></a>
       <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>13</small><b>Follow</b><em>Socials</em></a>
       <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>14</small><b>Contact</b><em>Get in touch</em></a>
@@ -527,7 +538,7 @@
 
       <div class="facts reveal">
         <div><b>20+</b><span>years in digital media, design and production</span></div>
-        <div><b>2018</b><span>joined Michigan Ross as Virtual Production Producer and Studio Manager</span></div>
+        <div><b>2018</b><span>joined Michigan Ross as Virtual Production Producer</span></div>
         <div><b>200+</b><span>studio sessions supported each year</span></div>
       </div>
 
@@ -580,41 +591,50 @@
   <section id="about">
     <div class="wrap">
       <div class="kicker reveal">About me</div>
-      <h2 class="reveal">Where creativity meets technology.</h2>
-      <p class="lead reveal">I'm Ivory Wright, a creative technology and virtual production professional with 20+ years of experience bringing digital media, immersive environments and storytelling together. As Virtual Production Producer and Studio Manager at the University of Michigan's Ross School of Business, I lead studio operations and virtual production workflows, connecting people, creative ideas and complex technology to make ambitious productions work.</p>
+      <h2 class="reveal">Virtual Production Producer.</h2>
+      <p class="lead reveal">I'm Ivory Wright, Virtual Production Producer at the University of Michigan's Ross School of Business since 2018. I run the technical side of an xR studio: LED and projection volumes, tracked cameras, media servers, real-time engines and the signal path that ties them together, for 200+ sessions a year. I bring 20+ years in digital media, immersive technology and design to every build.</p>
       <div class="about-hero reveal" id="about-hero"></div>
+
+      <h3 class="sub reveal">Technical strengths</h3>
+      <div class="strengths reveal">
+        <div><b>xR and LED volumes</b><span>disguise xR workflows, spatial and colour calibration, set extension, RenderStream to Unreal render nodes, LED and projection mapping.</span></div>
+        <div><b>Real-time engines</b><span>Unreal Engine 5 set building with Lumen and Nanite, Remote Control presets for live set changes, Sequencer, Notch graphics.</span></div>
+        <div><b>Camera tracking and lenses</b><span>Tracked camera rigs, lens files and zero points, tracker delay and Video Receive Delay, Stage Precision for tracking and show control.</span></div>
+        <div><b>Signal flow and sync</b><span>SDI and 12G, IP video and NDI, genlock and tri-level sync, timecode, media-server networking with VLANs and jumbo frames.</span></div>
+        <div><b>Colour and image quality</b><span>Waveform and vectorscope, 10-bit pipelines, matching exposure and colour between the wall and the camera.</span></div>
+        <div><b>Studio systems</b><span>Cinema cameras, LED lighting, teleprompters, talkback and Zoom walls so in-room and remote students share one class.</span></div>
+        <div><b>Set and asset pipeline</b><span>AI concept boards to Blender to Unreal: modeling, texturing, cleanup and disguise-ready packaging.</span></div>
+        <div><b>Production and troubleshooting</b><span>Session planning, crew coordination, show-day checklists and calm, fast fault-finding when the cameras are live.</span></div>
+      </div>
+
+      <h3 class="sub reveal">Recent technical builds</h3>
+      <div class="builds reveal">
+        <a href="#smartstage"><b>SmartStage set library</b><span>59 set looks and 3 full Unreal builds (East Gateway, Oak Courtyard, State Theatre) for live classes.</span></a>
+        <a href="#smartstage"><b>State Theatre, disguise-ready</b><span>RenderStream channels on 5 cameras, null point, 44-control Remote Control preset for live sun, exposure and marquee text.</span></a>
+        <a href="guides.html"><b>disguise xR training guides</b><span>4 study decks, 267 slides: networking, genlock, tracking, calibration, colour and troubleshooting.</span></a>
+        <a href="#detroit-racer"><b>Detroit Racer</b><span>A playable downtown Detroit street racer built in Unreal, with game modes, day-to-night lighting and HUD.</span></a>
+      </div>
 
       <div class="split about-split">
         <div class="story reveal">
-          <h3 class="sub" style="margin-top:0">The story</h3>
-          <p>My work is driven by a simple belief: technology is most powerful when it serves a story, solves a real problem or creates an experience people remember.</p>
-          <p>Since 2018 I've been the Virtual Production Producer and Studio Manager for the Ross School of Business Office of Digital Education, bringing together production planning, studio management, technical direction, workflow development and hands-on problem solving. That can mean preparing a studio for a high-stakes recording, coordinating people and technology across a production, refining a virtual environment, or finding a smarter way to make the whole process work.</p>
-          <p>A successful production is more than what appears on screen. It's the planning behind the session, the design of the environment, the coordination of the crew, the integration of the equipment and the troubleshooting that keeps everything moving. I enjoy working across that full picture.</p>
-          <p>My curiosity doesn't stop when the studio lights go down. I build independent projects in AI-assisted content, visual storytelling, 3D design and printing, food and BBQ media, and experimental production, under the A.I. Ivory name and as the music artist IamDJXLR8.</p>
+          <h3 class="sub" style="margin-top:0">The work behind the work</h3>
+          <p>A successful production is more than what appears on screen. It's the planning behind the session, the design of the environment, the coordination of the crew, the integration of the equipment and the troubleshooting that keeps everything moving. I translate complex production requirements into dependable, repeatable experiences.</p>
+          <p>Outside the studio I test new tools on my own projects: AI-assisted film and content, 3D design and printing, and music as IamDJXLR8, all under the A.I. Ivory name.</p>
         </div>
         <div class="reveal">
-          <h3 class="sub" style="margin-top:0">What I do</h3>
+          <h3 class="sub" style="margin-top:0">How I approach the work</h3>
           <dl class="does">
-            <dt>Virtual production and studio operations</dt><dd>LED-based virtual production, camera systems, lighting, media servers, signal paths and the workflows that tie them together, ready when the cameras roll.</dd>
-            <dt>Creative technology and immersive media</dt><dd>Real-time graphics, 3D environments and spatial design with Unreal Engine, disguise, Notch and Stage Precision.</dd>
-            <dt>Production leadership and collaboration</dt><dd>Coordinating studio work and guiding creative teams from preparation through delivery, with clear communication and calm troubleshooting.</dd>
-            <dt>AI and digital storytelling</dt><dd>Testing how AI and emerging tools can speed up ideas, design and production, and turning that into content people want to watch.</dd>
+            <dt>Start with the experience.</dt><dd>Understand what the audience, presenter or production actually needs.</dd>
+            <dt>Make complexity usable.</dt><dd>Build workflows that are clear, repeatable and dependable.</dd>
+            <dt>Connect the creative and the technical.</dt><dd>Bring the right people, tools and processes together.</dd>
+            <dt>Stay curious.</dt><dd>Test new technology, question old assumptions, keep learning.</dd>
           </dl>
         </div>
       </div>
 
-      <h3 class="sub reveal">How I approach the work</h3>
-      <div class="approach reveal">
-        <div><b>Start with the experience.</b><span>Understand what the audience, presenter or production actually needs.</span></div>
-        <div><b>Connect the creative and the technical.</b><span>Bring the right people, tools and processes together.</span></div>
-        <div><b>Make complexity usable.</b><span>Build workflows that are clear, repeatable and dependable.</span></div>
-        <div><b>Stay curious.</b><span>Test new technology, question old assumptions, keep learning.</span></div>
-        <div><b>Deliver with purpose.</b><span>Judge success by the experience, not by how complicated the setup looks.</span></div>
-      </div>
-
-      <h3 class="sub reveal">Areas of focus</h3>
+      <h3 class="sub reveal">Tools and systems</h3>
       <ul class="focus reveal">
-        <li>Virtual production</li><li>Studio management</li><li>Digital media</li><li>Real-time graphics</li><li>Unreal Engine</li><li>LED environments</li><li>disguise</li><li>Notch</li><li>Stage Precision</li><li>Camera and lighting systems</li><li>Production workflows</li><li>Creative direction</li><li>Team collaboration</li><li>AI-assisted content</li><li>Immersive storytelling</li><li>3D design</li>
+        <li>disguise</li><li>Unreal Engine 5</li><li>RenderStream</li><li>Notch</li><li>Stage Precision</li><li>Camera tracking</li><li>LED volumes</li><li>Projection mapping</li><li>Genlock and timecode</li><li>SDI and IP video</li><li>Colour calibration</li><li>Cinema cameras</li><li>Studio lighting</li><li>Blender</li><li>AI content tools</li><li>Production workflows</li>
       </ul>
 
       <h3 class="sub reveal">On the stage and on the road</h3>
