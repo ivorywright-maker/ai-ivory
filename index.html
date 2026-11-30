@@ -881,6 +881,15 @@
     a.addEventListener("mouseenter", show); a.addEventListener("focus", show);
     a.addEventListener("click", () => { rd.classList.remove("open"); document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", false); });
   });
+  // in-page links: jump straight to the section, then re-align once lazy images above it have loaded
+  function goTo(id){ const t = document.getElementById(id); if (!t) return;
+    const align = () => t.scrollIntoView({ behavior: "auto", block: "start" });
+    align(); history.pushState(null, "", "#" + id);
+    [150, 500, 1200, 2500].forEach(ms => setTimeout(align, ms)); }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href").slice(1); if (!id || !document.getElementById(id)) return;
+    e.preventDefault(); document.body.classList.remove("menu-open"); rd.classList.remove("open"); btn.setAttribute("aria-expanded", false); goTo(id); }));
+  if (location.hash.length > 1) addEventListener("load", () => goTo(location.hash.slice(1)));
   rd.addEventListener("keydown", e => { if (e.key !== "Tab") return;
     const f = [...rd.querySelectorAll("a,button")], first = f[0], last = f[f.length-1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
