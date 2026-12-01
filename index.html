@@ -869,7 +869,7 @@
     b.querySelector("span").textContent = c.caption;
     return b;
   }
-  CREATIONS.forEach((c, i) => { if (c.cat === "unreal" && !c.video) strip.appendChild(makeShot(c, i)); });
+  CREATIONS.forEach((c, i) => { if (c.cat === "unreal" && c.project === "Detroit Racer" && !c.video) strip.appendChild(makeShot(c, i)); });
   CREATIONS.forEach((c, i) => { if (c.g !== 0) gal.appendChild(makeShot(c, i)); });
   const ssBox = { feat: "ss-feat", board: "ss-boards", built: "ss-built" };
   CREATIONS.forEach((c, i) => {
