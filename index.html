@@ -187,6 +187,13 @@
   .chan small{display:block;color:var(--muted);font-size:13px}
   .chan.soon{opacity:.55;pointer-events:none}
 
+  .nr-item{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:64px}
+  .nr-item video{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--line);border-radius:6px;background:#0b1426}
+  .nr-n{display:block;font:900 64px/1 var(--display);font-stretch:125%;color:var(--accent)}
+  .nr-item h3{font:800 30px/1.1 var(--display);font-stretch:118%;margin:10px 0 14px}
+  .nr-item blockquote{margin:0 0 16px;padding-left:16px;border-left:3px solid var(--accent);font-size:18px;line-height:1.5;color:var(--text)}
+  .nr-item p{color:var(--muted);line-height:1.6;margin:0}
+  @media (max-width:900px){.nr-item{grid-template-columns:1fr;gap:20px}}
   .contact{text-align:center}
   .contact h2{margin:0 auto}
   .contact .lead{margin:18px auto 0}
@@ -315,22 +322,23 @@
       <a href="#create" data-img="stage-led" data-t="Four disciplines, one pipeline"><small>02</small><b>What I make</b><em>Overview</em></a>
       <a href="#smartstage" data-img="ss-design-live" data-t="A.R. SmartStage"><small>03</small><b>SmartStage</b><em>xR sets</em></a>
       <a href="#winter-garden" data-img="wg-ue-stair" data-t="The Winter Garden, real and rebuilt"><small>04</small><b>Winter Garden</b><em>Unreal build</em></a>
-      <a href="#work" data-img="letgo-rope" data-t="Selected work"><small>05</small><b>Projects</b><em>Selected work</em></a>
-      <a href="#detroit-racer" data-img="dr-lap" data-t="Detroit Racer"><small>06</small><b>Detroit Racer</b><em>Unreal game</em></a>
+      <a href="#network-resilience" data-img="nr-shock-poster" data-t="Network robustness and resilience"><small>05</small><b>Network Resilience</b><em>Educational animation</em></a>
+      <a href="#work" data-img="letgo-rope" data-t="Selected work"><small>06</small><b>Projects</b><em>Selected work</em></a>
+      <a href="#detroit-racer" data-img="dr-lap" data-t="Detroit Racer"><small>07</small><b>Detroit Racer</b><em>Unreal game</em></a>
     </div>
     <div class="rd-group"><h4>Film and channels</h4>
-      <a href="#spec-ads" data-img="spec-listening" data-t="Spec spots"><small>07</small><b>Spec Ads</b><em>Commercials</em></a>
-      <a href="#mini-films" data-img="mf-saturday-on-state" data-t="Small films. Real moments."><small>08</small><b>Mini Films</b><em>Short films</em></a>
-      <a href="#printing" data-img="p3d-1568213" data-t="From prompt to print"><small>09</small><b>3D Printing</b><em>iPrint3D</em></a>
-      <a href="#lofi-cafe-bistro" data-img="lcb01_golden" data-t="Lofi Cafe Bistro"><small>10</small><b>Lofi Cafe Bistro</b><em>YouTube</em></a>
-      <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>11</small><b>Creations</b><em>Full gallery</em></a>
+      <a href="#spec-ads" data-img="spec-listening" data-t="Spec spots"><small>08</small><b>Spec Ads</b><em>Commercials</em></a>
+      <a href="#mini-films" data-img="mf-saturday-on-state" data-t="Small films. Real moments."><small>09</small><b>Mini Films</b><em>Short films</em></a>
+      <a href="#printing" data-img="p3d-1568213" data-t="From prompt to print"><small>10</small><b>3D Printing</b><em>iPrint3D</em></a>
+      <a href="#lofi-cafe-bistro" data-img="lcb01_golden" data-t="Lofi Cafe Bistro"><small>11</small><b>Lofi Cafe Bistro</b><em>YouTube</em></a>
+      <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>12</small><b>Creations</b><em>Full gallery</em></a>
     </div>
     <div class="rd-group"><h4>About</h4>
-      <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>12</small><b>Studio</b><em>Tech and workflow</em></a>
-      <a href="#about" data-img="about-group-zoom" data-t="Virtual Production Producer"><small>13</small><b>About me</b><em>Photos</em></a>
-      <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>14</small><b>disguise Guides</b><em>Training decks</em></a>
-      <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>15</small><b>Follow</b><em>Socials</em></a>
-      <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>16</small><b>Contact</b><em>Get in touch</em></a>
+      <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>13</small><b>Studio</b><em>Tech and workflow</em></a>
+      <a href="#about" data-img="about-group-zoom" data-t="Virtual Production Producer"><small>14</small><b>About me</b><em>Photos</em></a>
+      <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>15</small><b>disguise Guides</b><em>Training decks</em></a>
+      <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>16</small><b>Follow</b><em>Socials</em></a>
+      <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>17</small><b>Contact</b><em>Get in touch</em></a>
     </div>
   </div>
   <div class="rd-preview" aria-hidden="true"><img id="rd-img" src="images/unreal-buzz-poster.webp" alt=""><div class="lt"><span>NEXT</span><strong id="rd-t">Sizzle and Unreal buzz reels</strong></div></div>
@@ -460,6 +468,49 @@
         <div><b>Materials</b><span>Tileable PBR textures made in OpenArt: terracotta lamella, sandstone, terrazzo, carpet, perforated metal and aqua art glass.</span></div>
         <div><b>Live controls</b><span>A Blueprint look controller for day, evening and night, plus a Remote Control preset for web and Loupedeck.</span></div>
         <div><b>Broadcast ready</b><span>An LED wall fed by a live media player, a coffee bar under the mezzanine, seven named cameras and a Sequencer reveal move.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="network-resilience">
+    <div class="wrap">
+      <div class="kicker reveal">Educational animation</div>
+      <h2 class="reveal">Network robustness and resilience.</h2>
+      <p class="lead reveal">An explainer that makes a complex idea easier to see. The script names three things that decide how a network survives a shock and how it recovers. Each one gets its own short animation, built so a student can follow the idea without knowing network science.</p>
+      <div class="nr-list">
+        <article class="nr-item reveal">
+          <video src="video/nr-shock_types.mp4" poster="images/nr-shock-poster.webp" controls playsinline preload="none" aria-label="Animation: how a pandemic, a war and a targeted sanction spread across a world trade network"></video>
+          <div>
+            <span class="nr-n">1</span>
+            <h3>The shock itself</h3>
+            <blockquote>A pandemic spreads differently than a war. A war spreads differently than a targeted sanction.</blockquote>
+            <p>A world trade network takes three hits in turn. The pandemic travels along the connections and reaches almost every hub. The war spreads through geography and cuts routes that cross the conflict zone, so trade reroutes around it. The sanction cuts one player's links precisely while everything else keeps flowing, and that player recovers through new partners and intermediaries.</p>
+          </div>
+        </article>
+        <article class="nr-item reveal">
+          <video src="video/nr-network_structure.mp4" poster="images/nr-structure-poster.webp" controls playsinline preload="none" aria-label="Animation: the same shock hitting a tightly clustered network and a loosely connected one"></video>
+          <div>
+            <span class="nr-n">2</span>
+            <h3>The structure of the network</h3>
+            <blockquote>A tightly clustered network absorbs shocks differently than a loosely connected one.</blockquote>
+            <p>The same shock hits two networks side by side. In the clustered one it floods a single group, stops at the few bridges, and the group shares the load and bounces back. In the loose one it travels much farther but weaker, strands nodes that lost their only link, and recovers slowly as new links form. A meter under each network tracks the share of nodes hit.</p>
+          </div>
+        </article>
+        <article class="nr-item reveal">
+          <video src="video/nr-player_response.mp4" poster="images/nr-response-poster.webp" controls playsinline preload="none" aria-label="Animation: one player hunkers down locally, reaches for a distant partner, then coordinates with others"></video>
+          <div>
+            <span class="nr-n">3</span>
+            <h3>How players respond</h3>
+            <blockquote>Do they hunker down and go local? Or do they take a leap and reach for a distant, unfamiliar partner?</blockquote>
+            <p>A spotlight follows one player as the shock breaks its outside links. First it hunkers down: local ties thicken and new short links form. Then it does the opposite and stretches, hesitantly, across the gap to an unfamiliar network. Last, several players light up together, pulse in sync and reach out as a group, which sets up the closing question of how they coordinate.</p>
+          </div>
+        </article>
+      </div>
+      <div class="tools reveal" style="margin-top:48px">
+        <div><b>Two cuts of each</b><span>One version with on-screen titles for self-paced viewing, one clean version to sit under narration.</span></div>
+        <div><b>Built in code</b><span>Every frame is drawn in Python with Cairo and encoded with ffmpeg, so timing, colour and layout change in minutes when the script does.</span></div>
+        <div><b>One visual language</b><span>Blue for healthy flow, red for the shock, amber for strain and new ties, green for recovery and purple for the unfamiliar network.</span></div>
+        <div><b>Made for the classroom</b><span>1080p at 30 fps, 34 to 50 seconds each, sized to drop straight into a lecture video or slide deck.</span></div>
       </div>
     </div>
   </section>
