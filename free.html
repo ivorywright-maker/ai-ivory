@@ -110,9 +110,9 @@ const SITE = {
   instagram: "https://www.instagram.com/a.i.ivory/",
   dmKeyword: "START",     // what to DM on Instagram while sign-up isn't live yet
   resources: [
-    { kw: "CLAUDE",    title: "Claude Starter Kit",                 desc: "How to set up Claude Projects so it remembers your brand, plus 10 prompts for scripts, captions and planning.", url: "" },
+    { kw: "CLAUDE",    title: "Claude Starter Kit",                 desc: "How to set up Claude Projects so it remembers your brand, plus 10 prompts for scripts, captions and planning.", url: "free/claude-starter-kit.html" },
     { kw: "PROMPTS",   title: "25 Claude prompts for creators",      desc: "Hooks, scripts, repurposing, thumbnails, replies to comments. Copy, paste, adjust.", url: "" },
-    { kw: "FILM",      title: "AI Short Film Workflow",              desc: "The checklist I use to go from one-line idea to a finished 60-second AI short.", url: "" },
+    { kw: "FILM",      title: "AI Short Film Workflow",              desc: "The checklist I use to go from one-line idea to a finished 60-second AI short.", url: "free/ai-short-film-workflow.html" },
     { kw: "CHARACTER", title: "Character consistency cheat sheet",   desc: "Keep the same face across every AI shot: reference sheets, locking and fixing drift.", url: "" },
     { kw: "STAGE",     title: "Virtual production starter guide",   desc: "LED walls, xR and AR sets explained from inside a working studio.", url: "" }
   ],
@@ -125,7 +125,7 @@ const SITE = {
 // ---------------------------------------------------------------------------------------------
 (function(){
   function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
-  const safe = u => /^https:\/\//i.test(u || "") ? u : "";
+  const safe = u => (/^https:\/\//i.test(u || "") || /^free\/[\w.-]+\.html$/.test(u || "")) ? u : "";
   document.getElementById("yr").textContent = new Date().getFullYear();
   const res = document.getElementById("res");
   SITE.resources.forEach(r => {
