@@ -187,6 +187,21 @@
   .chan small{display:block;color:var(--muted);font-size:13px}
   .chan.soon{opacity:.55;pointer-events:none}
 
+  .hub-hero{display:block;margin-top:36px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2);text-decoration:none}
+  .hub-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .hub-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+  .hub-bar em{font-style:normal;font-size:13px;color:var(--muted);margin-left:10px}
+  .hub-hero img{display:block;width:100%;height:auto}
+  .hub-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px}
+  .hub-cols h3{font:800 22px/1.15 var(--display);font-stretch:118%;margin:0 0 10px}
+  .hub-cols p{color:var(--muted);line-height:1.6;margin:0}
+  .hub-gallery{display:grid;grid-template-columns:1fr 1fr 2fr 2fr;grid-template-rows:auto auto;gap:14px;margin-top:40px}
+  .hub-gallery a{display:block;text-decoration:none;color:var(--muted);font-size:14px}
+  .hub-gallery img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+  .hub-gallery span{display:block;margin-top:8px}
+  .hub-gallery .ph{grid-row:span 2}
+  .hub-gallery .ph img{aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:18px}
+  @media (max-width:900px){.hub-cols{grid-template-columns:1fr}.hub-gallery{grid-template-columns:1fr 1fr}.hub-gallery .ph{grid-row:auto}}
   .nr-item{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:44px;align-items:center;margin-top:64px}
   .nr-item video{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--line);border-radius:6px;background:#0b1426}
   .nr-n{display:block;font:900 64px/1 var(--display);font-stretch:125%;color:var(--accent)}
@@ -322,23 +337,24 @@
       <a href="#create" data-img="stage-led" data-t="Four disciplines, one pipeline"><small>02</small><b>What I make</b><em>Overview</em></a>
       <a href="#smartstage" data-img="ss-design-live" data-t="A.R. SmartStage"><small>03</small><b>SmartStage</b><em>xR sets</em></a>
       <a href="#winter-garden" data-img="wg-ue-stair" data-t="The Winter Garden, real and rebuilt"><small>04</small><b>Winter Garden</b><em>Unreal build</em></a>
-      <a href="#network-resilience" data-img="nr-shock-poster" data-t="Network robustness and resilience"><small>05</small><b>Network Resilience</b><em>Educational animation</em></a>
-      <a href="#work" data-img="letgo-rope" data-t="Selected work"><small>06</small><b>Projects</b><em>Selected work</em></a>
-      <a href="#detroit-racer" data-img="dr-lap" data-t="Detroit Racer"><small>07</small><b>Detroit Racer</b><em>Unreal game</em></a>
+      <a href="#hub-case" data-img="hub-home-sm" data-t="A.I. Ivory Hub case study"><small>05</small><b>A.I. Ivory Hub</b><em>Case study</em></a>
+      <a href="#network-resilience" data-img="nr-shock-poster" data-t="Network robustness and resilience"><small>06</small><b>Network Resilience</b><em>Educational animation</em></a>
+      <a href="#work" data-img="letgo-rope" data-t="Selected work"><small>07</small><b>Projects</b><em>Selected work</em></a>
+      <a href="#detroit-racer" data-img="dr-lap" data-t="Detroit Racer"><small>08</small><b>Detroit Racer</b><em>Unreal game</em></a>
     </div>
     <div class="rd-group"><h4>Film and channels</h4>
-      <a href="#spec-ads" data-img="spec-listening" data-t="Spec spots"><small>08</small><b>Spec Ads</b><em>Commercials</em></a>
-      <a href="#mini-films" data-img="mf-saturday-on-state" data-t="Small films. Real moments."><small>09</small><b>Mini Films</b><em>Short films</em></a>
-      <a href="#printing" data-img="p3d-1568213" data-t="From prompt to print"><small>10</small><b>3D Printing</b><em>iPrint3D</em></a>
-      <a href="#lofi-cafe-bistro" data-img="lcb01_golden" data-t="Lofi Cafe Bistro"><small>11</small><b>Lofi Cafe Bistro</b><em>YouTube</em></a>
-      <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>12</small><b>Creations</b><em>Full gallery</em></a>
+      <a href="#spec-ads" data-img="spec-listening" data-t="Spec spots"><small>09</small><b>Spec Ads</b><em>Commercials</em></a>
+      <a href="#mini-films" data-img="mf-saturday-on-state" data-t="Small films. Real moments."><small>10</small><b>Mini Films</b><em>Short films</em></a>
+      <a href="#printing" data-img="p3d-1568213" data-t="From prompt to print"><small>11</small><b>3D Printing</b><em>iPrint3D</em></a>
+      <a href="#lofi-cafe-bistro" data-img="lcb01_golden" data-t="Lofi Cafe Bistro"><small>12</small><b>Lofi Cafe Bistro</b><em>YouTube</em></a>
+      <a href="#creations" data-img="promise-court" data-t="Creations gallery"><small>13</small><b>Creations</b><em>Full gallery</em></a>
     </div>
     <div class="rd-group"><h4>About</h4>
-      <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>13</small><b>Studio</b><em>Tech and workflow</em></a>
-      <a href="#about" data-img="about-group-zoom" data-t="Virtual Production Producer"><small>14</small><b>About me</b><em>Photos</em></a>
-      <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>15</small><b>disguise Guides</b><em>Training decks</em></a>
-      <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>16</small><b>Follow</b><em>Socials</em></a>
-      <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>17</small><b>Contact</b><em>Get in touch</em></a>
+      <a href="#studio" data-img="about-stage-xr" data-t="The studio and toolkit"><small>14</small><b>Studio</b><em>Tech and workflow</em></a>
+      <a href="#about" data-img="about-group-zoom" data-t="Virtual Production Producer"><small>15</small><b>About me</b><em>Photos</em></a>
+      <a href="guides.html" data-img="guide-Day1_01_Cheat_Sheet" data-t="disguise xR Day 1 guides"><small>16</small><b>disguise Guides</b><em>Training decks</em></a>
+      <a href="#follow" data-img="about-nab-floor" data-t="Follow"><small>17</small><b>Follow</b><em>Socials</em></a>
+      <a href="#contact" data-img="about-tour-set" data-t="Contact"><small>18</small><b>Contact</b><em>Get in touch</em></a>
     </div>
   </div>
   <div class="rd-preview" aria-hidden="true"><img id="rd-img" src="images/unreal-buzz-poster.webp" alt=""><div class="lt"><span>NEXT</span><strong id="rd-t">Sizzle and Unreal buzz reels</strong></div></div>
@@ -468,6 +484,47 @@
         <div><b>Materials</b><span>Tileable PBR textures made in OpenArt: terracotta lamella, sandstone, terrazzo, carpet, perforated metal and aqua art glass.</span></div>
         <div><b>Live controls</b><span>A Blueprint look controller for day, evening and night, plus a Remote Control preset for web and Loupedeck.</span></div>
         <div><b>Broadcast ready</b><span>An LED wall fed by a live media player, a coffee bar under the mezzanine, seven named cameras and a Sequencer reveal move.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hub-case">
+    <div class="wrap">
+      <div class="kicker reveal">Case study · Web product</div>
+      <h2 class="reveal">A.I. Ivory Hub.</h2>
+      <p class="lead reveal">A free-resources site that turns my videos into something people can keep: guides for creators, a gentle AI course for seniors, and plain-language VA help for veterans and their families. I planned and directed it, Claude built it with me, and it runs free on GitHub Pages.</p>
+      <div class="cta reveal" style="margin-top:24px">
+        <a class="btn primary" href="https://ivorywright-maker.github.io/aiivory-hub/" target="_blank" rel="noopener">Visit the Hub</a>
+        <a class="btn ghost" href="https://ivorywright-maker.github.io/aiivory-hub/veterans.html" target="_blank" rel="noopener">See the veterans page</a>
+      </div>
+      <a class="hub-hero reveal" href="https://ivorywright-maker.github.io/aiivory-hub/" target="_blank" rel="noopener" aria-label="Open A.I. Ivory Hub">
+        <span class="hub-bar"><i></i><i></i><i></i><em>ivorywright-maker.github.io/aiivory-hub</em></span>
+        <img src="images/hub-home.webp" alt="A.I. Ivory Hub home page: Make real things with AI, with the robot mascot" loading="lazy" width="1440" height="900">
+      </a>
+      <div class="p3-stats reveal">
+        <div><b>4</b><span>days from first commit to launch</span></div>
+        <div><b>10</b><span>pages and printable tools</span></div>
+        <div><b>3</b><span>audiences served</span></div>
+        <div><b>$0</b><span>hosting cost</span></div>
+      </div>
+      <div class="hub-cols">
+        <div class="reveal"><h3>The brief</h3><p>Every A.I. Ivory video ends with a keyword like FILM or CLAUDE. Viewers needed a place where that keyword pays off, without a store, a login or a monthly bill. The same site had to reach people who don't follow tech accounts at all: older adults trying to stay safe online, and veterans working through a VA claim.</p></div>
+        <div class="reveal"><h3>The approach</h3><p>One small site with three doors. Creators get the free guides and an offer ladder. Seniors get an eight-module course written in plain words. Veterans get a landing page that opens from a QR code on a flyer, puts the crisis line first, then walks them through who to call, what to file today and how to appeal.</p></div>
+        <div class="reveal"><h3>What shipped</h3><p>A home page and shop, the Claude Starter Kit and AI Short Film Workflow guides, the AI Made Easy for Seniors course, a large-print Scam Shield card, the VA Field Card, five fill-in VA letter templates with a Word download, and A.I. Ivory HQ, a private dashboard for the content pipeline, DM funnel and revenue.</p></div>
+      </div>
+      <div class="hub-gallery reveal">
+        <a class="ph" href="https://ivorywright-maker.github.io/aiivory-hub/free/va-field-card.html" target="_blank" rel="noopener"><img src="images/hub-fieldcard-phone.webp" alt="VA Field Card on a phone: crisis line first, then who to call" loading="lazy" width="780" height="1688"><span>VA Field Card on a phone</span></a>
+        <a class="ph" href="https://ivorywright-maker.github.io/aiivory-hub/seniors.html" target="_blank" rel="noopener"><img src="images/hub-seniors-phone.webp" alt="AI Made Easy for Seniors course page on a phone" loading="lazy" width="780" height="1688"><span>Seniors course on a phone</span></a>
+        <a href="https://ivorywright-maker.github.io/aiivory-hub/veterans.html" target="_blank" rel="noopener"><img src="images/hub-veterans-sm.webp" alt="Veterans landing page" loading="lazy" width="720" height="450"><span>Veterans landing page</span></a>
+        <a href="https://ivorywright-maker.github.io/aiivory-hub/free/scam-shield.html" target="_blank" rel="noopener"><img src="images/hub-scam-shield-sm.webp" alt="Large-print Scam Shield card" loading="lazy" width="720" height="450"><span>Scam Shield card</span></a>
+        <a href="https://ivorywright-maker.github.io/aiivory-hub/free/va-letters.html" target="_blank" rel="noopener"><img src="images/hub-va-letters-sm.webp" alt="VA letter and statement templates" loading="lazy" width="720" height="450"><span>VA letter templates</span></a>
+        <a href="https://ivorywright-maker.github.io/aiivory-hub/hq/" target="_blank" rel="noopener"><img src="images/hub-hq-sm.webp" alt="A.I. Ivory HQ dashboard with monetization gates" loading="lazy" width="720" height="450"><span>A.I. Ivory HQ dashboard</span></a>
+      </div>
+      <div class="tools reveal" style="margin-top:40px">
+        <div><b>Easy mode for older eyes</b><span>A bottom bar on every senior and veteran page with bigger text, a share sheet with a QR code, and "Read this to me" buttons that speak the page aloud.</span></div>
+        <div><b>Built to be checked</b><span>Every VA form links to its official VA.gov page, every phone number was verified, and a retired hotline was swapped out during a full link check.</span></div>
+        <div><b>Private by default</b><span>Nothing typed into the letter templates is saved or sent. HQ keeps its data in the owner's own browser, with backups exported from Settings.</span></div>
+        <div><b>Made to travel offline</b><span>Cards print cleanly on one or two pages, and QR codes are ready for a VFW post, senior center or church bulletin board.</span></div>
       </div>
     </div>
   </section>
