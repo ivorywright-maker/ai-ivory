@@ -15,7 +15,8 @@ let seed=7;const R=(a=1,b)=>{seed=(seed*16807)%2147483647;const r=(seed-1)/21474
 const pick=a=>a[R(a.length)|0];
 const wall=(x,y,z,w,h,d)=>solids.push({x0:x-w/2,x1:x+w/2,y0:y,y1:y+h,z0:z-d/2,z1:z+d/2});
 
-const canvasTex=(n,draw,srgb)=>{const c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
+let FN=1024;
+const canvasTex=(n,draw,srgb)=>{let c=document.createElement('canvas');c.width=c.height=n;draw(c.getContext('2d'),n);if(FN<1024&&n>256){const s=document.createElement('canvas');s.width=s.height=n/2;s.getContext('2d').drawImage(c,0,0,n/2,n/2);c.width=c.height=1;c=s}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t};
 /* one facade = 8 bays by 8 floors; glass is smooth and metallic so it mirrors the real sky */
 const facade=(o)=>{const N=1024,c=N/8,cells=[];for(let i=0;i<64;i++)cells.push([R(),R(),R()]);
  const grain=(g,a)=>{for(let i=0;i<9000;i++){g.fillStyle=`rgba(${R()<.5?'0,0,0':'255,255,255'},${R(a)})`;g.fillRect(R(N),R(N),R(1,4),R(1,4))}for(let i=0;i<60;i++){g.fillStyle=`rgba(0,0,0,${R(a)})`;g.fillRect(R(N),0,R(1,7),N)}};
@@ -44,6 +45,7 @@ const STYLES=[
  {wall:'#93a4ae',glass:'#7f98a8',w:.94,h:.8,m:3,spandrel:'#7d909c',blind:.12,rough:60}];       // pale blue curtain wall
 
 export async function build(scene,A,hi,renderer){
+ FN=hi?1024:512;
  const chi=LEVEL==='chicago',ticks=[];
  const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
  const scan=(n,rep,o={})=>{const f=(k,s)=>{const t=A.tex[`${n}_${k}`].clone();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/rep,1/rep);t.anisotropy=aniso;if(s)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t};const r=f('r');return new T.MeshStandardMaterial({map:f('c',1),normalMap:f('n'),roughnessMap:r,aoMap:null,roughness:1,metalness:0,...o})};

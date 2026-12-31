@@ -82,7 +82,11 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
   <div class="row"><button class="go" id="resume">Resume</button><div class="seg"><button id="snd" aria-pressed="true">Sound on</button><button id="quit">Quit match</button></div></div><p class="keys" id="keys2"></p></section>
 <section class="menu" id="end" hidden><h1 id="et"></h1><p id="ep"></p><table id="tab"></table><div class="row" id="rate"><span id="ratet">How was it?</span><div class="seg"><button data-r="up">Good</button><button data-r="down">Needs work</button></div><a href="../games/#city-vs-city">Leave feedback</a></div><div class="row"><button class="go" id="nextm">Next match</button><div class="seg"><button id="again">Rematch here</button><button id="home">Main menu</button></div></div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+function oops(m){if(window.CVC)return;document.getElementById('pt').textContent='Reload';var b=document.getElementById('play');b.disabled=false;b.onclick=function(){location.reload()};document.getElementById('blurb').textContent='The game did not start. Tap Reload to try again.'+(m?' ('+m+')':'')}
+addEventListener('error',function(e){if(e.message)oops(e.message)});addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)});
+</script>
 <script>if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true</script>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=20261231c" onerror="oops()"></script>
 </body>
 </html>
