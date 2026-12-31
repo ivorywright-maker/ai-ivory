@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>City vs City: Detroit</title>
+<meta name="claude:search" content="City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. You and three teammates play for Detroit against four Chicago players on Hart Plaza, with downtown Detroit built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f1f2ef;--det:#6fb1ea;--chi:#ee6a5c;--deep:#101418}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#101418;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+h1,.num,button,.score,#big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padding:4px 20px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<style>
+.menu{position:fixed;inset:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:16px;padding:24px clamp(16px,5vw,64px) 26px;background:linear-gradient(0deg,#0c1014f2 0,#0c1014b8 40%,#0c101400 80%);z-index:5}
+.menu>:first-child{margin-top:auto}.menu h1{margin:0;font-size:clamp(50px,9vw,104px);line-height:.88}.menu p{margin:0;max-width:58ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.go{background:var(--ink);color:var(--deep);font-size:28px;min-height:58px;padding:4px 40px;position:relative;overflow:hidden}.go:hover{background:#fff}.go[disabled]{background:#ffffff30;color:#fff;cursor:default}
+.go i{position:absolute;inset:auto auto 0 0;height:4px;width:0;background:#fff}
+.seg{display:flex;background:#ffffff22}.seg button{background:none;font-size:19px;padding:4px 16px}.seg button[aria-pressed=true]{background:#ffffffd8;color:var(--deep)}
+.keys{font-size:14px;color:#d3d8da}label.sl{display:flex;gap:12px;align-items:center;min-height:44px}input[type=range]{width:180px;accent-color:#fff}
+@media(max-height:480px){.menu{gap:8px;padding-block:10px}.menu h1{font-size:48px}.go{min-height:46px}}
+</style>
+<section class="menu" id="start">
+  <h1>City vs City</h1>
+  <p id="blurb"><b>Detroit vs Chicago, Hart Plaza.</b> You and three teammates hold home ground. First city to 25 wins.</p>
+  <div class="row"><button class="go" id="play" disabled><span id="pt">Loading</span><i id="pb"></i></button>
+    <div class="seg" id="diff" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">All-star</button></div>
+    <div class="seg" id="gfx" role="group" aria-label="Graphics"><button data-g="1">High detail</button><button data-g="0">Faster</button></div></div>
+  <p class="keys" id="keys"></p>
+  <p class="keys">Building footprints and heights © <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap contributors</a>. People: Microsoft Rocketbox. Materials and props: Poly Haven.</p>
+</section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;text-shadow:0 1px 3px #000b}
+.score{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:baseline;font-size:30px;line-height:1}.score small{font-size:16px;font-weight:600;margin-inline:5px}.score .d{color:var(--det)}.score .c{color:var(--chi)}#clock{font-size:24px;min-width:56px;text-align:center}
+#feed{position:absolute;top:14px;right:16px;text-align:right;font-size:14px;font-weight:600}#feed .d{color:var(--det)}#feed .c{color:var(--chi)}
+#radar{position:absolute;top:14px;left:16px;width:120px;height:104px}
+.hp{position:absolute;left:18px;bottom:16px;width:150px}.hp .num{font-size:34px;line-height:1}.bar{height:3px;background:#fff4}.bar i{display:block;height:100%;width:100%;background:#fff}
+.ammo{position:absolute;right:18px;bottom:16px;text-align:right}.ammo .num{font-size:42px;line-height:1}.ammo small{display:block;font-size:14px}
+#cross{position:absolute;left:50%;top:50%;width:0;height:0}#cross i{position:absolute;background:#fffc;box-shadow:0 0 1px #000}
+#hit{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;opacity:0;background:linear-gradient(45deg,transparent 47%,currentColor 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,currentColor 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 5px,#000 6px);mask:radial-gradient(circle,transparent 5px,#000 6px)}
+#hurt{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,#3a0503d8 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,#0006 100%)}
+#dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}#dir::before{content:"";position:absolute;left:-30px;top:-120px;width:60px;height:12px;background:#ee4a3c;clip-path:polygon(50% 0,100% 100%,50% 50%,0 100%)}
+#host{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);background:#0c1014b0;padding:6px 14px;width:max-content;max-width:min(520px,80vw);transition:opacity .25s;text-align:center}#host b{color:#e9d9a8}
+#big{position:absolute;left:0;right:0;top:28%;text-align:center;font-size:clamp(38px,8vw,78px);line-height:.95}#big small{display:block;font:600 17px/1.4 Barlow,sans-serif;margin-top:6px}
+#touch{position:fixed;inset:0;z-index:3;touch-action:none}#touch button,#pbtn{position:absolute;border-radius:50%;background:#10141866;border:1.5px solid #ffffff90;padding:0;font-size:16px;touch-action:none}
+#fire{right:22px;bottom:92px;width:88px;height:88px;font-size:20px!important;background:#ffffff40!important}#aim{right:124px;bottom:82px;width:62px;height:62px}#jump{right:30px;bottom:194px;width:60px;height:60px}#rel{right:110px;bottom:158px;width:58px;height:58px}#swap{right:104px;bottom:228px;width:52px;height:52px}
+#stick{position:absolute;width:116px;height:116px;border-radius:50%;border:1.5px solid #ffffff80;background:#10141833;left:26px;bottom:56px;pointer-events:none}#stick i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#ffffffb0}
+#pbtn{position:fixed;z-index:4;right:12px;top:8px;width:44px;height:44px;border:0;border-radius:4px}
+.t .hp{bottom:auto;top:128px;left:16px;width:110px}.t .hp .num{font-size:26px}.t #feed{top:58px}.t #host{bottom:auto;top:64px;font-size:14px}
+@media(max-width:620px){#radar{width:92px;height:80px;top:58px}.t .hp{top:146px;width:92px}.t #host{top:200px}.t #jump{bottom:190px}}
+#end table{border-collapse:collapse;width:100%;max-width:560px;font-variant-numeric:tabular-nums}#end td,#end th{padding:4px 10px;text-align:right;font-weight:600;border-bottom:1px solid #ffffff20}#end td:first-child,#end th:first-child{text-align:left}#end h1{font-size:clamp(36px,6.5vw,66px)}
+#end tr.d td:first-child{color:var(--det)}#end tr.c td:first-child{color:var(--chi)}#end tr.me td{background:#ffffff26}@media(max-height:480px){#end td,#end th{padding:0 8px;font-size:13px}}
+</style>
+<div id="hud" hidden>
+  <div id="vig"></div><div id="hurt"></div><div id="dir"></div><canvas id="radar" width="240" height="208"></canvas>
+  <div class="score"><span class="d"><small>Detroit</small><b id="sd">0</b></span><span id="clock">5:00</span><span class="c"><b id="sc">0</b><small>Chicago</small></span></div>
+  <div id="feed"></div><div id="host" role="status" style="opacity:0"><b>Jackpot Jones</b> <span id="line"></span></div><div id="big"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
+  <div class="hp"><span class="num" id="hpn">100</span><div class="bar"><i id="hpb"></i></div></div>
+  <div class="ammo"><span class="num" id="am">30</span><small id="wn">Rifle</small></div>
+</div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="fire">Fire</button><button id="aim">Aim</button><button id="jump">Jump</button><button id="rel">Load</button><button id="swap">Swap</button></div>
+<button id="pbtn" hidden aria-label="Pause">II</button>
+<section class="menu" id="pause" hidden><h1>Paused</h1><label class="sl">Look speed <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
+  <div class="row"><button class="go" id="resume">Resume</button><div class="seg"><button id="snd" aria-pressed="true">Sound on</button><button id="quit">Quit match</button></div></div><p class="keys" id="keys2"></p></section>
+<section class="menu" id="end" hidden><h1 id="et"></h1><p id="ep"></p><table id="tab"></table><div class="row"><button class="go" id="again">Rematch</button><div class="seg"><button id="home">Main menu</button></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
