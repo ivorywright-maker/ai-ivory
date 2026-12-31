@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>City vs City: Detroit</title>
-<meta name="claude:search" content="City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. You and three teammates play for Detroit against four Chicago players on Hart Plaza, with downtown Detroit built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol and a single-shot bolt-action sniper rifle, by day, at sunset or on a rainy night. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
+<title>City vs City</title>
+<meta name="claude:search" content="City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. Pick Detroit or Chicago and fight four on four at Hart Plaza in Detroit or by Buckingham Fountain in Chicago, with both downtowns built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol and a single-shot bolt-action sniper rifle, by day, at sunset or on a rainy night. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -27,16 +27,18 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 .go{background:var(--ink);color:var(--deep);font-size:28px;min-height:58px;padding:4px 40px;position:relative;overflow:hidden}.go:hover{background:#fff}.go[disabled]{background:#ffffff30;color:#fff;cursor:default}
 .go i{position:absolute;inset:auto auto 0 0;height:4px;width:0;background:#fff}
 .seg{display:flex;background:#ffffff22}.seg button{background:none;font-size:19px;padding:4px 16px}.seg button[aria-pressed=true]{background:#ffffffd8;color:var(--deep)}
-.keys{font-size:14px;color:#d3d8da}label.sl{display:flex;gap:12px;align-items:center;min-height:44px}input[type=range]{width:180px;accent-color:#fff}
+.lab{display:grid;gap:4px;font-size:14px;color:#d3d8da}.keys{font-size:14px;color:#d3d8da}label.sl{display:flex;gap:12px;align-items:center;min-height:44px}input[type=range]{width:180px;accent-color:#fff}
 @media(max-height:480px){.menu{gap:8px;padding-block:10px}.menu h1{font-size:48px}.go{min-height:46px}}
 </style>
 <section class="menu" id="start">
   <h1>City vs City</h1>
   <p id="blurb"><b>Detroit vs Chicago, Hart Plaza.</b> You and three teammates hold home ground. First city to 25 wins.</p>
+  <div class="row"><div class="lab">Map<div class="seg" id="lvl" role="group" aria-label="Map"><button data-l="detroit">Hart Plaza, Detroit</button><button data-l="chicago">Grant Park, Chicago</button></div></div><div class="lab">You play for<div class="seg" id="side" role="group" aria-label="Your city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button></div></div></div>
   <div class="row"><button class="go" id="play" disabled><span id="pt">Loading</span><i id="pb"></i></button>
     <div class="seg" id="diff" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">All-star</button></div>
-    <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-t="day">Day</button><button data-t="sunset">Sunset</button><button data-t="night">Rainy night</button></div>
+    <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-t="day">Day</button><button data-t="sunset" id="dawn">Sunset</button><button data-t="night">Rainy night</button></div>
     <div class="seg" id="gfx" role="group" aria-label="Graphics"><button data-g="1">High detail</button><button data-g="0">Faster</button></div></div>
+  <p class="keys" id="ser"></p>
   <p class="keys" id="keys"></p>
   <p class="keys" id="hub"><a href="../games/" style="color:inherit">More from A.I. Ivory Games</a></p>
   <p class="keys">Building footprints and heights © <a href="https://www.openstreetmap.org/copyright" style="color:inherit">OpenStreetMap contributors</a>. People: Microsoft Rocketbox. Materials and props: Poly Haven.</p>
@@ -67,7 +69,7 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 </style>
 <div id="hud" hidden>
   <div id="vig"></div><div id="hurt"></div><div id="dir"></div><canvas id="radar" width="240" height="208"></canvas>
-  <div class="score"><span class="d"><small>Detroit</small><b id="sd">0</b></span><span id="clock">5:00</span><span class="c"><b id="sc">0</b><small>Chicago</small></span></div>
+  <div class="score"><span class="d"><small id="ln0">Detroit</small><b id="sd">0</b></span><span id="clock">5:00</span><span class="c"><b id="sc">0</b><small id="ln1">Chicago</small></span></div>
   <div id="feed"></div><div id="host" role="status" style="opacity:0"><b>Jackpot Jones</b> <span id="line"></span></div><div id="big"></div>
   <div id="scope" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#0a0a0a" fill="none"><path d="M-78 0H-30M78 0H30M0 78V30" stroke-width="1.6"/><path d="M-30 0H-2.5M30 0H2.5M0 30V2.5M0-78V-2.5" stroke-width=".35"/><path d="M-20-1.6v3.2M-15-1v2M-10-1.6v3.2M-5-1v2M20-1.6v3.2M15-1v2M10-1.6v3.2M5-1v2M-1 5h2M-1.6 10h3.2M-1 15h2M-1.6 20h3.2" stroke-width=".35"/></g><circle r=".7" fill="#ff2a18"/></svg><b id="rng"></b><b id="zm"></b><i><s id="brt"></s></i></div>
   <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
@@ -78,7 +80,7 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 <button id="pbtn" hidden aria-label="Pause">II</button>
 <section class="menu" id="pause" hidden><h1>Paused</h1><label class="sl">Look speed <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
   <div class="row"><button class="go" id="resume">Resume</button><div class="seg"><button id="snd" aria-pressed="true">Sound on</button><button id="quit">Quit match</button></div></div><p class="keys" id="keys2"></p></section>
-<section class="menu" id="end" hidden><h1 id="et"></h1><p id="ep"></p><table id="tab"></table><div class="row" id="rate"><span id="ratet">How was it?</span><div class="seg"><button data-r="up">Good</button><button data-r="down">Needs work</button></div><a href="../games/#city-vs-city">Leave feedback</a></div><div class="row"><button class="go" id="again">Rematch</button><div class="seg"><button id="home">Main menu</button></div></div></section>
+<section class="menu" id="end" hidden><h1 id="et"></h1><p id="ep"></p><table id="tab"></table><div class="row" id="rate"><span id="ratet">How was it?</span><div class="seg"><button data-r="up">Good</button><button data-r="down">Needs work</button></div><a href="../games/#city-vs-city">Leave feedback</a></div><div class="row"><button class="go" id="nextm">Next match</button><div class="seg"><button id="again">Rematch here</button><button id="home">Main menu</button></div></div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true</script>
 <script type="module" src="game.js"></script>
