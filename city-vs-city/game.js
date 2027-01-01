@@ -1,4 +1,4 @@
-// City vs City: match rules, controls, bots, weapons and rendering.
+// Tactical Gladiators: match rules, controls, bots, weapons and rendering.
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
@@ -9,8 +9,8 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {clone as cloneRig} from 'three/addons/utils/SkeletonUtils.js';
-import {build,solids,B,SUN,BOWL,FOUNT,U,ground,setLevel} from './world.js?v=20270101b';
-import {Person,rig,grip,arm,cleanClip} from './people.js?v=20270101b';
+import {build,solids,B,SUN,BOWL,FOUNT,U,ground,setLevel} from './world.js?v=20270101c';
+import {Person,rig,grip,arm,cleanClip} from './people.js?v=20270101c';
 /* ---------- tuning ---------- */
 const WIN=25,ROUND=300,WALK=4.3,RUN=6.6,JUMP=5.6,GRAV=17;
 const GUNS=[{name:'Rifle',mag:30,gap:.082,reload:2.1,dmg:34,head:110,kick:.0085,spread:.9,auto:true,snd:1},{name:'2011 pistol',mag:20,gap:.14,reload:1.5,dmg:28,head:90,kick:.013,spread:1.2,auto:false,snd:.7},
@@ -30,7 +30,7 @@ const goMap=(m,s=MY)=>{store.level=m;store.side=s;store.boot=0;save();try{locati
 const help=isTouch?'Left thumb moves, right thumb looks. Push the stick all the way up to sprint. Hold Fire and drag to keep aiming while you shoot. Open Controls to move or resize buttons. Game controllers work too.':'WASD to move, mouse to look, click to fire, right-click to aim, Shift to sprint, Space to jump, C to crouch, R to reload, 1, 2 and 3 or the wheel to switch weapons, T for the flashlight, Esc to pause. Game controllers work too. In the scope: wheel to zoom, hold Shift to steady your breath.';$('keys').textContent=$('keys2').textContent=help;
 const seg=()=>{for(const[i,k,v]of[['lvl','l',LV],['side','c',MY]])$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));$('diff').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===store.diff));$('gfx').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===+HI))};seg();
 $('diff').onclick=e=>{const d=e.target.dataset?.d;if(d!==undefined){store.diff=+d;save();seg()}};$('lvl').onclick=e=>{const l=e.target.dataset?.l;if(l&&l!==LV)goMap(l)};$('side').onclick=e=>{const c=e.target.dataset?.c;if(c&&c!==MY)goMap(LV,c)};
-{const r=document.documentElement.style;r.setProperty('--det',SIDES[0].col);r.setProperty('--chi',SIDES[1].col);$('ln0').textContent=TEAM[0];$('ln1').textContent=TEAM[1];$('dawn').textContent=CHI?'Sunrise':'Sunset';const home=LV===MY;$('blurb').replaceChildren(Object.assign(document.createElement('b'),{textContent:`${TEAM[0]} vs ${TEAM[1]}, ${CHI?'Grant Park':'Hart Plaza'}. `}),home?'You and three teammates hold home ground. First city to 25 wins.':`You and three teammates are on the road. First city to 25 wins.`);document.title='City vs City: '+(CHI?'Chicago':'Detroit')}
+{const r=document.documentElement.style;r.setProperty('--det',SIDES[0].col);r.setProperty('--chi',SIDES[1].col);$('ln0').textContent=TEAM[0];$('ln1').textContent=TEAM[1];$('dawn').textContent=CHI?'Sunrise':'Sunset';const home=LV===MY;$('blurb').replaceChildren(Object.assign(document.createElement('b'),{textContent:`${TEAM[0]} vs ${TEAM[1]}, ${CHI?'Grant Park':'Hart Plaza'}. `}),home?'You and three teammates hold home ground. First city to 25 wins.':`You and three teammates are on the road. First city to 25 wins.`);document.title='Tactical Gladiators: '+(CHI?'Chicago':'Detroit')}
 const series=()=>{const s=store.series||(store.series={detroit:0,chicago:0});return s},seriesText=()=>{const s=series();return s.detroit+s.chicago?`Series: Detroit ${s.detroit}, Chicago ${s.chicago}. First to 2 takes the title.`:'Best of three. The winner hosts the next match.'};$('ser').textContent=seriesText()+(rescued?' The last visit did not finish loading, so this one uses the lighter graphics.':'');
 $('tod').onclick=e=>{const t=e.target.dataset?.t;if(t)setTime(t).catch(()=>{})};$('gfx').onclick=e=>{const g=e.target.dataset?.g;if(g!==undefined&&+g!==+HI){store.hi=+g;save();location.reload()}};
 const fail=(t,m)=>{$('pt').textContent=t;$('blurb').textContent=m};
@@ -49,7 +49,7 @@ const A={tex:{},glb:{}};
 const need=[[CHI?'city_chicago.json':'city.json','json'],['water.jpg','img'],...['granite_tile_03','granite_tile_04','concrete_wall_008','concrete_floor_worn_001','asphalt_02','leafy_grass',...(CHI?['stadium_limestone_gravel_floor','marble_01','wood_planks_grey','green_metal_rust']:[])].flatMap(n=>['c','n','r'].map(k=>[`${n}_${k}.jpg`,'img'])),...['d0','d1','c0','c1','c2','c3','rifle','pistol','sniper','rifle_far','sniper_far','idle','walk','run','tree','concrete_road_barrier','concrete_road_barrier_02','covered_car','wooden_military_crate','modular_street_seating','street_lamp_01','metal_trash_can','utility_box_01',...(CHI?['lion_head']:[])].map(n=>[n+'.glb','glb'])];
 const shrink=(t,max)=>{const im=t?.source?.data;if(!im||!im.width||Math.max(im.width,im.height)<=max||t.source.small)return;const k=max/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.max(1,im.width*k|0);c.height=Math.max(1,im.height*k|0);c.getContext('2d').drawImage(im,0,0,c.width,c.height);im.close?.();t.source.data=c;t.source.small=true;t.needsUpdate=true};
 let done=0;const gl=new GLTFLoader();gl.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'plain_images'}}); // images decode as <img>, which strict pages allow
-const get=async([f,k])=>{const r=await fetch('a/'+f+'?v=20270101b');if(!r.ok)throw Error(f+' '+r.status);const n=f.replace(/\.\w+$/,'');
+const get=async([f,k])=>{const r=await fetch('a/'+f+'?v=20270101c');if(!r.ok)throw Error(f+' '+r.status);const n=f.replace(/\.\w+$/,'');
  if(k==='json')A.city=await r.json();else if(k==='glb'){const b=await r.arrayBuffer();A.glb[n]=await gl.parseAsync(b,'');A.glb[n].scene.traverse(o=>{for(const m of o.material?[].concat(o.material):[])for(const k in m)if(m[k]?.isTexture)shrink(m[k],k==='map'?(HI?1024:512):HI?512:256)})}
  else if(k==='hdr'){const b=await r.arrayBuffer(),d=new RGBELoader().parse(b),t=new T.DataTexture(d.data,d.width,d.height,T.RGBAFormat,d.type);t.minFilter=t.magFilter=T.LinearFilter;t.flipY=true;t.mapping=T.EquirectangularReflectionMapping;t.needsUpdate=true;A.tex[n+'_h']=t}
  else{const im=await createImageBitmap(await r.blob(),{imageOrientation:'flipY'}),t=new T.Texture(im);t.flipY=false;if(!HI)shrink(t,/^sky/.test(n)?2048:512);t.needsUpdate=true;A.tex[n]=t}
