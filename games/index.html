@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A.I. Ivory Games</title>
-<meta name="description" content="Free browser games by A.I. Ivory. Play instantly, see how many people are playing, and send feedback that shapes the next update.">
+<meta name="description" content="Free browser games by A.I. Ivory. Play instantly and send feedback that shapes the next update.">
 <meta property="og:title" content="A.I. Ivory Games">
 <meta property="og:description" content="Free browser games. No download, no login.">
 <meta property="og:image" content="https://ivorywright-maker.github.io/ai-ivory/games/img/share.jpg">
@@ -40,7 +40,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .info{position:relative;margin-top:-110px;padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px 56px;align-items:end}
 .info h2{font-size:clamp(32px,4.6vw,56px);margin-bottom:12px}.info p{max-width:56ch}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .views{display:flex;flex-wrap:wrap;gap:0 6px;margin-top:18px}.views button{background:none;border:0;color:var(--muted);font:500 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 12px 0 0;cursor:pointer}.views button[aria-pressed=true]{color:var(--accent)}
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.nums div b{display:block;font:800 clamp(30px,4vw,48px)/1 Archivo,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}.nums span{color:var(--muted);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.stage{font-weight:600;color:var(--accent);margin-bottom:22px}.livecount{margin-top:20px;color:var(--muted)}.nums div b{display:block;font:800 clamp(30px,4vw,48px)/1 Archivo,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}.nums span{color:var(--muted);font-size:15px}
 .new{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}.new h3{font-size:19px;margin-bottom:8px}.new ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:6px 32px;color:var(--muted)}
 h2.mark{line-height:0}h2.mark img{display:block;width:clamp(210px,25vw,330px);height:auto;margin-left:-6px}.info.haslogo{margin-top:clamp(-330px,-25vw,-210px)}
 @media(max-width:820px){.info.haslogo{margin-top:-190px}.info{grid-template-columns:minmax(0,1fr);margin-top:-70px}}
@@ -57,15 +57,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);f
 @media(max-width:820px){#feedback{grid-template-columns:minmax(0,1fr);padding-block:44px}}
 </style>
 <section class="wrap" id="feedback">
-  <div><h2>What did you think?</h2><p>Tap anything that fits. One vote each, and everyone sees the totals.</p><div class="tags" id="tags"></div><p class="small" id="say" role="status" style="margin-top:12px"></p></div>
+  <div><h2>What did you think?</h2><p>Tap anything that fits. One vote each. Your answers decide what gets fixed next.</p><div class="tags" id="tags"></div><p class="small" id="say" role="status" style="margin-top:12px"></p></div>
   <form id="f"><label>Game<select id="fg"></select></label><label>Your idea, bug or reaction<textarea id="ft" maxlength="1500" placeholder="What should change? What device were you on?"></textarea></label><label>Name (optional)<input id="fn" maxlength="60" autocomplete="name"></label>
     <div class="acts" style="margin-top:4px"><a class="btn" id="mail" href="#">Send by email</a><a class="btn line" id="issue" href="#" target="_blank" rel="noopener">Post on GitHub</a></div>
     <p class="small">Email opens your mail app, addressed to IvoryWright@gmail.com. GitHub needs a free account, and posts there are public.</p></form>
 </section>
 </main>
-<footer><div class="wrap"><p>Counts are anonymous totals, kept by the free counting service Abacus. Your browser remembers which votes you cast. "Playing now" is matches active in the last few minutes, so treat it as an estimate.</p><a href="../">Back to A.I. Ivory</a></div></footer>
+<footer><div class="wrap"><p>Counts are anonymous totals, kept by the free counting service Abacus. Your browser remembers which votes you cast. Player totals appear on a game once enough people have played it.</p><a href="../">Back to A.I. Ivory</a></div></footer>
 
-<script src="games.js?v=20270101c"></script>
+<script src="games.js?v=20270101d"></script>
 <script>
 {
 const $=i=>document.getElementById(i),API='https://abacus.jasoncameron.dev/',NS='ai-ivory-games/';
@@ -78,18 +78,18 @@ const fmt=n=>n===null?'–':n.toLocaleString();
 
 /* game panels */
 for(const g of GAMES){const s=el('section','game');s.id=g.id;const a=el('a','shot');a.href=g.url;a.setAttribute('aria-label','Play '+g.name);const im=g.shots.map(([n,src],i)=>{const m=el('img',i?'':'on');m.src='img/'+src+'.webp';m.srcset=`img/${src}-sm.webp 800w, img/${src}.webp 1600w`;m.sizes='100vw';m.alt=g.name+': '+n;if(i)m.loading='lazy';a.append(m);return m});
- const w=el('div','wrap info'),l=el('div'),h=el('h2',g.logo?'mark':'',g.logo?undefined:g.name);if(g.logo){const m=el('img');m.src=g.logo;m.alt=g.name;m.width=900;m.height=923;h.append(m);w.classList.add('haslogo')}l.append(h,el('p','',g.about));const v=el('div','views');g.shots.forEach(([n],i)=>{const b=el('button','',n);b.setAttribute('aria-pressed',i===0);b.onclick=()=>{im.forEach((m,k)=>m.classList.toggle('on',k===i));[...v.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i))};v.append(b)});const ac=el('div','acts'),pl=(g.plays||[['Play now',g.url]]).map(([t,u],i)=>{const p=el('a','btn',t);p.href=u;return p});const sh=el('button','btn line','Copy link');sh.onclick=async()=>{try{await navigator.clipboard.writeText(new URL(g.url,location.href).href);sh.textContent='Link copied'}catch(e){sh.textContent='Copy failed'}setTimeout(()=>sh.textContent='Copy link',2200)};ac.append(...pl,sh);l.append(v,ac);
- const n=el('div','nums');for(const[k,t]of[['plays','Matches played'],['live','Playing now'],['up','Say it is good']]){const d=el('div'),b=el('b','','…');b.id=g.id+'-'+k;d.append(b,el('span','',t));n.append(d)}
+ const w=el('div','wrap info'),l=el('div'),h=el('h2',g.logo?'mark':'',g.logo?undefined:g.name);if(g.logo){const m=el('img');m.src=g.logo;m.alt=g.name;m.width=900;m.height=923;h.append(m);w.classList.add('haslogo')}l.append(h,el('p','',g.about));const v=el('div','views');g.shots.forEach(([n],i)=>{const b=el('button','',n);b.setAttribute('aria-pressed',i===0);b.onclick=()=>{im.forEach((m,k)=>m.classList.toggle('on',k===i));[...v.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i))};v.append(b)});const ac=el('div','acts'),pl=(g.plays||[['Play now',g.url]]).map(([t,u],i)=>{const p=el('a','btn',t);p.href=u;return p});const sh=el('button','btn line',navigator.share?'Share':'Copy link'),lab=sh.textContent;sh.onclick=async()=>{const u=new URL(g.url,location.href).href;if(navigator.share){try{await navigator.share({title:g.name,text:'Detroit or Chicago? Pick your city.',url:u})}catch(e){}return}try{await navigator.clipboard.writeText(u);sh.textContent='Link copied'}catch(e){sh.textContent='Copy failed'}setTimeout(()=>sh.textContent=lab,2200)};ac.append(...pl,sh);l.append(v,ac);
+ const n=el('div','side');if(g.stage)n.append(el('p','stage',g.stage));const fx=el('div','nums');g.facts.forEach(([x,t])=>{const d=el('div');d.append(el('b','',x),el('span','',t));fx.append(d)});const lv=el('p','livecount');lv.id=g.id+'-count';lv.hidden=true;n.append(fx,lv);
  const nw=el('div','new');nw.append(el('h3','','Latest update, '+g.updated));const u=el('ul');g.news.forEach(x=>u.append(el('li','',x)));nw.append(u);w.append(l,n,nw);s.append(a,w);$('games').append(s);const o=el('option','',g.name);o.value=g.id;$('fg').append(o)}
-const numbers=async g=>{const b=Math.floor(Date.now()/120000),[p,a,c,u,d]=await Promise.all([g.key+'-plays',g.key+'-live-'+b,g.key+'-live-'+(b-1),g.key+'-up',g.key+'-down'].map(read));$(g.id+'-plays').textContent=fmt(p);$(g.id+'-live').textContent=fmt(a===null||c===null?null:Math.max(a,c));$(g.id+'-up').textContent=u===null||d===null?'–':u+d?Math.round(u/(u+d)*100)+'%':'–'};
+const numbers=async g=>{const b=Math.floor(Date.now()/120000),[p,a,c,u,d]=await Promise.all([g.key+'-plays',g.key+'-live-'+b,g.key+'-live-'+(b-1),g.key+'-up',g.key+'-down'].map(read)),out=[],now=Math.max(a||0,c||0),v=(u||0)+(d||0);if(now>1)out.push(fmt(now)+' playing now');if(p>=g.show.plays)out.push(fmt(p)+' matches played');if(u!==null&&d!==null&&v>=g.show.votes)out.push(Math.round(u/v*100)+'% of '+fmt(v)+' ratings say good');const e=$(g.id+'-count');e.textContent=out.join(', ');e.hidden=!out.length};
 const all=()=>GAMES.forEach(numbers);all();setInterval(()=>{if(!document.hidden)all()},60000);
 
 /* one-tap feedback */
 const cur=()=>GAMES.find(g=>g.id===$('fg').value)||GAMES[0];let tn=0;
 const tags=async()=>{const g=cur(),my=++tn,box=$('tags');box.replaceChildren();$('say').textContent='';const rows=TAGS.map(([k,t])=>{const b=el('button'),i=el('i'),s=el('span','',t),n=el('b','','…');i.style.width=0;b.type='button';b.append(i,s,n);b.setAttribute('aria-pressed',!!mem.get(`aig-${g.key}-${k}`));box.append(b);return{k,b,i,n,v:0}});
- const paint=()=>{const m=Math.max(1,...rows.map(r=>r.v||0));rows.forEach(r=>{r.n.textContent=fmt(r.v);r.i.style.width=(r.v||0)/m*100+'%'})};
+ const paint=()=>{const many=rows.reduce((t,r)=>t+(r.v||0),0)>=20;rows.forEach(r=>{r.n.hidden=r.i.hidden=!many});const m=Math.max(1,...rows.map(r=>r.v||0));rows.forEach(r=>{r.n.textContent=fmt(r.v);r.i.style.width=(r.v||0)/m*100+'%'})};
  rows.forEach(r=>r.b.onclick=async()=>{const id=`aig-${g.key}-${r.k}`;if(mem.get(id)){$('say').textContent='You already picked that one.';return}r.b.disabled=true;const v=await add(`${g.key}-f-${r.k}`);r.b.disabled=false;if(v===null){$('say').textContent='That did not go through. Check your connection and tap again.';return}mem.set(id,1);r.v=v;r.b.setAttribute('aria-pressed',true);paint();$('say').textContent='Thanks, counted.'});
- const vs=await Promise.all(rows.map(r=>read(`${g.key}-f-${r.k}`)));if(my!==tn)return;rows.forEach((r,i)=>r.v=vs[i]);paint();if(vs.every(x=>x===null))$('say').textContent='Totals are not loading right now. Written feedback still works.'};
+ const vs=await Promise.all(rows.map(r=>read(`${g.key}-f-${r.k}`)));if(my!==tn)return;rows.forEach((r,i)=>r.v=vs[i]);paint();};
 /* written feedback */
 const links=()=>{const g=cur(),t=$('ft').value.trim(),n=$('fn').value.trim(),s=`${g.name} feedback`,body=(t||'')+(n?`\n\nFrom ${n}`:'');$('mail').href='mailto:IvoryWright@gmail.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body);$('issue').href='https://github.com/ivorywright-maker/ai-ivory/issues/new?title='+encodeURIComponent(s)+'&body='+encodeURIComponent(body)};
 const guard=e=>{if(!$('ft').value.trim()){e.preventDefault();$('ft').focus();$('ft').placeholder='Write something first, then send.'}};$('mail').onclick=$('issue').onclick=guard;$('f').onsubmit=e=>e.preventDefault();$('ft').oninput=$('fn').oninput=links;$('fg').onchange=()=>{links();tags()};
