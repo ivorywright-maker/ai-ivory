@@ -3,16 +3,16 @@ const GAMES = [
   {
     id: 'city-vs-city', key: 'cvc', name: 'Tactical Gladiators', logo: 'img/tactical-gladiators.webp', url: '../city-vs-city/',
     // one button per map; leave this out for a game with a single Play button
-    plays: [['Play in Los Angeles', '../city-vs-city/?map=la'], ['Play in Chicago', '../city-vs-city/?map=chicago'], ['Play in Detroit', '../city-vs-city/?map=detroit']],
-    about: 'City vs city, in real downtowns. This is a tactical shooter for computers and phones. Pick Detroit, Chicago or Los Angeles, choose your rival, and fight four on four at Hart Plaza, by Buckingham Fountain or under L.A. City Hall. First city to 25 wins, and the winner hosts the next match.',
-    shots: [['Los Angeles, night', 'cvc-la-night'], ['Los Angeles, sunset', 'cvc-la-sunset'], ['Los Angeles, day', 'cvc-la-day'], ['Chicago, night', 'cvc-chi-night'], ['Chicago, sunrise', 'cvc-chi-sunrise'], ['Chicago, day', 'cvc-chi-day'], ['Detroit, night', 'cvc-night'], ['Detroit, sunset', 'cvc-sunset'], ['Detroit, day', 'cvc-day']],
+    plays: [['Play in New Orleans', '../city-vs-city/?map=nola'], ['Play in Los Angeles', '../city-vs-city/?map=la'], ['Play in Chicago', '../city-vs-city/?map=chicago'], ['Play in Detroit', '../city-vs-city/?map=detroit']],
+    about: 'City vs city, in real downtowns. This is a tactical shooter for computers and phones. Pick Detroit, Chicago, Los Angeles or New Orleans, choose your rival, and fight four on four at Hart Plaza, by Buckingham Fountain, under L.A. City Hall or in Jackson Square. First city to 25 wins, and the winner hosts the next match.',
+    shots: [['New Orleans, day', 'cvc-nola-day'], ['New Orleans, sunset', 'cvc-nola-sunset'], ['New Orleans, night', 'cvc-nola-night'], ['Los Angeles, night', 'cvc-la-night'], ['Los Angeles, sunset', 'cvc-la-sunset'], ['Los Angeles, day', 'cvc-la-day'], ['Chicago, night', 'cvc-chi-night'], ['Chicago, sunrise', 'cvc-chi-sunrise'], ['Chicago, day', 'cvc-chi-day'], ['Detroit, night', 'cvc-night'], ['Detroit, sunset', 'cvc-sunset'], ['Detroit, day', 'cvc-day']],
     // stage shows above the facts; delete it when the game is finished
     stage: 'Still being built. More cities are on the way, so play early and tell us what to fix.',
-    facts: [['3', 'real downtowns so far'], ['4v4', 'squad battles'], ['3', 'weapons to master'], ['$0', 'no download, no login']],
+    facts: [['4', 'real downtowns so far'], ['4v4', 'squad battles'], ['3', 'weapons to master'], ['$0', 'no download, no login']],
     // real player counts stay hidden until they pass these numbers
     show: { plays: 100, votes: 20 },
     updated: 'January 1, 2027',
-    news: ['Real-looking palms, flowering hillside and mission doors in Los Angeles, and detailed building walls in every city','New vehicles: painted taco trucks, a lowrider, taxis, sport coupes and detailed trains','Any city can host now, so Detroit and Chicago can settle it on neutral ground in L.A.','Los Angeles joins: Grand Park, City Hall, palm trees, taco trucks and Angels Flight','Pick any two cities and choose who has home court','New name and logo: City vs City is now Tactical Gladiators','Hart Plaza rebuilt: stairs down the sunken pit, lawns, hedges, flowers and a working fountain','The People Mover runs through Detroit, with a station you can climb']
+    news: ['New Orleans joins: Jackson Square, St. Louis Cathedral, balconies you can fight from, live oaks, a streetcar, a riverboat and Mardi Gras floats','Real-looking palms, flowering hillside and mission doors in Los Angeles, and detailed building walls in every city','New vehicles: painted taco trucks, a lowrider, taxis, sport coupes and detailed trains','Any city can host now, so Detroit and Chicago can settle it on neutral ground in L.A.','Los Angeles joins: Grand Park, City Hall, palm trees, taco trucks and Angels Flight','Pick any two cities and choose who has home court','New name and logo: City vs City is now Tactical Gladiators','Hart Plaza rebuilt: stairs down the sunken pit, lawns, hedges, flowers and a working fountain','The People Mover runs through Detroit, with a station you can climb']
   }
 ];
 const TAGS = [['look', 'Love the look'], ['guns', 'Weapons feel great'], ['slow', 'Runs slow on my device'], ['hard', 'Too hard'], ['easy', 'Too easy'], ['multi', 'I want to play with friends']];
