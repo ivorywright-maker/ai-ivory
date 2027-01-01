@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Tactical Gladiators: City vs City</title>
 <link rel="icon" href="favicon.png" type="image/png"><link rel="preload" as="image" href="logo.webp">
-<meta property="og:title" content="Tactical Gladiators: City vs City"><meta property="og:description" content="Detroit vs Chicago. A free four on four tactical shooter in your browser."><meta property="og:image" content="https://ivorywright-maker.github.io/ai-ivory/games/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Tactical Gladiators: City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. Pick Detroit or Chicago and fight four on four at Hart Plaza in Detroit or by Buckingham Fountain in Chicago, with both downtowns built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol and a single-shot bolt-action sniper rifle, by day, at sunset or on a rainy night. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
+<meta property="og:title" content="Tactical Gladiators: City vs City"><meta property="og:description" content="Detroit, Chicago or Los Angeles. A free four on four tactical shooter in your browser."><meta property="og:image" content="https://ivorywright-maker.github.io/ai-ivory/games/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Tactical Gladiators: City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. Pick Detroit, Chicago or Los Angeles and fight four on four at Hart Plaza, by Buckingham Fountain or under L.A. City Hall, with the downtowns built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol and a single-shot bolt-action sniper rifle, by day, at sunset or on a rainy night. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tactical Gladiators"><meta name="theme-color" content="#101418">
 <link rel="manifest" href="app.json"><link rel="apple-touch-icon" href="icon.png">
@@ -40,7 +40,7 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 <section class="menu" id="start">
   <h1 id="logo"><img src="logo.webp" width="900" height="923" alt="Tactical Gladiators: City vs City"></h1>
   <p id="blurb"><b>Detroit vs Chicago, Hart Plaza.</b> You and three teammates hold home ground. First city to 25 wins.</p>
-  <div class="row"><div class="lab">Map<div class="seg" id="lvl" role="group" aria-label="Map"><button data-l="detroit">Hart Plaza, Detroit</button><button data-l="chicago">Grant Park, Chicago</button></div></div><div class="lab">You play for<div class="seg" id="side" role="group" aria-label="Your city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button></div></div></div>
+  <div class="row"><div class="lab">You play for<div class="seg" id="side" role="group" aria-label="Your city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Against<div class="seg" id="riv" role="group" aria-label="Rival city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Home court<div class="seg" id="lvl" role="group" aria-label="Home court"><button></button><button></button></div></div></div>
   <div class="row"><button class="go" id="play" disabled><span id="pt">Loading</span><i id="pb"></i></button>
     <div class="seg" id="diff" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">All-star</button></div>
     <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-t="day">Day</button><button data-t="sunset" id="dawn">Sunset</button><button data-t="night">Rainy night</button></div>
@@ -120,6 +120,6 @@ function oops(m){if(window.CVC)return;document.getElementById('pt').textContent=
 addEventListener('error',function(e){if(e.message)oops(e.message)});addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)});
 </script>
 <script>if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true</script>
-<script type="module" src="game.js?v=20270101c" onerror="oops()"></script>
+<script type="module" src="game.js?v=20270101e" onerror="oops()"></script>
 </body>
 </html>
