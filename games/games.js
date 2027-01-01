@@ -12,7 +12,7 @@ const GAMES = [
     // real player counts stay hidden until they pass these numbers
     show: { plays: 100, votes: 20 },
     updated: 'January 1, 2027',
-    news: ['Los Angeles joins: Grand Park, City Hall, palm trees, taco trucks and Angels Flight','Pick any two cities and choose who has home court','New name and logo: City vs City is now Tactical Gladiators','Hart Plaza rebuilt: stairs down the sunken pit, lawns, hedges, flowers and a working fountain','The People Mover runs through Detroit, with a station you can climb']
+    news: ['New vehicles: painted taco trucks, a lowrider, taxis, sport coupes and detailed trains','Any city can host now, so Detroit and Chicago can settle it on neutral ground in L.A.','Los Angeles joins: Grand Park, City Hall, palm trees, taco trucks and Angels Flight','Pick any two cities and choose who has home court','New name and logo: City vs City is now Tactical Gladiators','Hart Plaza rebuilt: stairs down the sunken pit, lawns, hedges, flowers and a working fountain','The People Mover runs through Detroit, with a station you can climb']
   }
 ];
 const TAGS = [['look', 'Love the look'], ['guns', 'Weapons feel great'], ['slow', 'Runs slow on my device'], ['hard', 'Too hard'], ['easy', 'Too easy'], ['multi', 'I want to play with friends']];

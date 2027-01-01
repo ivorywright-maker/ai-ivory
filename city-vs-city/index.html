@@ -40,7 +40,7 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 <section class="menu" id="start">
   <h1 id="logo"><img src="logo.webp" width="900" height="923" alt="Tactical Gladiators: City vs City"></h1>
   <p id="blurb"><b>Detroit vs Chicago, Hart Plaza.</b> You and three teammates hold home ground. First city to 25 wins.</p>
-  <div class="row"><div class="lab">You play for<div class="seg" id="side" role="group" aria-label="Your city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Against<div class="seg" id="riv" role="group" aria-label="Rival city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Home court<div class="seg" id="lvl" role="group" aria-label="Home court"><button></button><button></button></div></div></div>
+  <div class="row"><div class="lab">You play for<div class="seg" id="side" role="group" aria-label="Your city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Against<div class="seg" id="riv" role="group" aria-label="Rival city"><button data-c="detroit">Detroit</button><button data-c="chicago">Chicago</button><button data-c="la">L.A.</button></div></div><div class="lab">Home court<div class="seg" id="lvl" role="group" aria-label="Home court"><button data-l="detroit">Detroit</button><button data-l="chicago">Chicago</button><button data-l="la">L.A.</button></div></div></div>
   <div class="row"><button class="go" id="play" disabled><span id="pt">Loading</span><i id="pb"></i></button>
     <div class="seg" id="diff" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">All-star</button></div>
     <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-t="day">Day</button><button data-t="sunset" id="dawn">Sunset</button><button data-t="night">Rainy night</button></div>
@@ -120,6 +120,6 @@ function oops(m){if(window.CVC)return;document.getElementById('pt').textContent=
 addEventListener('error',function(e){if(e.message)oops(e.message)});addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)});
 </script>
 <script>if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true</script>
-<script type="module" src="game.js?v=20270101e" onerror="oops()"></script>
+<script type="module" src="game.js?v=20270101f" onerror="oops()"></script>
 </body>
 </html>
