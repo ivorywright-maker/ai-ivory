@@ -5,6 +5,8 @@
 <title>City vs City</title>
 <meta name="claude:search" content="City vs City is a realistic tactical first-person shooter that plays in the browser, on a computer or a phone. Pick Detroit or Chicago and fight four on four at Hart Plaza in Detroit or by Buckingham Fountain in Chicago, with both downtowns built from real map data, motion-captured people in tactical gear, a detailed rifle with a red dot sight and a competition-style pistol and a single-shot bolt-action sniper rifle, by day, at sunset or on a rainy night. First team to 25 wins. Team deathmatch, FPS, Three.js game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="City vs City"><meta name="theme-color" content="#101418">
+<link rel="manifest" href="app.json"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#f1f2ef;--det:#6fb1ea;--chi:#ee6a5c;--deep:#101418}
@@ -28,7 +30,7 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 .go i{position:absolute;inset:auto auto 0 0;height:4px;width:0;background:#fff}
 .seg{display:flex;background:#ffffff22}.seg button{background:none;font-size:19px;padding:4px 16px}.seg button[aria-pressed=true]{background:#ffffffd8;color:var(--deep)}
 .lab{display:grid;gap:4px;font-size:14px;color:#d3d8da}.keys{font-size:14px;color:#d3d8da}label.sl{display:flex;gap:12px;align-items:center;min-height:44px}input[type=range]{width:180px;accent-color:#fff}
-@media(max-height:480px){.menu{gap:8px;padding-block:10px}.menu h1{font-size:48px}.go{min-height:46px}}
+@media(max-height:480px){.menu{gap:7px;padding-block:8px}.menu h1{font-size:38px}.menu p{font-size:14px;line-height:1.35}.go{min-height:44px;font-size:24px;padding-inline:30px}.menu .row{gap:8px}.lab{display:flex;align-items:center;gap:8px}.seg button,#copts button{min-height:40px;font-size:17px!important;padding:2px 11px}.grid label{min-height:40px}#start .keys{font-size:12.5px}}
 </style>
 <section class="menu" id="start">
   <h1>City vs City</h1>
@@ -37,7 +39,8 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
   <div class="row"><button class="go" id="play" disabled><span id="pt">Loading</span><i id="pb"></i></button>
     <div class="seg" id="diff" role="group" aria-label="Difficulty"><button data-d="0">Rookie</button><button data-d="1">Pro</button><button data-d="2">All-star</button></div>
     <div class="seg" id="tod" role="group" aria-label="Time of day"><button data-t="day">Day</button><button data-t="sunset" id="dawn">Sunset</button><button data-t="night">Rainy night</button></div>
-    <div class="seg" id="gfx" role="group" aria-label="Graphics"><button data-g="1">High detail</button><button data-g="0">Faster</button></div></div>
+    <div class="seg" id="gfx" role="group" aria-label="Graphics"><button data-g="1">High detail</button><button data-g="0">Faster</button></div><div class="seg tonly" hidden><button id="octl">Controls</button></div></div>
+  <p class="keys" id="tip" hidden>On iPhone, use Share, then Add to Home Screen, to play full screen.</p>
   <p class="keys" id="ser"></p>
   <p class="keys" id="keys"></p>
   <p class="keys" id="hub"><a href="../games/" style="color:inherit">More from A.I. Ivory Games</a></p>
@@ -58,28 +61,53 @@ button{border:0;color:inherit;cursor:pointer;min-height:44px;font-size:21px;padd
 #dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}#dir::before{content:"";position:absolute;left:-30px;top:-120px;width:60px;height:12px;background:#ee4a3c;clip-path:polygon(50% 0,100% 100%,50% 50%,0 100%)}
 #host{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);background:#0c1014b0;padding:6px 14px;width:max-content;max-width:min(520px,80vw);transition:opacity .25s;text-align:center}#host b{color:#e9d9a8}
 #big{position:absolute;left:0;right:0;top:28%;text-align:center;font-size:clamp(38px,8vw,78px);line-height:.95}#big small{display:block;font:600 17px/1.4 Barlow,sans-serif;margin-top:6px}
-#touch{position:fixed;inset:0;z-index:3;touch-action:none}#touch button,#pbtn{position:absolute;border-radius:50%;background:#10141866;border:1.5px solid #ffffff90;padding:0;font-size:16px;touch-action:none}
-#fire{right:22px;bottom:92px;width:88px;height:88px;font-size:20px!important;background:#ffffff40!important}#aim{right:124px;bottom:82px;width:62px;height:62px}#jump{right:30px;bottom:194px;width:60px;height:60px}#rel{right:110px;bottom:158px;width:58px;height:58px}#swap{right:104px;bottom:228px;width:52px;height:52px}#lite{left:160px;bottom:60px;width:50px;height:50px;font-size:14px!important}
-#stick{position:absolute;width:116px;height:116px;border-radius:50%;border:1.5px solid #ffffff80;background:#10141833;left:26px;bottom:56px;pointer-events:none}#stick i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#ffffffb0}
-#pbtn{position:fixed;z-index:4;right:12px;top:8px;width:44px;height:44px;border:0;border-radius:4px}
-.t .hp{bottom:auto;top:128px;left:16px;width:110px}.t .hp .num{font-size:26px}.t #feed{top:58px}.t #host{bottom:auto;top:64px;font-size:14px}
-@media(max-width:620px){#radar{width:92px;height:80px;top:58px}.t .hp{top:146px;width:92px}.t #host{top:200px}.t #jump{bottom:190px}}
+#touch{position:fixed;inset:0;z-index:3;touch-action:none;--s:1;--o:.75}#touch.lefty{direction:rtl}
+#touch button{position:absolute;display:grid;place-items:center;border-radius:50%;background:#10141870;border:1.5px solid #ffffffa0;padding:0;min-height:0;font-size:15px;touch-action:none;opacity:var(--o);scale:var(--s);transition:background .08s}
+#touch svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#touch button *{pointer-events:none}
+#touch button.on{background:#ffffffd0;color:#101418}#touch button.on svg{stroke:#101418}#touch button.down{background:#ffffff90}#touch button.warn{border-color:#ff7a66;background:#a8322b90}
+#fire{inset-inline-end:26px;bottom:74px;width:92px;height:92px;background:#b8392f90!important}#fire.down{background:#e2574bd0!important}#fire2{inset-inline-start:30px;bottom:212px;width:62px;height:62px;background:#b8392f70!important}
+#aim{inset-inline-end:134px;bottom:62px;width:70px;height:70px}#zoom{inset-inline-end:146px;bottom:214px;width:52px;height:52px}#jump{inset-inline-end:30px;bottom:182px;width:64px;height:64px}#duck{inset-inline-end:118px;bottom:146px;width:58px;height:58px}#rel{inset-inline-end:216px;bottom:70px;width:54px;height:54px}#lite{right:66px;top:8px;width:44px;height:44px}
+#touch .gun{direction:ltr;border-radius:5px;bottom:10px;left:50%;width:82px;height:46px;grid-template-columns:auto auto;gap:5px;font-size:16px}#touch .gun b{font-size:19px;font-variant-numeric:tabular-nums}#g0{margin-left:-129px}#g1{margin-left:-41px}#g2{margin-left:47px}
+#stick{position:absolute;width:120px;height:120px;border-radius:50%;border:1.5px solid #ffffff80;background:#10141838;inset:auto auto 62px 28px;pointer-events:none;opacity:var(--o);direction:ltr}#touch.lefty #stick{inset:auto 28px 62px auto}#nub{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#ffffffc0}#stick.run{border-color:#fff;border-width:2.5px}#stick::before{content:"";position:absolute;left:50%;top:-24px;width:16px;height:16px;margin-left:-8px;border:solid #ffffff90;border-width:2.5px 0 0 2.5px;rotate:45deg}#stick.run::before{border-color:#fff}#stick.lock::after{content:"Sprint locked";position:absolute;left:50%;top:-52px;translate:-50% 0;white-space:nowrap;font-size:13px;font-weight:600}
+#touch.lefty #fire2{bottom:212px}
+#pbtn{position:fixed;z-index:4;right:12px;top:8px;width:44px;height:44px;border:0;border-radius:4px;background:#10141870;padding:0;font-size:16px;touch-action:none}
+#touch.edit{background:#0c1014b8;z-index:7}#touch.edit button{outline:1.5px dashed #ffffffb0;outline-offset:4px}#touch.edit #coach{display:none}
+#ebar{position:fixed;z-index:8;left:50%;top:10px;translate:-50% 0;display:flex;gap:8px;align-items:center;background:#0c1014;padding:6px 8px 6px 14px;width:max-content;max-width:96vw;font-size:14px}#ebar button{background:#ffffff26;font-size:18px;padding:2px 14px}#ebar #edone{background:#fff;color:var(--deep)}
+#coach{position:absolute;inset:0;pointer-events:none;font-weight:600;text-align:center;direction:ltr}#coach p{position:absolute;margin:0;width:190px;text-shadow:0 1px 4px #000,0 0 10px #000}#coach p:first-child{left:162px;bottom:96px;width:130px;text-align:left}#coach p:last-child{right:26%;top:42%;width:150px}.lefty #coach p:first-child{left:auto;right:162px;text-align:right}.lefty #coach p:last-child{right:auto;left:26%}
+.t .ammo{display:none}.t .hp{bottom:auto;top:12px;left:146px;width:54px}.t .hp .num{font-size:25px}.t #scope i{display:none}.t #feed{top:60px;right:12px}.t #host{bottom:auto;top:62px;font-size:14px;max-width:min(380px,44vw)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:2px 32px;max-width:720px}.grid label{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:46px}.grid input{flex:0 1 170px}#copts{display:flex;flex-wrap:wrap;gap:8px;max-width:720px}#copts button{background:#ffffff22;font-size:18px;padding:4px 14px}#copts button[aria-pressed=true]{background:#ffffffd8;color:var(--deep)}#copts button[aria-pressed=true]::after{content:" on"}#copts button[aria-pressed=false]::after{content:" off"}
+#turn{display:none}
+@media(max-width:620px){#radar{width:88px;height:76px;top:58px}.t .hp{top:142px;left:16px;width:88px}.t #host{top:184px;max-width:calc(100vw - 32px)}.score{left:12px;transform:none}.t #feed{top:64px}#fire2{bottom:196px}#rel{inset-inline-end:184px;bottom:138px}#coach p:first-child{left:16px;bottom:280px}#coach p:last-child{right:16px;top:auto;bottom:280px}.lefty #coach p:first-child{right:16px}.lefty #coach p:last-child{left:16px}}
+@media(orientation:portrait){.t #turn{display:block;position:absolute;left:0;right:0;bottom:330px;text-align:center;font-size:14px;font-weight:600}}
+@media(max-height:340px){#jump{bottom:172px}#fire2{bottom:186px}}
 #end table{border-collapse:collapse;width:100%;max-width:560px;font-variant-numeric:tabular-nums}#end td,#end th{padding:4px 10px;text-align:right;font-weight:600;border-bottom:1px solid #ffffff20}#end td:first-child,#end th:first-child{text-align:left}#end h1{font-size:clamp(36px,6.5vw,66px)}
 #end tr.d td:first-child{color:var(--det)}#end tr.c td:first-child{color:var(--chi)}#end tr.me td{background:#ffffff26}@media(max-height:480px){#end td,#end th{padding:0 8px;font-size:13px}}
 </style>
 <div id="hud" hidden>
   <div id="vig"></div><div id="hurt"></div><div id="dir"></div><canvas id="radar" width="240" height="208"></canvas>
   <div class="score"><span class="d"><small id="ln0">Detroit</small><b id="sd">0</b></span><span id="clock">5:00</span><span class="c"><b id="sc">0</b><small id="ln1">Chicago</small></span></div>
-  <div id="feed"></div><div id="host" role="status" style="opacity:0"><b>Jackpot Jones</b> <span id="line"></span></div><div id="big"></div>
+  <div id="feed"></div><div id="host" role="status" style="opacity:0"><b>Jackpot Jones</b> <span id="line"></span></div><div id="big"></div><div id="turn">Turn your phone sideways for more room</div>
   <div id="scope" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#0a0a0a" fill="none"><path d="M-78 0H-30M78 0H30M0 78V30" stroke-width="1.6"/><path d="M-30 0H-2.5M30 0H2.5M0 30V2.5M0-78V-2.5" stroke-width=".35"/><path d="M-20-1.6v3.2M-15-1v2M-10-1.6v3.2M-5-1v2M20-1.6v3.2M15-1v2M10-1.6v3.2M5-1v2M-1 5h2M-1.6 10h3.2M-1 15h2M-1.6 20h3.2" stroke-width=".35"/></g><circle r=".7" fill="#ff2a18"/></svg><b id="rng"></b><b id="zm"></b><i><s id="brt"></s></i></div>
   <div id="cross"><i></i><i></i><i></i><i></i></div><div id="hit"></div>
   <div class="hp"><span class="num" id="hpn">100</span><div class="bar"><i id="hpb"></i></div></div>
   <div class="ammo"><span class="num" id="am">30</span><small id="wn">Rifle</small></div>
 </div>
-<div id="touch" hidden><div id="stick"><i></i></div><button id="fire">Fire</button><button id="aim">Aim</button><button id="jump">Jump</button><button id="rel">Load</button><button id="swap">Swap</button><button id="lite">Light</button></div>
+<div id="touch" hidden><div id="stick"><i id="nub"></i></div>
+  <button id="fire" data-m aria-label="Fire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#fff"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button><button id="fire2" data-m aria-label="Fire, left side"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="#fff"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button>
+  <button id="aim" data-m aria-label="Aim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <button id="jump" data-m aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l7-7 7 7M5 19l7-7 7 7"/></svg></button><button id="duck" data-m aria-label="Crouch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 7 7-7M4 19h16"/></svg></button>
+  <button id="rel" data-m aria-label="Reload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.4h-4.4"/></svg></button><button id="lite" data-m aria-label="Flashlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-2.5 6v11a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V9zM7 6h10M12 12v2.5"/></svg></button>
+  <button id="zoom" data-m hidden aria-label="Scope zoom">8x</button>
+  <button id="g0" class="gun" data-m aria-label="Rifle"><span>Rifle</span><b>30</b></button><button id="g1" class="gun" data-m aria-label="Pistol"><span>Pistol</span><b>20</b></button><button id="g2" class="gun" data-m aria-label="Sniper"><span>Sniper</span><b>1</b></button>
+  <div id="coach" hidden><p>Move here. Push all the way up to sprint.</p><p>Drag anywhere on this side to look</p></div></div>
+<div id="ebar" hidden><span>Drag buttons where you want them</span><button id="ereset">Reset</button><button id="edone">Done</button></div>
 <button id="pbtn" hidden aria-label="Pause">II</button>
 <section class="menu" id="pause" hidden><h1>Paused</h1><label class="sl">Look speed <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
-  <div class="row"><button class="go" id="resume">Resume</button><div class="seg"><button id="snd" aria-pressed="true">Sound on</button><button id="quit">Quit match</button></div></div><p class="keys" id="keys2"></p></section>
+  <div class="row"><button class="go" id="resume">Resume</button><div class="seg"><button id="snd" aria-pressed="true">Sound on</button><button id="octl2" class="tonly" hidden>Controls</button><button id="quit">Quit match</button></div></div><p class="keys" id="keys2"></p></section>
+<section class="menu" id="ctl" hidden><h1 style="font-size:clamp(36px,6vw,60px)">Controls</h1>
+  <div class="grid"><label>Look speed <input type="range" id="clook" min="0.3" max="2.5" step="0.1"></label><label>Look speed while aiming <input type="range" id="caim" min="0.4" max="2" step="0.1"></label><label>Button size <input type="range" id="csize" min="0.8" max="1.35" step="0.05"></label><label>Button visibility <input type="range" id="cop" min="0.3" max="1" step="0.05"></label></div>
+  <div id="copts"><button data-o="auto">Auto-fire</button><button data-o="assist">Aim assist</button><button data-o="lefty">Left-handed</button><button data-o="vib">Vibration</button><button data-o="full" id="fsopt">Full screen</button></div>
+  <div class="row"><button class="go" id="cback">Done</button><div class="seg"><button id="cedit">Move buttons</button></div></div></section>
 <section class="menu" id="end" hidden><h1 id="et"></h1><p id="ep"></p><table id="tab"></table><div class="row" id="rate"><span id="ratet">How was it?</span><div class="seg"><button data-r="up">Good</button><button data-r="down">Needs work</button></div><a href="../games/#city-vs-city">Leave feedback</a></div><div class="row"><button class="go" id="nextm">Next match</button><div class="seg"><button id="again">Rematch here</button><button id="home">Main menu</button></div></div></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
@@ -87,6 +115,6 @@ function oops(m){if(window.CVC)return;document.getElementById('pt').textContent=
 addEventListener('error',function(e){if(e.message)oops(e.message)});addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)});
 </script>
 <script>if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true</script>
-<script type="module" src="game.js?v=20261231c" onerror="oops()"></script>
+<script type="module" src="game.js?v=20270101a" onerror="oops()"></script>
 </body>
 </html>
