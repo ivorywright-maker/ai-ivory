@@ -52,6 +52,6 @@ export class Person{
   /* weapon to shoulder, then hands to weapon */
   if(o.gun){const g=o.gun,rd=o.ready,ya=o.yaw+(1-rd)*.55,pi=o.pitch*rd-(1-rd)*.62;const sh=B.R_UpperArm.getWorldPosition(v()),hd=B.Head.getWorldPosition(v());g.rotation.set(pi,ya,0,'YXZ');g.updateMatrixWorld(true);
    const f=new T.Vector3(0,0,-1).applyQuaternion(g.quaternion),u=new T.Vector3(0,1,0).applyQuaternion(g.quaternion),rt=new T.Vector3(1,0,0).applyQuaternion(g.quaternion);
-   g.position.copy(sh).addScaledVector(f,.36).addScaledVector(rt,-.07).addScaledVector(u,.035*rd-.1*(1-rd));g.visible=true;g.updateMatrixWorld(true);
+   g.position.copy(sh).addScaledVector(f,g.userData.reach?.3+(g.userData.reach-.3)*rd:.36).addScaledVector(rt,g.userData.reach?-.16:-.07).addScaledVector(u,.035*rd-.1*(1-rd));g.visible=true;g.updateMatrixWorld(true);
    const P=g.userData.grips;arm(r,'R',g.localToWorld(v().copy(P.R)),f.clone().addScaledVector(u,-.18).normalize(),u.clone().addScaledVector(f,.18),rt.clone().multiplyScalar(.55).addScaledVector(up,-1));arm(r,'L',g.localToWorld(v().copy(P.L)),f.clone().addScaledVector(u,.12).addScaledVector(rt,.25).normalize(),u.clone(),rt.clone().multiplyScalar(-.45).addScaledVector(up,-1))}}
 }
