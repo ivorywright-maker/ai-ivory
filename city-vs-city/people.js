@@ -27,6 +27,9 @@ export const arm=(r,s,palmPos,F,S,pole,back=.085)=>{const{B,H}=r,u=B[s+'_UpperAr
  f.getWorldPosition(b);h.getWorldPosition(c);point(f,c.sub(b),v().copy(a).addScaledVector(d,L).sub(b));
  basis(F,S,HQ).multiply(H[s].q);wq(h.parent,q2).invert();h.quaternion.copy(q2.multiply(HQ));h.updateMatrixWorld(true)};
 
+const Fw=v(),Sd=v(),Fa=v();
+const leg=(th,ca,ft,tgt,fq,pole)=>{const A=th.getWorldPosition(v()),K=ca.getWorldPosition(v()),C=ft.getWorldPosition(v()),l1=A.distanceTo(K),l2=K.distanceTo(C),D=tgt.clone().sub(A),L=Math.min(D.length(),(l1+l2)*.999);D.normalize();const x=(l1*l1-l2*l2+L*L)/(2*L),y=Math.sqrt(Math.max(0,l1*l1-x*x)),E=pole.clone().addScaledVector(D,-pole.dot(D)).normalize(),kn=A.clone().addScaledVector(D,x).addScaledVector(E,y);
+ point(th,K.clone().sub(A),kn.clone().sub(A));ca.getWorldPosition(K);ft.getWorldPosition(C);point(ca,C.clone().sub(K),A.clone().addScaledVector(D,L).sub(K));wq(ft.parent,q2).invert();ft.quaternion.copy(q2.multiply(fq));ft.updateMatrixWorld(true)};
 /* clips: keep the hips' height and lean, drop the forward travel, drop fingers and helpers */
 export const cleanClip=(clip,keep)=>{const t=[];for(const k of clip.tracks){const[n,p]=k.name.split(/\.(?=[^.]+$)/);if(!keep.has(n)||/Finger|Hand|Mouth|Eye|Lip|Jaw|Cheek|brow|Nose|Tongue|Caninus|Masseter/i.test(n)||p==='scale')continue;const c=k.clone();if(p==='position'){if(n!=='Bip01')continue;const w=c.values=Float32Array.from(c.values);for(let i=0;i<w.length;i+=3)w[i]=w[i+2]=0}t.push(c)}return new T.AnimationClip(clip.name,clip.duration,t)};
 
@@ -45,13 +48,17 @@ export class Person{
    axis.set(Math.cos(this.legs),0,-Math.sin(this.legs));this.g.quaternion.premultiply(rot.setFromAxisAngle(axis,k.dir*t*1.5));this.g.position.y+=t*.13;this.g.updateMatrixWorld(true);
    const bend=Math.sin(Math.min(1,this.fall*1.3)*Math.PI)*.8+t*.35;spinAxis(B.L_Thigh,axis,bend*(.5+k.l*.5));spinAxis(B.L_Calf,axis,-bend*1.3);spinAxis(B.R_Calf,axis,-bend*.7);spinAxis(B.Spine1,axis,k.dir*-.2*t);const up=c.set(0,1,0);spinAxis(B.L_UpperArm,axis,-.9*t*k.dir);spinAxis(B.R_UpperArm,axis,-1.3*t*k.dir);if(o.gun){o.gun.visible=this.fall<.35}return}
   this.fall=0;this.k=null;this.g.updateMatrixWorld(true);
+  /* trained stance: feet stay planted where the clip put them while the hips drop and the knees take the bend */
+  if(o.tac){const lo=this.low+=((o.low||0)-this.low)*Math.min(1,dt*6),rd=o.ready,idle=this.w.idle,F=Fw.set(-Math.sin(this.legs),0,-Math.cos(this.legs)),S=Sd.set(-F.z,0,F.x),drop=.045+.075*rd+lo*.36;
+   const feet=['L','R'].map((s,i)=>{const f=B[s+'_Foot'],p=f.getWorldPosition(v()),k=idle*(.5+.5*rd);p.addScaledVector(F,(i?-.15-.16*lo:.16+.1*lo)*k).addScaledVector(S,(i?.07:-.07)*k);return{f,p,q:wq(f,q())}});
+   this.g.position.y-=drop;this.g.updateMatrixWorld(true);['L','R'].forEach((s,i)=>leg(B[s+'_Thigh'],B[s+'_Calf'],feet[i].f,feet[i].p,feet[i].q,F))}
   /* turn the chest onto the target while the hips follow the feet */
   let tw=Math.atan2(Math.sin(o.yaw-this.legs),Math.cos(o.yaw-this.legs));tw=Math.max(-1.7,Math.min(1.7,tw))-.32*o.ready;const up=new T.Vector3(0,1,0),right=new T.Vector3(-fz,0,fx);
-  for(const n of['Spine','Spine1','Spine2'])if(B[n])spinAxis(B[n],up,tw/3);const p=o.pitch*.55-.08*o.ready;for(const n of['Spine1','Spine2'])if(B[n])spinAxis(B[n],right,p/2);
-  spinAxis(B.Neck,up,.32*o.ready*.5);spinAxis(B.Head,up,.32*o.ready*.5);spinAxis(B.Head,right,o.pitch*.4);
+  for(const n of['Spine','Spine1','Spine2'])if(B[n])spinAxis(B[n],up,tw/3);const p=o.pitch*.55-.08*o.ready-(o.tac?.1+.16*o.ready+.12*this.low:0);for(const n of['Spine1','Spine2'])if(B[n])spinAxis(B[n],right,p/2);
+  spinAxis(B.Neck,up,.32*o.ready*.5);spinAxis(B.Head,up,.32*o.ready*.5);spinAxis(B.Head,right,o.pitch*.4+(o.tac?.1+.14*o.ready+.1*this.low:0));if(o.scan)spinAxis(B.Head,up,o.scan);
   /* weapon to shoulder, then hands to weapon */
-  if(o.gun){const g=o.gun,rd=o.ready,ya=o.yaw+(1-rd)*.55,pi=o.pitch*rd-(1-rd)*.62;const sh=B.R_UpperArm.getWorldPosition(v()),hd=B.Head.getWorldPosition(v());g.rotation.set(pi,ya,0,'YXZ');g.updateMatrixWorld(true);
+  if(o.gun){const g=o.gun,rd=o.ready,ya=o.yaw+(o.tac?0:(1-rd)*.55),pi=o.pitch*rd-(1-rd)*(o.tac?.85:.62);const sh=B.R_UpperArm.getWorldPosition(v()),hd=B.Head.getWorldPosition(v());g.rotation.set(pi,ya,0,'YXZ');g.updateMatrixWorld(true);
    const f=new T.Vector3(0,0,-1).applyQuaternion(g.quaternion),u=new T.Vector3(0,1,0).applyQuaternion(g.quaternion),rt=new T.Vector3(1,0,0).applyQuaternion(g.quaternion);
-   g.position.copy(sh).addScaledVector(f,g.userData.reach?.3+(g.userData.reach-.3)*rd:.36).addScaledVector(rt,g.userData.reach?-.16:-.07).addScaledVector(u,.035*rd-.1*(1-rd));g.visible=true;g.updateMatrixWorld(true);
+   if(o.tac)sh.addScaledVector(up,.02-.17*(1-rd)).addScaledVector(Fa.set(-Math.sin(o.yaw),0,-Math.cos(o.yaw)),.1*(1-rd));g.position.copy(sh).addScaledVector(f,g.userData.reach?.26+(g.userData.reach-.26)*rd:.36).addScaledVector(rt,g.userData.reach?-.16:-.07).addScaledVector(u,.035*rd-.1*(1-rd));g.visible=true;g.updateMatrixWorld(true);
    const P=g.userData.grips;arm(r,'R',g.localToWorld(v().copy(P.R)),f.clone().addScaledVector(u,-.18).normalize(),u.clone().addScaledVector(f,.18),rt.clone().multiplyScalar(.55).addScaledVector(up,-1));arm(r,'L',g.localToWorld(v().copy(P.L)),f.clone().addScaledVector(u,.12).addScaledVector(rt,.25).normalize(),u.clone(),rt.clone().multiplyScalar(-.45).addScaledVector(up,-1))}}
 }
