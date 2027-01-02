@@ -1,0 +1,35 @@
+// Story mode: the road through every city to Camp Ironwater, how each squad fights, and where the secrets hide.
+export const ROUTE=['detroit','chicago','nola','la','lv','nyc'];
+export const GOALS=[15,15,18,20,20,25];                       // downs needed at each stop
+export const STOPTIME={detroit:'sunset',chicago:'day',nola:'night',la:'sunset',lv:'night',nyc:'night',ops:'sunset'};
+/* how each squad plays. spd speed, hp health, react reaction time, aim spread, perch chance to take high ground */
+export const STYLE={
+ detroit:{pack:1,hp:122,spd:.95,burst:[6,7],perch:.1},
+ chicago:{flank:1,spd:1.05,perch:0},
+ nola:{ambush:1,react:.62,aim:.85,spd:.92,perch:.25},
+ la:{strafe:1,spd:1.27,aim:1.12,burst:[3,4],perch:.12},
+ lv:{rush:1,aim:.94,perch:.35},
+ nyc:{trade:1,react:.85,spd:1.06,perch:.15},
+ ops:{flank:1,trade:1,retreat:1,heal:1,strafe:.5,hp:135,spd:1.1,react:.75,aim:.85,burst:[5,6],perch:.3}};
+export const INTRO='Six cities turned their downtowns into arenas, and every one swears its way of fighting is the best. Beat them all on their own ground and the gate at Camp Ironwater opens. Special Ops is waiting behind it, and nobody has ever beaten them.';
+export const CAPT={
+ detroit:{i:2,name:'The Assembly Line',read:'All four roll forward together, shoulder to shoulder, in extra armor.',beat:'They bunch up. Hit them from the side and keep moving.',quote:'We build it. We break it. Get in line.',win:'The line stops. Woodward looks at the scoreboard, nods once and steps aside.',lose:'The line rolled right over you. It is still running.'},
+ chicago:{i:1,name:'The Crossfire',read:'Two of them draw your eye while the other two come around the side.',beat:'Put your back to a wall and keep checking your flanks.',quote:'You were watching the front door. That was the mistake.',win:'Halsted had every angle covered except the one you took.',lose:'You never saw the second pair. Nobody does the first time.'},
+ nola:{i:2,name:'The Ambush',read:'They go quiet, pick a corner and let you walk into it.',beat:'Do not chase. Clear corners slowly and use the sniper rifle.',quote:'Take your time. We already know how this ends.',win:'Dauphine lowers her mask. The band starts playing, and this time it plays for you.',lose:'You walked into the quiet part. That is where they live.'},
+ la:{i:1,name:'The Fast Break',read:'The fastest squad on the road. They run, they strafe and they never hold still.',beat:'Hold an angle and let them run into it. Short bursts.',quote:'By the time you aim, we already left.',win:'Melrose is out of breath for the first time all season.',lose:'They were gone before you pulled the trigger. Set up and wait for them.'},
+ lv:{i:1,name:'All In',read:'They sit back and snipe, then all four rush at once.',beat:'When Jackpot Jones calls the rush, get behind cover and break it.',quote:'The house never gambles. That is your job.',win:'Sahara slides her last chip across the table. The house lost.',lose:'The house won that hand. Sit back down.'},
+ nyc:{i:2,name:'The Pile-On',read:'Drop one of them and the rest come straight for you.',beat:'Shoot, then move. Never fight from the same spot twice.',quote:'You hit one of us, you meet all of us.',win:'For once, Times Square goes quiet. Lenox points north. "They know you are coming."',lose:'You stood still in New York. Somebody always notices.'},
+ ops:{i:0,name:'The Full Playbook',read:'Flanks, ambushes, high ground and smoke. Heavy armor, and they heal when they break away.',beat:'Finish what you start. A wounded operator comes back healthy.',quote:'Six cities taught you six lessons. We wrote the book.',win:'Nobody had ever beaten Special Ops. Nomad takes off his helmet, sets it at your feet and says one word: "Again?"',lose:'The gate closes. Nomad leaves the light on. He wants to see you try again.'}};
+export const LINES={rush:['All in! Vegas is coming, all four of them!','Chips are down. Here comes the rush!'],hot:['You dropped one. Here comes the whole block.'],dark:['Somebody cut the power. Night vision, everybody.'],boss:['Nomad is stepping in himself. Bring him down and it is over.'],half:['Nomad is hurt. Do not let him breathe.'],
+ story:['Welcome to %h. Win here and the road goes on.','%v came all this way to fight in %h. Let us see why.'],final:['This is Camp Ironwater. Every city you beat sent its armor along. Use it.']};
+/* ways up to the high ground: foot of the stairs, then the walk to the firing spot */
+export const PERCH={
+ detroit:[[[2,-33],[10.4,-33],[21,-33]],[[46.3,-33],[38,-33],[30,-33]]],chicago:[],
+ la:[[[28,43],[21.3,43],[14,43]],[[-28,43],[-21.3,43],[-14,43]]],
+ nola:[[51.3,1],[51.3,-1],[-51.3,1],[-51.3,-1]].map(([x,s])=>[[x,s*30],[x,s*21.6],[x,s*12]]),
+ nyc:[[[30,3],[41.8,3],[45.4,2]],[[-30,3],[-41.8,3],[-45.4,2]]],
+ lv:[[1,1],[-1,-1],[1,-1],[-1,1]].map(([a,b])=>[[a*44.5,b*23.4],[a*34.4,b*23.4],[a*33,b*23.2],[a*33,b*11]]),
+ ops:[[[-5.6,9.95],[0,9.95],[0,3],[0,0],[6,0]],[[5.6,-9.95],[0,-9.95],[0,-3],[0,0],[-6,0]],[[-7.2,25.6],[-.4,25.6]],[[-22.4,14],[-26.5,14],[-29.6,14]],[[22.4,-14],[26.5,-14],[29.6,-14]]]};
+/*SPOTS*/
+// hiding places on real walls: x, height, z and which way it faces (quarter turns). r is the gold record, s the stickers
+export const SPOTS={"detroit":{"r":[19.98,3.16,-33.45,3],"s":[[19.25,2.44,18.27,0],[27.74,2.22,-20.62,1],[-32.56,2.29,7.55,3],[28.07,1.73,-32.23,1],[28.02,4.98,-33.66,1],[41.13,0.66,26.38,3],[-23.98,0.69,36.31,1],[-46,0.6,16.03,2],[-0.64,0.69,-22.42,2],[24.77,0.62,40.69,1],[1.53,0.78,36.1,1]]},"chicago":{"r":[33.22,2.73,19,1],"s":[[-32.28,2.32,22.22,0],[-30.78,2.77,-2.84,1],[35.22,2.1,-3.69,1],[19.02,0.7,33.42,1],[-19.02,0.65,33.37,3],[29.52,0.63,7.52,0],[-26.63,0.6,-16.93,1],[-39.27,0.64,-11.83,0],[27.17,0.64,-12.98,0],[45.44,0.75,3.99,3],[-20.03,0.68,-28.44,0]]},"la":{"r":[31.54,3.29,-6.3,2],"s":[[-33.25,3.3,-11.71,0],[-22.02,2.04,47.04,3],[-42.72,2.42,20.21,0],[41.84,2.14,14.95,3],[39.36,3.35,-11.71,0],[-41.55,3.4,-7.16,3],[-32.09,3.34,-5.7,0],[22.02,0.86,46.6,1],[-31.48,0.66,-26.99,1],[19.53,0.63,-32.68,0],[33.98,0.66,31.01,3]]},"nola":{"r":[53.38,3.19,-26.52,3],"s":[[36.47,2.21,36.87,1],[-29.52,2,36.95,1],[53.38,3.21,-37.01,3],[14.52,0.69,-9.2,1],[-10.15,0.68,-8.63,0],[11.77,0.56,33.77,0],[23,0.69,39.94,2],[-26.34,0.62,-10.98,0],[37.38,0.75,-27.56,3],[-37.88,0.7,-28.03,2],[26.87,0.65,25.77,1]]},"nyc":{"r":[-20.18,2.72,-4.36,0],"s":[[18.45,2.41,4.36,2],[-7.49,2.53,18.23,2],[-46.09,2.94,-7.92,2],[11.1,2.32,-18.23,0],[-44.08,1.64,7.92,0],[45.98,2.17,7.92,0],[47.12,3.39,-6.97,1],[-34.92,0.72,-20.47,0],[34.88,0.67,20.47,2]]},"lv":{"r":[35.19,3.3,-23.62,3],"s":[[-16.39,1.19,25.24,3],[13.75,1.36,26.26,0],[-35.19,3.3,24.06,1],[35.19,1.69,24.32,3],[-33.77,2.88,0.24,3],[33.77,1.53,-0.14,1],[-35.19,4.08,-24.28,1],[-37.88,0.86,18.03,0],[38.05,0.76,-18.06,2]]},"ops":{"r":[37.26,3.27,-4.52,3],"s":[[11.27,2.15,8.87,2],[-2.45,1.72,-2.33,2],[-15.12,1.29,-22.07,3],[-13.87,1.77,7.64,1],[22.08,1.43,18.09,3],[13.87,1.4,-4.17,3],[25.04,1.96,4.95,2],[-17.28,0.74,-3.93,2],[-5.12,0.73,17.97,2],[5.02,0.79,-17.94,0],[-37.26,0.71,6.73,1]]}};
