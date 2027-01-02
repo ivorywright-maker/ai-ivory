@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
-import {solids} from './world.js?v=20270102c';
+import {solids} from './world.js?v=20270102d';
 const H=Math.PI/2,N=Math.PI;
 /* six sections, each ends at a rack of ten plates; clearing the rack lifts the gate to the next one */
 export const SECT=[
