@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detroit Racer</title>
+<meta name="description" content="Street racing through downtown Detroit in your browser: Jefferson Avenue, Woodward, Campus Martius. Race rivals, chase your ghost or cruise and drift.">
+<meta property="og:title" content="Detroit Racer"><meta property="og:description" content="Race through downtown Detroit in your browser. No download, no login."><meta property="og:image" content="https://ivorywright-maker.github.io/ai-ivory/games/img/dr-share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Detroit Racer"><meta name="theme-color" content="#0b0e12">
+<link rel="manifest" href="app.json"><link rel="icon" href="icon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--amb:#ffb11f;--red:#e2452f;--cyan:#52d1f0;--green:#5fd68a;--ink:#f3f1ec;--deep:#0b0e12;--glass:#0d1218d9}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:700 20px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;letter-spacing:.02em}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+/* ---------- garage menu ---------- */
+#menu{position:fixed;inset:0;z-index:5;display:grid;grid-template-columns:minmax(0,640px) 1fr;grid-template-rows:auto 1fr auto;padding:22px clamp(16px,3.4vw,54px) 16px;gap:14px 24px;
+ background:linear-gradient(90deg,#070a0ef2 0,#070a0ed9 38%,#070a0e40 64%,#070a0e00 80%),linear-gradient(0deg,#070a0ecc 0,#070a0e00 22%);overflow:hidden}
+#menu::after{content:"";position:absolute;left:0;right:0;top:118px;height:2px;background:var(--amb);opacity:.85}
+.title{grid-column:1/3;display:flex;align-items:flex-end;gap:22px;min-height:96px;position:relative}
+.title h1{margin:0;font:italic 800 clamp(44px,6.4vw,82px)/.86 "Barlow Condensed",sans-serif;letter-spacing:.01em;text-shadow:0 4px 20px #0008}.title h1 span{color:var(--amb)}
+.title h1::after{content:"";display:block;height:7px;width:72%;margin-top:9px;background:linear-gradient(90deg,var(--amb) 0 76%,transparent 76% 78%,var(--red) 78%);transform:skewX(-24deg)}
+.title small{font:600 14px/1.2 Barlow;letter-spacing:.18em;color:#b9bec4;text-transform:uppercase;padding-bottom:8px}
+.chips{margin-left:auto;display:flex;gap:12px;align-self:center}.chip{transform:skewX(-14deg);background:var(--glass);padding:8px 16px 8px 14px;border-left:6px solid var(--c,var(--amb));display:flex;gap:10px;align-items:baseline}.chip>*{transform:skewX(14deg)}.chip small{font:600 12px Barlow;letter-spacing:.12em;color:#aab}.chip b{font:700 24px/1 "Barlow Condensed";color:var(--c,var(--amb))}
+.col{min-height:0;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:4px 18px 8px 4px;scrollbar-width:thin}
+.sec{display:flex;align-items:center;gap:10px;font:700 17px/1 "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;margin-top:6px}.sec::before{content:"";width:6px;height:20px;background:var(--amb);transform:skewX(-14deg)}.sec em{margin-left:auto;font:600 13px Barlow;font-style:normal;color:#9aa3ab;letter-spacing:.06em}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{transform:skewX(-14deg);background:var(--glass);padding:0 18px;min-height:46px;font-size:20px;box-shadow:inset 0 0 0 1px #ffffff1c;transition:background .15s}.seg button>span{display:inline-block;transform:skewX(14deg)}
+.seg button:hover{background:#1b2430e6}.seg button[aria-pressed=true]{background:var(--amb);color:#1b1306;box-shadow:0 0 0 3px #ffb11f30}
+.cars{display:grid;gap:6px}.car{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;transform:skewX(-14deg);background:var(--glass);min-height:44px;padding:0 16px;text-align:left;box-shadow:inset 0 0 0 1px #ffffff14;transition:transform .2s,background .15s}.car>*{transform:skewX(14deg)}
+.car i{font:italic 700 19px "Barlow Condensed";color:#8d96a0;font-style:normal}.car b{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.car small{font:600 12px Barlow;letter-spacing:.1em;color:#8d96a0;text-transform:uppercase}
+.car:hover{background:#1b2430e6}.car[aria-pressed=true]{background:linear-gradient(90deg,var(--amb) 0 82%,var(--red) 82%);color:#1b1306;transform:skewX(-14deg) translateX(12px)}.car[aria-pressed=true] i,.car[aria-pressed=true] small{color:#1b1306}
+#right{grid-column:2;grid-row:2;justify-self:end;align-self:end;width:min(430px,100%);display:flex;flex-direction:column;gap:12px}#card{background:var(--glass);border-top:3px solid var(--amb);padding:14px 18px 16px}
+#card .top{display:flex;align-items:center;gap:10px}#card .cls{font:600 12px Barlow;letter-spacing:.14em;color:var(--amb);text-transform:uppercase}#card h2{margin:2px 0 10px;font:700 30px/1 "Barlow Condensed"}
+.tier{margin-left:auto;display:flex}.tier b{transform:skewX(-14deg);padding:6px 12px;font:800 22px/1 "Barlow Condensed";background:var(--tc,var(--red));color:#160b06}.tier span{transform:skewX(-14deg);padding:6px 12px;background:#ffffff1f;font:700 20px/1 "Barlow Condensed"}
+.stat{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;margin:6px 0;font:600 13px Barlow;letter-spacing:.08em;color:#aab1b8;text-transform:uppercase}.bars{display:flex;gap:3px}.bars i{flex:1;height:14px;transform:skewX(-20deg);background:#ffffff1c;transition:background .25s}.bars i.on{background:var(--amb)}.bars i.on.hot{background:var(--red)}
+#go{transform:skewX(-14deg);background:linear-gradient(90deg,var(--amb) 0 74%,var(--red) 74%);color:#1b1306;min-height:78px;padding:0 64px 0 32px;font:italic 800 40px/1 "Barlow Condensed";position:relative;align-self:stretch;margin:0 6px;box-shadow:0 0 0 0 #ffb11f55;animation:pulse 1.8s infinite}
+#go>span{display:inline-block;transform:skewX(14deg)}#go::after{content:"";position:absolute;right:22px;top:50%;margin-top:-16px;border:16px solid transparent;border-left:24px solid #fff;border-right:0;transform:skewX(14deg)}#go[disabled]{background:#ffffff26;color:#fff;animation:none;cursor:default}#go[disabled]::after{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb11f66}70%{box-shadow:0 0 0 18px #ffb11f00}100%{box-shadow:0 0 0 0 #ffb11f00}}
+#bar{height:4px;background:#ffffff1a;margin:0 10px}#bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
+.keys{grid-column:1/3;display:flex;flex-wrap:wrap;gap:8px 20px;font:600 13px Barlow;color:#aeb4ba;align-items:center}.keys kbd{font:700 14px "Barlow Condensed";background:#ffffff26;border-bottom:2px solid #ffffff88;padding:3px 8px;margin-right:6px;color:#fff}.keys a{color:inherit}
+.blurb{font-size:14px;color:#c6cbd0;max-width:56ch;margin:2px 0 0}
+#streaks{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}#streaks i{position:absolute;height:1.5px;background:linear-gradient(90deg,transparent,#fff5,transparent);animation:str linear infinite}@keyframes str{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+@media (prefers-reduced-motion:reduce){#streaks,#go{animation:none!important}#streaks i{animation:none;display:none}}
+@media(max-width:900px),(max-height:560px){#menu{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:12px 14px 10px;background:linear-gradient(90deg,#070a0ef0 0,#070a0ec8 60%,#070a0e80)}#menu::after{top:74px}.title{min-height:62px}.title h1{font-size:46px}.title h1::after{height:5px;margin-top:5px}.title small{display:none}.chip{padding:4px 10px}.chip b{font-size:18px}#card{display:none}.keys{display:none}#right{position:fixed;right:14px;bottom:12px;width:auto;z-index:2}#left{padding-bottom:90px}.seg button{min-height:40px;font-size:17px;padding:0 12px}.car{min-height:42px}.car b{font-size:18px}#go{min-height:60px;font-size:32px;padding:0 56px 0 24px}}
+/* ---------- in-race HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:2;font-family:"Barlow Condensed",sans-serif;text-shadow:0 1px 3px #000a}
+#tl{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));display:grid;gap:4px}
+.big{font:italic 800 46px/1 "Barlow Condensed"}#pos small,#lap small{font:700 22px "Barlow Condensed";color:#cfd3d7}#lap{font:700 26px/1 "Barlow Condensed"}#times{font:600 17px/1.35 Barlow;font-variant-numeric:tabular-nums}#times b{font-weight:700;color:var(--amb)}
+#spd{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:210px;height:210px}
+#mini{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:200px;height:200px;border-radius:50%;background:#0b0e12b0;box-shadow:0 0 0 2px #ffffff30}
+#msg{position:absolute;left:0;right:0;top:24%;text-align:center;font:italic 800 clamp(40px,8vw,96px)/1 "Barlow Condensed";letter-spacing:.02em}#msg small{display:block;font:600 20px/1.3 Barlow;font-style:normal;margin-top:8px}
+#drift{position:absolute;left:50%;top:16%;transform:translateX(-50%);text-align:center;font:italic 800 38px/1 "Barlow Condensed";color:var(--amb);opacity:0;transition:opacity .25s}#drift small{display:block;font:700 18px/1.2 "Barlow Condensed";color:#fff;letter-spacing:.14em}
+#wrong{position:absolute;left:50%;top:34%;transform:translateX(-50%);font:italic 800 36px "Barlow Condensed";color:var(--red);background:#000a;padding:6px 20px}
+#lights{position:absolute;left:50%;top:12%;transform:translateX(-50%);display:flex;gap:14px;padding:12px 16px;background:#0b0e12d0}#lights i{width:44px;height:44px;border-radius:50%;background:#2a1513;box-shadow:inset 0 0 0 3px #00000080}#lights i.on{background:#ff3b2f;box-shadow:0 0 18px #ff3b2f}#lights.go i{background:#2fe27a;box-shadow:0 0 18px #2fe27a}
+#board{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));font:600 15px/1.5 Barlow;text-align:right;font-variant-numeric:tabular-nums}#board .me{color:var(--amb);font-weight:700}
+@media(max-width:700px),(max-height:480px){#spd{width:150px;height:150px}#mini{width:130px;height:130px}.big{font-size:34px}#times{font-size:14px}#board{display:none}}
+/* ---------- overlays ---------- */
+.pane{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px clamp(16px,6vw,90px);background:linear-gradient(90deg,#070a0ef5,#070a0ed0 60%,#070a0e70)}
+.pane h1{margin:0;font:italic 800 clamp(48px,8vw,90px)/.9 "Barlow Condensed"}.pane h1 span{color:var(--amb)}
+.pane .row{display:flex;gap:12px;flex-wrap:wrap}.act{transform:skewX(-14deg);background:var(--glass);padding:0 26px;min-height:54px;font-size:24px;box-shadow:inset 0 0 0 1px #ffffff26}.act>span{display:inline-block;transform:skewX(14deg)}.act.main{background:var(--amb);color:#1b1306}
+table.res{border-collapse:collapse;width:100%;max-width:600px;font:600 17px Barlow;font-variant-numeric:tabular-nums}table.res td,table.res th{padding:6px 12px;text-align:right;border-bottom:1px solid #ffffff1f}table.res td:first-child,table.res th:first-child,table.res td:nth-child(2),table.res th:nth-child(2){text-align:left}table.res tr.me td{background:#ffb11f2b;color:#fff}table.res th{font:700 14px "Barlow Condensed";letter-spacing:.1em;color:#aab;text-transform:uppercase}
+/* ---------- touch controls ---------- */
+#touch{position:fixed;inset:0;z-index:3;touch-action:none}#touch button{position:absolute;border-radius:18px;background:#0b0e1270;border:2px solid #ffffff90;padding:0;min-height:0;display:grid;place-items:center;font-size:17px;touch-action:none}#touch button.down{background:#ffffffb0;color:#0b0e12}
+#tl_{left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:96px;height:96px}#tr_{left:calc(max(18px,env(safe-area-inset-left)) + 112px);bottom:max(22px,env(safe-area-inset-bottom));width:96px;height:96px}
+#tg{right:max(20px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:100px;height:130px;background:#2fa35a70!important}#tb{right:calc(max(20px,env(safe-area-inset-right)) + 116px);bottom:max(22px,env(safe-area-inset-bottom));width:86px;height:86px;background:#b8392f70!important}
+#th{right:calc(max(20px,env(safe-area-inset-right)) + 116px);bottom:calc(max(22px,env(safe-area-inset-bottom)) + 100px);width:86px;height:60px}#tc{right:max(70px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:52px;height:46px;border-radius:8px!important}#tp{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));width:48px;height:46px;border-radius:8px!important}
+#touch svg{width:50%;height:50%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#touch button.down svg{stroke:#0b0e12}
+body.touch #spd{bottom:auto;top:62px;right:12px;width:120px;height:120px}body.touch #mini{left:auto;right:140px;top:62px;bottom:auto;width:110px;height:110px}body.touch #board{display:none}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Race view"></canvas>
+
+<section id="menu" aria-label="Garage">
+  <div id="streaks" aria-hidden="true"></div>
+  <header class="title"><div><h1>DETROIT <span>RACER</span></h1></div><small>Downtown street racing</small>
+    <div class="chips"><div class="chip" style="--c:var(--green)"><small>BEST LAP</small><b id="cbest">--</b></div><div class="chip" style="--c:var(--cyan)"><small>WINS</small><b id="cwins">0</b></div></div></header>
+  <div class="col" id="left">
+    <div class="sec">Mode</div>
+    <div class="seg" id="mode" role="group" aria-label="Mode"><button data-v="race"><span>Street Race</span></button><button data-v="trial"><span>Time Trial</span></button><button data-v="free"><span>Free Roam</span></button></div>
+    <p class="blurb" id="mblurb"></p>
+    <div id="opts">
+    <div class="sec">Course <em id="clen"></em></div>
+    <div class="seg" id="course" role="group" aria-label="Course"><button data-v="loop"><span>Downtown Loop</span></button><button data-v="gp"><span>Campus Martius GP</span></button></div>
+    <p class="blurb" id="cblurb"></p>
+    <div class="row" style="display:flex;gap:18px;flex-wrap:wrap">
+      <div><div class="sec">Laps</div><div class="seg" id="laps" role="group" aria-label="Laps"><button data-v="1"><span>1</span></button><button data-v="3"><span>3</span></button><button data-v="5"><span>5</span></button></div></div>
+      <div id="rivbox"><div class="sec">Rivals</div><div class="seg" id="skill" role="group" aria-label="Rival skill"><button data-v="0"><span>Rookie</span></button><button data-v="1"><span>Pro</span></button><button data-v="2"><span>Legend</span></button></div></div>
+    </div></div>
+    <div class="sec">Garage <em>5 cars</em></div>
+    <div class="cars" id="cars" role="group" aria-label="Car"></div>
+    <div class="row" style="display:flex;gap:18px;flex-wrap:wrap">
+      <div><div class="sec">Time</div><div class="seg" id="tod" role="group" aria-label="Time of day"><button data-v="day"><span>Day</span></button><button data-v="sunset"><span>Sunset</span></button><button data-v="night"><span>Night</span></button></div></div>
+      <div><div class="sec">Graphics</div><div class="seg" id="gfx" role="group" aria-label="Graphics"><button data-v="1"><span>High</span></button><button data-v="0"><span>Faster</span></button></div></div>
+    </div>
+    <p class="blurb" id="tip" hidden>On iPhone, use Share, then Add to Home Screen, to play full screen.</p>
+  </div>
+  <div id="right"><aside id="card" aria-live="polite">
+    <div class="top"><span class="cls" id="kcls"></span><div class="tier"><b id="ktier">A</b><span id="kpi">800</span></div></div>
+    <h2 id="kname"></h2>
+    <div class="stat">Top speed<div class="bars" id="b0"></div></div><div class="stat">Acceleration<div class="bars" id="b1"></div></div><div class="stat">Handling<div class="bars" id="b2"></div></div><div class="stat">Drift<div class="bars" id="b3"></div></div>
+  </aside>
+  <button id="go" disabled><span id="gotxt">Loading</span></button><div id="bar"><i id="bari"></i></div></div>
+  <footer class="keys"><span><kbd>W</kbd><kbd>S</kbd>gas, brake</span><span><kbd>A</kbd><kbd>D</kbd>steer</span><span><kbd>Space</kbd>handbrake drift</span><span><kbd>C</kbd>camera</span><span><kbd>R</kbd>back on the road</span><span><kbd>Esc</kbd>pause</span><span>Controllers work too</span><span style="margin-left:auto"><a href="../games/">More from A.I. Ivory Games</a> · Buildings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+</section>
+
+<div id="hud" hidden>
+  <div id="tl"><div id="pos" class="big"></div><div id="lap"></div><div id="times"></div></div>
+  <div id="board"></div>
+  <canvas id="mini" width="400" height="400"></canvas>
+  <canvas id="spd" width="420" height="420"></canvas>
+  <div id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="msg" role="status"></div><div id="drift"></div><div id="wrong" hidden>WRONG WAY</div>
+</div>
+
+<div id="touch" hidden>
+  <button id="tl_" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tr_" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="tg" aria-label="Gas">GAS</button><button id="tb" aria-label="Brake">BRAKE</button><button id="th" aria-label="Handbrake">DRIFT</button>
+  <button id="tc" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button id="tp" aria-label="Pause">II</button>
+</div>
+
+<section class="pane" id="pause" hidden><h1>PAUSED</h1><div class="row"><button class="act main" id="resume"><span>Resume</span></button><button class="act" id="restart"><span>Restart</span></button><button class="act" id="garage"><span>Garage</span></button></div><p class="blurb" id="pkeys"></p></section>
+<section class="pane" id="end" hidden><h1 id="etitle"></h1><p class="blurb" id="esub" style="font-size:18px"></p><table class="res" id="etab"></table><div class="row"><button class="act main" id="again"><span>Race again</span></button><button class="act" id="egarage"><span>Garage</span></button></div></section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="game.js?v=20270102a"></script>
+</body>
+</html>

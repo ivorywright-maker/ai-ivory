@@ -13,6 +13,20 @@ const GAMES = [
     show: { plays: 100, votes: 20 },
     updated: 'January 2, 2027',
     news: ['Shoot House update: smarter guards and more of them, pitch-dark halls, smoky rooms, cardboard threats with innocents mixed in, and a clear path to the win','The Shoot House: a pistol-only run through six sections. Clear ten-plate racks for more rounds, and ignore the steel that wants your attention','Story Mode: take your city through every arena, then face Special Ops and their commander in a three-part finale','Every city now fights its own way, and computer players climb to the high ground','Secrets are hidden in every arena','Special Ops joins: Camp Ironwater, a training base by the sea with a kill house, rope tower, assault boats, a hovering helicopter and a practice ship','Las Vegas joins: the Strip with dancing fountains, a casino palace, skybridges, a golden gladiator, limousines and fireworks','New York joins: Times Square with live billboards, the red steps, taxi traffic, tour buses and the New Year ball','New Orleans joins: Jackson Square, St. Louis Cathedral, balconies you can fight from, live oaks, a streetcar, a riverboat and Mardi Gras floats','Real-looking palms, flowering hillside and mission doors in Los Angeles, and detailed building walls in every city','New vehicles: painted taco trucks, a lowrider, taxis, sport coupes and detailed trains','Any city can host now, so Detroit and Chicago can settle it on neutral ground in L.A.','Los Angeles joins: Grand Park, City Hall, palm trees, taco trucks and Angels Flight','Pick any two cities and choose who has home court','New name and logo: City vs City is now Tactical Gladiators','Hart Plaza rebuilt: stairs down the sunken pit, lawns, hedges, flowers and a working fountain','The People Mover runs through Detroit, with a station you can climb']
+  },
+  {
+    id: 'detroit-racer', key: 'dr', name: 'Detroit Racer', logo: 'img/detroit-racer.webp', url: '../detroit-racer/',
+    plays: [['Street Race', '../detroit-racer/?mode=race'], ['Time Trial', '../detroit-racer/?mode=trial'], ['Free Roam', '../detroit-racer/?mode=free']],
+    about: 'Street racing through real downtown Detroit, right in your browser. Race three rivals down Jefferson Avenue, up Woodward and around Campus Martius, chase your own ghost in Time Trial, or cruise the whole downtown and slide the corners for drift points. Pick from five cars in the garage, from a sport coupe to a stretch limo, and race at day, sunset or night. Drive onto the grass and you are held to 20 mph, so stay on the road.',
+    shots: [['Sunset on Washington', 'dr-sunset'], ['Campus Martius at night', 'dr-night'], ['Time Trial, day', 'dr-day'], ['The garage', 'dr-garage']],
+    stage: 'Brand new, so play early and tell us what to fix.',
+    facts: [['2', 'street courses'], ['5', 'cars in the garage'], ['3', 'ways to drive'], ['$0', 'no download, no login']],
+    show: { plays: 100, votes: 20 },
+    playsLabel: 'races run',
+    share: 'Race through downtown Detroit in your browser.',
+    tags: [['look', 'Love the look'], ['drive', 'Cars feel great'], ['slow', 'Runs slow on my device'], ['hard', 'Rivals too fast'], ['easy', 'Rivals too slow'], ['more', 'I want more tracks']],
+    updated: 'January 2, 2027',
+    news: ['Detroit Racer is out: the browser edition of the Unreal game, built from the real downtown street map', 'Two courses: the Downtown Loop and the Campus Martius Grand Prix around the fountain', 'Street Race against three rivals, Time Trial with a ghost of your best lap, and Free Roam with drift scoring', 'Five cars with their own speed, grip and drift, and 79 storefronts with their own signs and logos', 'Works with keyboard, game controllers and touch screens']
   }
 ];
 const TAGS = [['look', 'Love the look'], ['guns', 'Weapons feel great'], ['slow', 'Runs slow on my device'], ['hard', 'Too hard'], ['easy', 'Too easy'], ['multi', 'I want to play with friends']];
