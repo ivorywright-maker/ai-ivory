@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stand By: Practical Pistol</title>
+<meta name="description" content="Shoot real USPSA and IDPA classifier stages in your browser, built to the published measurements and scored by the rulebooks.">
+<meta property="og:title" content="Stand By: Practical Pistol"><meta property="og:description" content="Real match stages, built to the foot. Draw, shoot and get a real score in your browser."><meta property="og:image" content="https://ivorywright-maker.github.io/ai-ivory/games/img/sb-share.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stand By"><meta name="theme-color" content="#16181a">
+<link rel="manifest" href="app.json"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--paint:#efece4;--dim:#b9bbb6;--tan:#d6a566;--or:#ff5a0a;--deep:#16181a;--pane:#16181ae8;--line:#ffffff24;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);color:var(--paint);font:16px/1.45 Barlow,system-ui,sans-serif;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,h3,button,.num,.cond{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}h1,h2,h3,p{margin:0}
+button{border:0;background:none;color:inherit;cursor:pointer;min-height:44px;font-size:20px;padding:4px 18px}a{color:var(--tan)}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}[hidden]{display:none!important}
+.go{background:var(--or);color:#16181a;font-size:26px;min-height:56px;padding:4px 30px}.go:hover{background:#ff7a38}.go[disabled]{background:#5a5d60;color:#dcdcd8;cursor:default}
+.alt{box-shadow:inset 0 0 0 1px #ffffff55}.alt:hover{background:#ffffff18}
+/* menu */
+#menu{position:fixed;inset:0;display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);z-index:5}
+#list{background:var(--pane);display:flex;flex-direction:column;padding:calc(14px + var(--st)) 0 0 var(--sl);min-height:0}
+#logo{padding:0 20px 10px}#logo img{display:block;height:clamp(110px,22vh,200px);width:auto}
+#tabs{display:flex;padding:0 20px;gap:22px;border-bottom:1px solid var(--line)}#tabs button{font-size:24px;padding:4px 0;color:var(--dim);border-bottom:4px solid transparent}#tabs button[aria-selected=true]{color:var(--paint);border-color:var(--or)}
+#stages{overflow-y:auto;touch-action:pan-y;flex:1;padding-bottom:calc(12px + var(--sb))}
+.sg{display:grid;grid-template-columns:74px 1fr auto;gap:2px 14px;align-items:center;width:100%;text-align:left;padding:9px 20px;min-height:72px;border-bottom:1px solid #ffffff14}.sg canvas{width:74px;height:54px;grid-row:1/3}.sg b{font-size:22px;line-height:1.05;align-self:end}.sg span{font:400 14px/1.3 Barlow,sans-serif;color:var(--dim);align-self:start}.sg i{font-style:normal;font-size:20px;grid-row:1/3;grid-column:3;color:var(--tan);text-align:right;line-height:1.1}.sg i small{display:block;font:400 13px Barlow,sans-serif;color:var(--dim)}.sg:hover{background:#ffffff0d}.sg[aria-current=true]{background:#ff5a0a24;box-shadow:inset 5px 0 0 var(--or)}
+#stand{padding:10px 20px;font-size:14px;color:var(--dim);border-top:1px solid var(--line)}#stand b{color:var(--paint);font-size:19px}
+#det{align-self:end;justify-self:end;width:min(560px,calc(100% - 40px));margin:20px calc(20px + var(--sr)) calc(20px + var(--sb)) 20px;background:var(--pane);padding:20px 24px 22px;display:grid;gap:12px;max-height:calc(100vh - 40px);overflow-y:auto;touch-action:pan-y}
+#det h2{font-size:clamp(34px,4vw,48px);line-height:.95}#det .by{color:var(--dim);font-size:15px;margin-top:4px}#plan{width:100%;height:auto;display:block;background:#0f1113}
+#facts{display:flex;flex-wrap:wrap;gap:4px 24px}#facts span{font-size:14px;color:var(--dim)}#facts b{font-size:22px;color:var(--paint);display:block;line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.links{font-size:15px;display:flex;flex-wrap:wrap;gap:2px 20px}.links a{min-height:32px;display:inline-flex;align-items:center}
+.fine{font-size:13px;color:var(--dim);line-height:1.4}
+/* in play */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#cap{position:absolute;left:50%;top:15%;transform:translateX(-50%);font-size:clamp(28px,4.4vw,52px);line-height:1;text-align:center;text-shadow:0 2px 14px #000c,0 0 3px #000;width:min(92vw,900px)}#cap small{display:block;font:600 17px/1.35 Barlow,sans-serif;margin-top:8px}
+#timer{position:absolute;right:calc(18px + var(--sr));top:calc(16px + var(--st));background:#f0b818;color:#16181a;padding:7px 7px 6px;border-radius:9px;width:176px}#lcd{background:#a9bba2;color:#131a12;border-radius:4px;padding:2px 10px 5px;text-align:right;font-size:50px;line-height:1;font-variant-numeric:tabular-nums}#lcd small{display:flex;justify-content:space-between;font:600 15px/1.1 "Barlow Condensed",sans-serif}
+#what{position:absolute;left:calc(18px + var(--sl));top:calc(16px + var(--st));max-width:min(46vw,420px);text-shadow:0 1px 8px #000d}#what b{font-size:24px;line-height:1.1;display:block}#what span{font-size:15px;line-height:1.35;display:block}
+#mag{position:absolute;right:calc(22px + var(--sr));bottom:calc(18px + var(--sb));text-align:right;text-shadow:0 1px 8px #000d}#mag b{font-size:54px;line-height:.9;display:block}#mag span{font-size:15px}
+#keys{position:absolute;left:calc(18px + var(--sl));bottom:calc(16px + var(--sb));font-size:15px;text-shadow:0 1px 6px #000;max-width:calc(50vw - 130px)}#keys kbd{font:600 15px "Barlow Condensed",sans-serif;background:#16181acc;padding:1px 7px;margin-right:5px;border-radius:3px}#keys span{margin-right:14px;white-space:nowrap;display:inline-block;line-height:1.7}
+#bar{position:fixed;left:50%;bottom:calc(20px + var(--sb));transform:translateX(-50%);z-index:4;display:flex;gap:12px}#bar .alt{background:var(--pane)}
+.t #keys,.t #mag span{display:none}.t #mag{bottom:auto;top:calc(106px + var(--st));right:calc(98px + var(--sr))}.t #mag b{font-size:38px}.t #bar{left:auto;right:calc(24px + var(--sr));transform:none}.t[data-mode=run] #bar{bottom:auto;top:calc(160px + var(--st))}
+#touch{position:fixed;inset:0;z-index:3;pointer-events:none}#touch button{position:absolute;pointer-events:auto;width:64px;height:64px;min-height:0;padding:0;border-radius:50%;background:#16181a9c;box-shadow:inset 0 0 0 2px #ffffff66;font-size:16px;line-height:1;touch-action:none}#touch button.on{background:#ff5a0ac0}
+#tf{right:calc(26px + var(--sr));bottom:calc(34px + var(--sb));width:98px!important;height:98px!important;font-size:22px!important;background:#ff5a0ab0!important}#tr{right:calc(136px + var(--sr));bottom:calc(26px + var(--sb))}#tc{right:calc(128px + var(--sr));bottom:calc(104px + var(--sb))}#th{right:calc(44px + var(--sr));bottom:calc(144px + var(--sb))}#tl{left:calc(26px + var(--sl));bottom:calc(182px + var(--sb))}#tq{left:calc(106px + var(--sl));bottom:calc(182px + var(--sb))}
+#stick{position:absolute;left:calc(26px + var(--sl));bottom:calc(28px + var(--sb));width:138px;height:138px;border-radius:50%;background:#16181a70;box-shadow:inset 0 0 0 2px #ffffff50;pointer-events:auto;touch-action:none}#stick i{position:absolute;left:42px;top:42px;width:54px;height:54px;border-radius:50%;background:#ffffffb0}
+#esc{position:fixed;z-index:4;right:calc(18px + var(--sr));top:calc(102px + var(--st));background:#16181a9c;font-size:16px;padding:2px 16px}
+/* score sheet and pause */
+.sheet{position:fixed;inset:0;z-index:6;background:#101214e0;overflow-y:auto;touch-action:pan-y;padding:calc(22px + var(--st)) calc(clamp(16px,4vw,48px) + var(--sr)) calc(26px + var(--sb)) calc(clamp(16px,4vw,48px) + var(--sl))}
+#score .in{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:18px 40px;align-items:start}
+#score h2{font-size:30px;line-height:1;color:var(--dim)}#big{font-size:clamp(70px,9vw,112px);line-height:.86;margin:10px 0 2px}#bigl{font-size:17px;color:var(--dim)}#cls{font-size:28px;color:var(--tan);margin-top:8px}
+#sum{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}#sum td{padding:6px 0;border-bottom:1px solid var(--line)}#sum td:last-child{text-align:right;font-variant-numeric:tabular-nums}#sum tr.p td{color:#ff9a72}#sum tr.T td{font-weight:600;border-bottom:0}
+#tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 14px}#tg figure{margin:0}#tg canvas{width:100%;height:auto;display:block}#tg figcaption{font-size:15px;line-height:1.3;margin-top:5px}#tg figcaption b{font-size:19px;display:block;line-height:1.1}
+#pause .in{max-width:520px;margin:6vh auto 0;display:grid;gap:16px}#pause h2{font-size:44px;line-height:1}label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px}input[type=range]{flex:1;max-width:240px;accent-color:var(--or)}input[type=checkbox]{width:22px;height:22px;accent-color:var(--or)}
+#load{position:fixed;left:0;bottom:0;height:5px;background:var(--or);width:0;z-index:9;transition:width .2s}
+@media(max-width:820px) and (orientation:portrait){#menu{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#logo img{height:min(17vh,130px)}#det{width:100%;margin:0;padding:12px 18px calc(14px + var(--sb));border-top:4px solid var(--or);gap:8px;max-height:48vh}#det h2{font-size:30px}#facts{display:none}#plan{max-height:16vh;object-fit:contain}.sg{min-height:62px;padding-block:6px}#score .in{grid-template-columns:1fr}#what{max-width:50vw}#timer{width:150px}#lcd{font-size:40px}#cap{top:29%}}
+@media(max-height:500px){#logo img{height:64px}#list{padding-top:8px}#tabs button{font-size:20px}#stand{padding:4px 20px}.sg{min-height:54px;padding-block:4px}.sg canvas{height:42px}#det{padding:12px 16px;gap:7px;margin:8px;max-height:calc(100vh - 16px);width:min(430px,calc(100% - 16px))}#det h2{font-size:28px}#plan{max-height:96px;object-fit:contain}#det .fine,#facts{display:none}#stick{width:118px;height:118px}#stick i{left:32px;top:32px}#tl,#tq{bottom:calc(158px + var(--sb))!important}#mag,.t #mag{top:calc(88px + var(--st))}#esc{top:calc(90px + var(--st))}.t[data-mode=run] #bar{top:calc(132px + var(--st))}.go{min-height:46px;font-size:22px}#timer{width:140px}#lcd{font-size:36px}#what span{font-size:13px}#score .in{gap:12px 26px;grid-template-columns:250px 1fr}#big{font-size:64px}#cap{top:20%}#pause .in{margin-top:0;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<section id="menu">
+  <div id="list"><h1 id="logo"><img src="logo.webp" width="1000" height="906" alt="Stand By: Practical Pistol"></h1>
+    <div id="tabs" role="tablist"><button role="tab" data-o="USPSA">USPSA</button><button role="tab" data-o="IDPA">IDPA</button></div>
+    <div id="stages"></div><div id="stand"></div></div>
+  <div id="det"><div><h2 id="dn"></h2><p class="by" id="db"></p></div><p id="dd"></p><canvas id="plan" width="1040" height="460" role="img"></canvas><div id="facts"></div>
+    <div class="row"><button class="go" id="walk" disabled>Loading</button><button class="alt" id="opt">Settings</button></div>
+    <div class="links"><a id="lp" target="_blank" rel="noopener">Official stage sheet</a><a id="ly" target="_blank" rel="noopener">Watch it shot on YouTube</a><a id="hub" href="../games/">All games</a></div>
+    <p class="fine">Unofficial fan-made game, not connected to or endorsed by USPSA or IDPA. Distances come from their published stage sheets. Always follow the real range officer.</p></div>
+</section>
+<div id="hud" hidden><div id="what"><b class="cond"></b><span></span></div><div id="timer"><div id="lcd" class="num"><span id="tt">0.00</span><small><span id="ts">SHOT 0</span><span id="tp"></span></small></div></div><div id="cap" class="cond" role="status"></div><div id="mag"><b class="num" id="am"></b><span id="an"></span></div><div id="keys"></div></div>
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tl">Lean left</button><button id="tq">Lean right</button><button id="tc">Get low</button><button id="th">One hand</button><button id="tr">Reload</button><button id="tf">Fire</button></div>
+<button id="esc" hidden>Menu</button>
+<div id="bar" hidden><button class="go" id="ready">Make ready</button></div>
+<section class="sheet" id="score" hidden><div class="in"><div><h2 id="sn"></h2><div id="big" class="num"></div><div id="bigl"></div><div id="cls" class="cond"></div><table id="sum"><tbody></tbody></table><div class="row" style="margin-top:18px"><button class="go" id="again">Shoot it again</button><button class="alt" id="next">Next stage</button><button class="alt" id="home">All stages</button></div></div><div id="tg"></div></div></section>
+<section class="sheet" id="pause" hidden><div class="in"><h2>Settings</h2><label>Aim speed <input type="range" id="sens" min="0.3" max="2.5" step="0.05"></label><label>Sound <input type="range" id="vol" min="0" max="1" step="0.05"></label><label><input type="checkbox" id="voice"> Range officer speaks out loud</label><label><input type="checkbox" id="lines"> Keep my feet inside the fault lines</label><label><input type="checkbox" id="names"> Show target names and distances on the walkthrough</label><div class="row"><button class="go" id="res">Done</button><button class="alt" id="quit">Leave this stage</button></div><p class="fine" id="kh"></p></div></section>
+<div id="load"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+function oops(m){if(window.SBOK)return;var b=document.getElementById('walk');b.disabled=false;b.textContent='Reload';b.onclick=function(){location.reload()};document.getElementById('dd').textContent='The game did not start. Tap Reload to try again.'+(m?' ('+m+')':'')}
+addEventListener('error',function(e){if(e.message)oops(e.message)});addEventListener('unhandledrejection',function(e){oops(e.reason&&e.reason.message)});
+if(!/\.github\.io$/.test(location.hostname))document.getElementById('hub').hidden=true;
+</script>
+<script type="module" src="game.js?v=20270102g" onerror="oops()"></script>
+</body>
+</html>

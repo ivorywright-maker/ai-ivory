@@ -1,0 +1,17 @@
+{
+ "name": "Stand By",
+ "short_name": "Stand By",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#16181a",
+ "theme_color": "#16181a",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

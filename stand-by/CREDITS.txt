@@ -1,0 +1,5 @@
+Stand By: Practical Pistol, by A.I. Ivory. Unofficial fan-made game, not connected to or endorsed by USPSA or IDPA.
+Stage measurements: published USPSA classifier sheets (storage.uspsa.org) and IDPA classifier sheets (idpa.com). Target sizes: USPSA rulebook appendix B; IDPA classifier sheet.
+People: Microsoft Rocketbox avatars, MIT License, (c) Microsoft Corporation. https://github.com/microsoft/Microsoft-Rocketbox
+Sky: Poly Haven, CC0. 3D engine: three.js, MIT License.
+Logo, dirt, gravel and tree art made in OpenArt. Props modeled in Blender.

@@ -1,6 +1,20 @@
 // To add a game: copy one entry, give it its own id and key, and put its pictures in img/ (name.webp and name-sm.webp).
 const GAMES = [
   {
+    id: 'stand-by', key: 'sb', name: 'Stand By', logo: 'img/stand-by.webp', url: '../stand-by/',
+    plays: [['Shoot USPSA stages', '../stand-by/?org=uspsa'], ['Shoot IDPA stages', '../stand-by/?org=idpa']],
+    about: 'Real match stages, built to the foot. Stand By recreates 13 published USPSA and IDPA courses of fire with the same distances, target sizes, walls and rules. Walk the stage, make ready, wait for the beep, then draw and shoot. Your hits are scored line by line the way a real range officer would, with hit factor for USPSA and time plus points down for IDPA. Unofficial and fan-made, not connected to either organization.',
+    shots: [['El Presidente', 'sb-elpres'], ['Darwinism, new for 2026', 'sb-darwin'], ['Wish You Were Here', 'sb-wish'], ['IDPA classifier, barrels', 'sb-idpa'], ['The range officer', 'sb-ro']],
+    stage: 'Brand new, so play early and tell us what to fix.',
+    facts: [['13', 'real stages'], ['2', 'sports, USPSA and IDPA'], ['215', 'rounds to shoot it all'], ['$0', 'no download, no login']],
+    show: { plays: 100, votes: 20 },
+    playsLabel: 'stages shot',
+    share: 'Shoot real USPSA and IDPA stages in your browser.',
+    tags: [['look', 'Love the look'], ['real', 'Feels like a real match'], ['guns', 'Pistol feels great'], ['slow', 'Runs slow on my device'], ['hard', 'Too hard'], ['more', 'I want more stages']],
+    updated: 'January 2, 2027',
+    news: ['Stand By is out: nine USPSA classifiers and four IDPA classifier stages, each built from its published stage sheet', 'USPSA: El Presidente, Can You Count, Disaster Factor, Six, Hi-Jinx, Wish You Were Here, Righty Tighty, Life\'s Little Problems and Darwinism', 'IDPA: the 5x5 and all three stages of the 72-round classifier, with strong hand, weak hand and shooting on the move', 'A range officer runs you with real commands and a shot timer, and your score sheet shows every hole', 'Shoot four scored USPSA stages to earn a class, from D to Grand Master']
+  },
+  {
     id: 'city-vs-city', key: 'cvc', name: 'Tactical Gladiators', logo: 'img/tactical-gladiators.webp', url: '../city-vs-city/',
     // one button per map; leave this out for a game with a single Play button
     plays: [['Play Story Mode', '../city-vs-city/?story=1'], ['Play the Shoot House', '../city-vs-city/?house=1'], ['Play Special Ops', '../city-vs-city/?map=ops'], ['Play in Las Vegas', '../city-vs-city/?map=lv'], ['Play in New York', '../city-vs-city/?map=nyc'], ['Play in New Orleans', '../city-vs-city/?map=nola'], ['Play in Los Angeles', '../city-vs-city/?map=la'], ['Play in Chicago', '../city-vs-city/?map=chicago'], ['Play in Detroit', '../city-vs-city/?map=detroit']],
